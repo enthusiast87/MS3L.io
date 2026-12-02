@@ -1,16 +1,30 @@
-<!doctype html>
-<html lang="en">
+{% include language.html %}<!doctype html>
+<html lang="{{ lang }}">
   <head>
     <meta charset="utf-8">
     {% assign site_title = site.title_plain | default: site.title | strip_html %}
     {% assign page_title = page.title | strip_html %}
     {%- comment -%}
+      The lab's name and institution in the page's language, and the URL of
+      this page in the other language: /x.html <-> /ko/x.html, / <-> /ko/.
+      Both feed the hreflang pair, the EN/KO switch and the structured data.
+    {%- endcomment -%}
+    {% assign lab_name = site.data.lab[k_full_name] | default: site.data.lab.full_name %}
+    {% assign lab_institution = site.data.lab[k_institution] | default: site.data.lab.institution %}
+    {% if lang == 'en' %}
+      {% assign en_url = page.url %}
+      {% assign ko_url = '/ko' | append: page.url %}
+    {% else %}
+      {% assign en_url = page.url | remove_first: lang_prefix %}
+      {% assign ko_url = page.url %}
+    {% endif %}
+    {%- comment -%}
       The home page spends its title on the lab's full name rather than on the
       word "Home": "MS3L" alone is a contested acronym, and the search result
       is the only place a stranger sees what the lab actually does.
     {%- endcomment -%}
-    {% if page.url == '/' %}
-      {% assign document_title = site_title | append: ' | ' | append: site.description %}
+    {% if en_url == '/' %}
+      {% assign document_title = site_title | append: ' | ' | append: lab_name %}
     {% elsif page_title %}
       {% assign document_title = page_title | append: ' | ' | append: site_title %}
     {% else %}
@@ -18,9 +32,12 @@
     {% endif %}
     <title>{{ document_title }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {% assign page_description = page.description | default: site.description | strip_html %}
+    {% assign page_description = page.description | default: lab_name | strip_html %}
     <meta name="description" content="{{ page_description }}">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+    <link rel="alternate" hreflang="ko" href="{{ ko_url | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ en_url | absolute_url }}">
     {%- comment -%}
       A browser tab is 16px, where the full wordmark is a smudge - checked.
       The favicon is S3 rather than M3: the 3 counts the three S words, so S3
@@ -33,6 +50,7 @@
     <meta property="og:title" content="{{ document_title }}">
     <meta property="og:description" content="{{ page_description }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:locale" content="{{ ui.og_locale }}">
     {%- comment -%}
       The share card: one image for every page, the lockup on white at
       1200x630, so a link pasted into KakaoTalk, LinkedIn or Slack shows the
@@ -43,7 +61,7 @@
     <meta property="og:image" content="{{ share_image }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="MS3L, Membrane-based Sustainable Separation Solutions Laboratory, KRICT">
+    <meta property="og:image:alt" content="{{ ui.og_image_alt }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{{ share_image }}">
     {%- comment -%}
@@ -52,22 +70,22 @@
       plain text; this only names what each piece is.
     {%- endcomment -%}
     {% assign pi_member = site.data.members | where: "role_group", "Principal Investigator" | first %}
-    {% if page.url == '/' %}
+    {% if en_url == '/' %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ResearchOrganization",
-      "name": {{ site.data.lab.full_name | jsonify }},
+      "name": {{ lab_name | jsonify }},
       "alternateName": "MS3L",
-      "url": {{ '/' | absolute_url | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
       "logo": {{ '/assets/images/logo/ms3l-avatar.png' | absolute_url | jsonify }},
       "image": {{ share_image | jsonify }},
-      "description": {{ site.data.lab.hero.mission | strip_html | jsonify }},
+      "description": {{ site.data.lab.hero[k_mission] | default: site.data.lab.hero.mission | strip_html | jsonify }},
       "email": {{ site.data.lab.contact.emails | first | jsonify }},
       "telephone": {{ site.data.lab.contact.phone | jsonify }},
-      "address": {{ site.data.lab.contact.address | jsonify }},
-      "parentOrganization": { "@type": "ResearchOrganization", "name": {{ site.data.lab.institution | jsonify }}, "url": "https://www.krict.re.kr/" },
-      "founder": { "@type": "Person", "name": {{ pi_member.name | jsonify }}, "url": {{ '/principal-investigator.html' | absolute_url | jsonify }}{% if pi_member.orcid %}, "sameAs": {{ pi_member.orcid | prepend: 'https://orcid.org/' | jsonify }}{% endif %} }
+      "address": {{ site.data.lab.contact[k_address] | default: site.data.lab.contact.address | jsonify }},
+      "parentOrganization": { "@type": "ResearchOrganization", "name": {{ lab_institution | jsonify }}, "url": "https://www.krict.re.kr/" },
+      "founder": { "@type": "Person", "name": {{ pi_member[k_name] | default: pi_member.name | jsonify }}, "url": {{ '/principal-investigator.html' | prepend: lang_prefix | absolute_url | jsonify }}{% if pi_member.orcid %}, "sameAs": {{ pi_member.orcid | prepend: 'https://orcid.org/' | jsonify }}{% endif %} }
     }
     </script>
     {% elsif page.url contains 'principal-investigator' %}
@@ -75,14 +93,14 @@
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      "name": {{ pi_member.name | jsonify }},
-      "alternateName": {{ pi_member.aliases | first | jsonify }},
+      "name": {{ pi_member[k_name] | default: pi_member.name | jsonify }},
+      "alternateName": {% if lang == 'en' %}{{ pi_member.aliases | first | jsonify }}{% else %}{{ pi_member.name | jsonify }}{% endif %},
       "url": {{ page.url | absolute_url | jsonify }},
       "image": {{ pi_member.image_url | absolute_url | jsonify }},
       "email": {{ pi_member.email | prepend: 'mailto:' | jsonify }},
-      "jobTitle": {{ site.data.lab.introduction.principal_investigator.current_positions | map: 'title' | join: ', ' | jsonify }},
-      "worksFor": { "@type": "ResearchOrganization", "name": {{ site.data.lab.full_name | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} },
-      "affiliation": [{% for position in site.data.lab.introduction.principal_investigator.current_positions %}{% unless forloop.first %}, {% endunless %}{ "@type": "Organization", "name": {{ position.organization | jsonify }} }{% endfor %}],
+      "jobTitle": {{ site.data.lab.introduction.principal_investigator.current_positions | map: k_title | join: ', ' | jsonify }},
+      "worksFor": { "@type": "ResearchOrganization", "name": {{ lab_name | jsonify }}, "url": {{ '/' | prepend: lang_prefix | absolute_url | jsonify }} },
+      "affiliation": [{% for position in site.data.lab.introduction.principal_investigator.current_positions %}{% unless forloop.first %}, {% endunless %}{ "@type": "Organization", "name": {{ position[k_organization] | default: position.organization | jsonify }} }{% endfor %}],
       "sameAs": [{% if pi_member.orcid %}{{ pi_member.orcid | prepend: 'https://orcid.org/' | jsonify }}{% endif %}{% if pi_member.scholar %}{% if pi_member.orcid %}, {% endif %}{{ pi_member.scholar | prepend: 'https://scholar.google.com/citations?user=' | jsonify }}{% endif %}]
     }
     </script>
@@ -93,8 +111,14 @@
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    {% assign current_url = page.url | replace: 'index.html', '' | replace: '.html', '/' %}
+    <a class="skip-link" href="#main">{{ ui.skip_to_content }}</a>
+    {%- comment -%}
+      The active-link checks below compare language-free paths, so the Korean
+      page of /research lights the same entry as the English one.
+    {%- endcomment -%}
+    {% assign current_url = page.url %}
+    {% if lang_prefix != '' %}{% assign current_url = current_url | remove_first: lang_prefix %}{% endif %}
+    {% assign current_url = current_url | replace: 'index.html', '' | replace: '.html', '/' %}
     {% assign impact_active = false %}
     {% if current_url == '/patents/' or current_url == '/technology-transfer/' or current_url == '/scale-up/' or current_url == '/recognitions/' %}
       {% assign impact_active = true %}
@@ -103,61 +127,72 @@
       <div class="container header-inner">
         <div class="brand">
           <div class="brand-marks">
-            <a class="brand-title brand-logo" href="{{ '/' | relative_url }}" aria-label="MS3L home">
+            <a class="brand-title brand-logo" href="{{ '/' | prepend: lang_prefix | relative_url }}" aria-label="{{ ui.home_aria }}">
               <img class="brand-logo-image" src="{{ site.data.lab.logo_image | relative_url }}" alt="MS3L">
             </a>
             <span class="brand-mark-divider" aria-hidden="true"></span>
             <img class="brand-affiliation" src="{{ '/assets/images/logos/krict-logo.webp' | relative_url }}"
-                 alt="{{ site.data.lab.institution }}">
+                 alt="{{ lab_institution }}">
           </div>
-          <div class="brand-subtitle">{{ site.data.lab.full_name }}</div>
+          <div class="brand-subtitle">{{ lab_name }}</div>
         </div>
 
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-          Menu
-        </button>
+        <div class="header-tools">
+          {%- comment -%}
+            EN/KO: each link is this very page in the other language, so the
+            switch never drops the reader back on the home page. Extensionless,
+            like the rest of the navigation.
+          {%- endcomment -%}
+          <div class="lang-switch" aria-label="{{ ui.language }}">
+            <a href="{{ en_url | replace: '.html', '' | relative_url }}" lang="en" hreflang="en" title="{{ ui.lang_en }}"{% if lang == 'en' %} class="is-active" aria-current="page"{% endif %}>EN</a>
+            <a href="{{ ko_url | replace: '.html', '' | relative_url }}" lang="ko" hreflang="ko" title="{{ ui.lang_ko }}"{% if lang == 'ko' %} class="is-active" aria-current="page"{% endif %}>KO</a>
+          </div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            {{ ui.menu }}
+          </button>
+        </div>
 
         <nav class="site-nav" id="site-nav">
-          <a class="{% if current_url == '/' %}is-active{% endif %}" href="{{ '/' | relative_url }}">Home</a>
+          <a class="{% if current_url == '/' %}is-active{% endif %}" href="{{ '/' | prepend: lang_prefix | relative_url }}">{{ ui.nav.home }}</a>
 
           <details class="nav-group">
-            <summary>People</summary>
+            <summary>{{ ui.nav.people }}</summary>
             <div class="nav-dropdown">
-              <a class="{% if current_url == '/principal-investigator/' %}is-active{% endif %}" href="{{ '/principal-investigator' | relative_url }}">PI</a>
-              <a class="{% if current_url == '/members/' %}is-active{% endif %}" href="{{ '/members' | relative_url }}">Members</a>
+              <a class="{% if current_url == '/principal-investigator/' %}is-active{% endif %}" href="{{ '/principal-investigator' | prepend: lang_prefix | relative_url }}">{{ ui.nav.pi }}</a>
+              <a class="{% if current_url == '/members/' %}is-active{% endif %}" href="{{ '/members' | prepend: lang_prefix | relative_url }}">{{ ui.nav.members }}</a>
             </div>
           </details>
 
           <details class="nav-group">
-            <summary>Research</summary>
+            <summary>{{ ui.nav.research }}</summary>
             <div class="nav-dropdown">
-              <a class="{% if current_url == '/introduction/' %}is-active{% endif %}" href="{{ '/introduction' | relative_url }}">Introduction</a>
-              <a class="{% if current_url == '/research/' %}is-active{% endif %}" href="{{ '/research' | relative_url }}">Themes</a>
-              <a class="{% if current_url == '/projects/' %}is-active{% endif %}" href="{{ '/projects' | relative_url }}">Projects</a>
+              <a class="{% if current_url == '/introduction/' %}is-active{% endif %}" href="{{ '/introduction' | prepend: lang_prefix | relative_url }}">{{ ui.nav.introduction }}</a>
+              <a class="{% if current_url == '/research/' %}is-active{% endif %}" href="{{ '/research' | prepend: lang_prefix | relative_url }}">{{ ui.nav.themes }}</a>
+              <a class="{% if current_url == '/projects/' %}is-active{% endif %}" href="{{ '/projects' | prepend: lang_prefix | relative_url }}">{{ ui.nav.projects }}</a>
             </div>
           </details>
 
           <details class="nav-group">
-            <summary>Achievements</summary>
+            <summary>{{ ui.nav.achievements }}</summary>
             <div class="nav-dropdown">
-              <a class="{% if current_url == '/publications/' %}is-active{% endif %}" href="{{ '/publications' | relative_url }}">Publications</a>
-              <a class="{% if current_url == '/invited-talks/' %}is-active{% endif %}" href="{{ '/invited-talks' | relative_url }}">Invited Talks</a>
-              <a class="{% if current_url == '/news/' %}is-active{% endif %}" href="{{ '/news' | relative_url }}">News</a>
+              <a class="{% if current_url == '/publications/' %}is-active{% endif %}" href="{{ '/publications' | prepend: lang_prefix | relative_url }}">{{ ui.nav.publications }}</a>
+              <a class="{% if current_url == '/invited-talks/' %}is-active{% endif %}" href="{{ '/invited-talks' | prepend: lang_prefix | relative_url }}">{{ ui.nav.invited_talks }}</a>
+              <a class="{% if current_url == '/news/' %}is-active{% endif %}" href="{{ '/news' | prepend: lang_prefix | relative_url }}">{{ ui.nav.news }}</a>
             </div>
           </details>
 
           <details class="nav-group" {% if impact_active %}open{% endif %}>
-            <summary>Impact</summary>
+            <summary>{{ ui.nav.impact }}</summary>
             <div class="nav-dropdown">
-              <a class="{% if current_url == '/patents/' %}is-active{% endif %}" href="{{ '/patents' | relative_url }}">Patents</a>
-              <a class="{% if current_url == '/technology-transfer/' %}is-active{% endif %}" href="{{ '/technology-transfer' | relative_url }}">Technology Transfer</a>
-              <a class="{% if current_url == '/scale-up/' %}is-active{% endif %}" href="{{ '/scale-up' | relative_url }}">Scale-up</a>
-              <a class="{% if current_url == '/recognitions/' %}is-active{% endif %}" href="{{ '/recognitions' | relative_url }}">Recognitions</a>
+              <a class="{% if current_url == '/patents/' %}is-active{% endif %}" href="{{ '/patents' | prepend: lang_prefix | relative_url }}">{{ ui.nav.patents }}</a>
+              <a class="{% if current_url == '/technology-transfer/' %}is-active{% endif %}" href="{{ '/technology-transfer' | prepend: lang_prefix | relative_url }}">{{ ui.nav.technology_transfer }}</a>
+              <a class="{% if current_url == '/scale-up/' %}is-active{% endif %}" href="{{ '/scale-up' | prepend: lang_prefix | relative_url }}">{{ ui.nav.scale_up }}</a>
+              <a class="{% if current_url == '/recognitions/' %}is-active{% endif %}" href="{{ '/recognitions' | prepend: lang_prefix | relative_url }}">{{ ui.nav.recognitions }}</a>
             </div>
           </details>
 
-          <a class="{% if current_url == '/join-us/' %}is-active{% endif %}" href="{{ '/join-us' | relative_url }}">Join Us</a>
-          <a class="{% if current_url == '/contact/' or current_url == '/contacts/' %}is-active{% endif %}" href="{{ '/contact' | relative_url }}">Contact</a>
+          <a class="{% if current_url == '/join-us/' %}is-active{% endif %}" href="{{ '/join-us' | prepend: lang_prefix | relative_url }}">{{ ui.nav.join_us }}</a>
+          <a class="{% if current_url == '/contact/' or current_url == '/contacts/' %}is-active{% endif %}" href="{{ '/contact' | prepend: lang_prefix | relative_url }}">{{ ui.nav.contact }}</a>
         </nav>
       </div>
     </header>
@@ -169,12 +204,12 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-copy">
-          <strong>{{ site.data.lab.full_name }}</strong>
+          <strong>{{ lab_name }}</strong>
           {% assign footer_pi = site.data.members | where: "role_group", "Principal Investigator" | first %}
-          <div>{{ footer_pi.name }} | {{ footer_pi.role_group }}</div>
-          <div>{{ site.data.lab.institution }}</div>
+          <div>{{ footer_pi[k_name] | default: footer_pi.name }} | {{ ui.roles[footer_pi.role_group] | default: footer_pi.role_group }}</div>
+          <div>{{ lab_institution }}</div>
           <img class="footer-affiliation" src="{{ '/assets/images/logos/krict-logo.webp' | relative_url }}"
-               alt="{{ site.data.lab.institution }}">
+               alt="{{ lab_institution }}">
         </div>
         <div class="footer-right">
           {% assign footer_email = site.data.lab.contact.emails | first %}
@@ -371,6 +406,11 @@
         const form = document.querySelector('[data-pub-filter]');
         const rows = Array.from(document.querySelectorAll('.pub-list .pub-row'));
         if (form && rows.length) {
+          // "%d papers" / "%d of %d" come from the form's data attributes, so
+          // the Korean page can word the count its own way
+          const fmt = (tpl, ...nums) => nums.reduce((s, n) => s.replace('%d', n), tpl);
+          const countAll = form.getAttribute('data-count-all') || '%d papers';
+          const countSome = form.getAttribute('data-count-some') || '%d of %d';
           const search = form.querySelector('[data-pub-search]');
           const yearSelect = form.querySelector('[data-pub-year]');
           const count = form.querySelector('[data-pub-count]');
@@ -395,7 +435,7 @@
               row.classList.toggle('pub-year-start', rowYear !== lastYear);
               lastYear = rowYear;
             });
-            if (count) count.textContent = (terms.length || year) ? shown + ' of ' + rows.length : rows.length + ' papers';
+            if (count) count.textContent = (terms.length || year) ? fmt(countSome, shown, rows.length) : fmt(countAll, rows.length);
             if (empty) empty.hidden = shown !== 0;
           }
 
@@ -404,7 +444,6 @@
           form.classList.add('is-ready');
           apply();
         }
-
       })();
 
       (function () {

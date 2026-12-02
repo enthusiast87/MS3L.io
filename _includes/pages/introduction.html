@@ -1,0 +1,57 @@
+{% include language.html %}
+{% assign lab = site.data.lab %}
+{% assign intro = lab.introduction %}
+{% assign k_overview = 'overview' | append: sfx %}
+{% assign k_priorities = 'priorities' | append: sfx %}
+{% assign k_alt = 'alt' | append: sfx %}
+{% assign overview = intro[k_overview] | default: intro.overview %}
+{% assign priorities = intro[k_priorities] | default: intro.priorities %}
+
+<div class="page-wrap">
+  <div class="container">
+    <div class="page-card">
+      <h1>{{ intro[k_title] | default: intro.title }}</h1>
+      {% for paragraph in overview %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+
+      <h2>{{ ui.research_priorities }}</h2>
+      <ul>
+        {% for item in priorities %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+
+      <h2>{{ lab.approach[k_title] | default: lab.approach.title }}</h2>
+      <p>{{ lab.approach[k_lead] | default: lab.approach.lead }}</p>
+
+      <div class="card-grid two">
+        {% for area in lab.approach.areas %}
+        <div class="card">
+          <h3>{{ area[k_title] | default: area.title }}</h3>
+          <p>{{ area[k_summary] | default: area.summary }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% assign separations = lab.introduction.separations %}
+    {% if separations and separations.published %}
+    <section class="page-card">
+      <h2>{{ separations[k_title] | default: separations.title }}</h2>
+      <p>{{ separations[k_lead] | default: separations.lead }}</p>
+      {% include diagram-defs.html %}
+      <div class="dgm-grid">
+        {% for item in separations.items %}
+        {% assign item_alt = item[k_alt] | default: item.alt %}
+        <article class="dgm-card">
+          <h3>{{ item[k_title] | default: item.title }}</h3>
+          <p>{{ item[k_summary] | default: item.summary }}</p>
+          {% include process-diagram.html key=item.key alt=item_alt %}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</div>

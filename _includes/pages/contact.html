@@ -1,0 +1,23 @@
+{% include language.html %}
+{% assign contact = site.data.lab.contact %}
+
+<div class="page-wrap">
+  <div class="container">
+    <div class="page-card">
+      <h1>{{ contact[k_title] | default: contact.title }}</h1>
+      <p>{{ contact[k_note] | default: contact.note }}</p>
+      <p><strong>{{ ui.institution_label }}</strong> {{ site.data.lab[k_institution] | default: site.data.lab.institution }}</p>
+      <p><strong>{{ ui.address_label }}</strong> {{ contact[k_address] | default: contact.address }}</p>
+
+      <p><strong>{{ ui.email_label }}</strong></p>
+      <ul>
+        {% for item in contact.emails %}
+        <li><a class="inline-link" href="mailto:{{ item }}">{{ item }}</a></li>
+        {% endfor %}
+      </ul>
+      <p><strong>{{ ui.phone_label }}</strong> {{ contact.phone }}</p>
+
+      <p>{{ ui.contact_join_before }}<a class="inline-link" href="{{ '/join-us' | prepend: lang_prefix | relative_url }}">{{ ui.contact_join_link }}</a>{{ ui.contact_join_after }}</p>
+    </div>
+  </div>
+</div>

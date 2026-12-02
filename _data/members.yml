@@ -1,14 +1,18 @@
 - name: Jihoon Kim
+  name_ko: 김지훈
   aliases:
     - Ji Hoon Kim
     - J. H. Kim
   role_group: Principal Investigator
   position: Principal Researcher | Associate Professor
+  position_ko: 책임연구원 | 부교수
   affiliation: Korea Research Institute of Chemical Technology (KRICT) | University of Science and Technology (UST)
+  affiliation_ko: 한국화학연구원 | 과학기술연합대학원대학교(UST)
   email: jh.kim@krict.re.kr
   orcid: 0000-0003-2012-9904
   scholar: yDPiJpYAAAAJ
   research: Membrane-based sustainable separation, resource recovery, and energy-related applications
+  research_ko: 분리막 기반 지속가능 분리, 자원 회수, 에너지 응용
   bio: Leads MS<sup>3</sup>L with a focus on membrane science for sustainable chemical processing, circular resource systems, and energy-related separations.
   image_url: /assets/images/members/jihoon_kim.webp
 
@@ -18,60 +22,103 @@
   image_url: /assets/images/members/khilola_kholmizaeva.webp
   role_group: Ph.D. Student
   position: UST-KOICA Program (2023.03 - present)
+  position_ko: UST-KOICA 프로그램 (2023.03 - 현재)
   affiliation: University of Science and Technology (UST) | UST-KOICA Program | Co-supervised with Prof. Young Kyu Hwang
+  affiliation_ko: 과학기술연합대학원대학교(UST) | UST-KOICA 프로그램 | 황영규 교수 공동지도
   degree: Ph.D. Program
+  degree_ko: 박사과정
   period: 2023.03 - present
+  period_ko: 2023.03 - 현재
   research: Bipolar membrane electrodialysis, water dissociation catalyst, bipolar membrane, anion exchange membrane, electrified crystallization
+  research_ko: 바이폴라막 전기투석, 물 분해 촉매, 바이폴라막, 음이온교환막, 전기화학적 결정화
   achievements:
     - KRICT press release and national media coverage (March 2026)
     - Chemical Engineering Journal (First author, 2026)
     - "Applied Catalysis B: Environment and Energy (Co-author, 2026)"
     - ACS Sustainable Chemistry & Engineering (Co-author, 2025)
     - One Korean registered patent (2026)
+  achievements_ko:
+    - 한국화학연구원 보도자료 및 국내 언론 보도 (2026년 3월)
+    - Chemical Engineering Journal (제1저자, 2026)
+    - "Applied Catalysis B: Environment and Energy (공저자, 2026)"
+    - ACS Sustainable Chemistry & Engineering (공저자, 2025)
+    - 국내 등록특허 1건 (2026)
 
 - name: Suyeon Park
+  name_ko: 박수연
   aliases:
     - Su Yeon Park
   image_url: /assets/images/members/suyeon_park.webp
   role_group: Internship Master Researcher
   position: Internship Master Researcher (2026.09 - present)
+  position_ko: 석사 인턴연구원 (2026.09 - 현재)
   affiliation: Korea Research Institute of Chemical Technology (KRICT)
+  affiliation_ko: 한국화학연구원
   degree: M.S., Yonsei University
+  degree_ko: 석사, 연세대학교
   period: 2026.09 - present
+  period_ko: 2026.09 - 현재
   research: Diffusion dialysis, cation exchange membrane, polymer synthesis, thin-film composite membrane fabrication, system-level investigation
+  research_ko: 확산투석, 양이온교환막, 고분자 합성, 박막 복합막 제조, 시스템 수준 연구
   achievements:
     - Best oral presentation award (MSK Fall 2025)
     - Best poster presentation award (MSK Spring 2025)
     - Chemical Engineering Journal (First author, 2025)
     - ACS Sustainable Chemistry & Engineering (Co-author, 2025)
     - Two Korean registered patents (2024, 2025)
+  achievements_ko:
+    - 우수 구두발표상 (한국막학회 2025 추계)
+    - 우수 포스터발표상 (한국막학회 2025 춘계)
+    - Chemical Engineering Journal (제1저자, 2025)
+    - ACS Sustainable Chemistry & Engineering (공저자, 2025)
+    - 국내 등록특허 2건 (2024, 2025)
 
 - name: Yourim Noh
+  name_ko: 노유림
   aliases:
     - You Rim Noh
   image_url: /assets/images/members/yourim_noh.webp
   role_group: Internship Master Researcher
   position: Internship Master Researcher (2026.09 - present)
+  position_ko: 석사 인턴연구원 (2026.09 - 현재)
   affiliation: Korea Research Institute of Chemical Technology (KRICT)
+  affiliation_ko: 한국화학연구원
   degree: M.S., Korea University
+  degree_ko: 석사, 고려대학교
   period: 2026.09 - present
+  period_ko: 2026.09 - 현재
   research: Bipolar membrane electrodialysis, bipolar membrane fabrication, catalyst modification, electrochemical analysis, system-level investigation
+  research_ko: 바이폴라막 전기투석, 바이폴라막 제조, 촉매 개질, 전기화학 분석, 시스템 수준 연구
   achievements:
     - KRICT best research achievement news release (2025)
     - ACS Sustainable Chemistry & Engineering (First author, 2025)
     - Chemical Engineering Journal (Co-author, 2025)
     - Two Korean registered patents (2024, 2025)
+  achievements_ko:
+    - 한국화학연구원 우수 연구성과 보도 (2025)
+    - ACS Sustainable Chemistry & Engineering (제1저자, 2025)
+    - Chemical Engineering Journal (공저자, 2025)
+    - 국내 등록특허 2건 (2024, 2025)
 
 - name: Dr. Hyeokjun Seo
+  name_ko: 서혁준 박사
   aliases:
     - Hyeok Jun Seo
   image_url: /assets/images/members/hyeokjun_seo.webp
   role_group: Postdoctoral Researcher
   position: Postdoctoral Researcher (2025.03 - present)
+  position_ko: 박사후연구원 (2025.03 - 현재)
   affiliation: Korea Research Institute of Chemical Technology (KRICT)
+  affiliation_ko: 한국화학연구원
   degree: Ph.D., KAIST
+  degree_ko: 박사, KAIST
   period: 2025.03 - present
+  period_ko: 2025.03 - 현재
   research: Organic solvent nanofiltration, membrane fabrication, plastic recycling, iterative synthesis
+  research_ko: 유기용매 나노여과, 분리막 제조, 플라스틱 재활용, 반복 합성
   achievements:
     - Chemical Engineering Journal (Co-author, 2026)
     - One Korean registered patent (2026)
+  achievements_ko:
+    - Chemical Engineering Journal (공저자, 2026)
+    - 국내 등록특허 1건 (2026)

@@ -1,0 +1,59 @@
+{%- comment -%}
+  Language context for a page. Every page include and the layout start by
+  including this file; the variables it assigns stay visible afterwards.
+
+    lang         'en' or 'ko', from the page's front matter (`lang: ko`), en by default
+    ui           the interface strings for that language, from _data/ui.yml
+    lang_prefix  '' or '/ko', prepended to every internal link
+    sfx          '' or '_ko': the suffix of the content field for this language
+    k_<field>    the field name to read for this language, e.g. k_title is
+                 'title' on the English site and 'title_ko' on the Korean one
+    content_lang ' lang="en"' on a non-English page, else empty: put it on an
+                 element whose text stays English (paper titles, talks), so
+                 a screen reader does not read English with Korean rules
+
+  Read a translated field as item[k_title] piped through default: item.title,
+  so the English text shows where the Korean field is missing. That fallback
+  is deliberate (the page never has a hole) and is caught before deploy by
+  scripts/check_ko.py, which fails the build when a required _ko field is
+  absent. A field not in the list below is read the same way after a one-off
+  assign of 'field' appended with sfx.
+
+  Written without a single brace pair on purpose: Ruby's Liquid tokenises the
+  body of a comment block, so a tag or output written here as an example would
+  be parsed, and a malformed one breaks the build.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign ui = site.data.ui[lang] -%}
+{%- if lang == 'en' -%}
+  {%- assign sfx = '' -%}
+  {%- assign lang_prefix = '' -%}
+{%- else -%}
+  {%- assign sfx = '_' | append: lang -%}
+  {%- assign lang_prefix = '/' | append: lang -%}
+{%- endif -%}
+{%- assign k_title = 'title' | append: sfx -%}
+{%- assign k_summary = 'summary' | append: sfx -%}
+{%- assign k_lead = 'lead' | append: sfx -%}
+{%- assign k_detail = 'detail' | append: sfx -%}
+{%- assign k_note = 'note' | append: sfx -%}
+{%- assign k_body = 'body' | append: sfx -%}
+{%- assign k_name = 'name' | append: sfx -%}
+{%- assign k_label = 'label' | append: sfx -%}
+{%- assign k_full_name = 'full_name' | append: sfx -%}
+{%- assign k_institution = 'institution' | append: sfx -%}
+{%- assign k_image_alt = 'image_alt' | append: sfx -%}
+{%- assign k_one_liner = 'one_liner' | append: sfx -%}
+{%- assign k_why_it_matters = 'why_it_matters' | append: sfx -%}
+{%- assign k_visual_caption = 'visual_caption' | append: sfx -%}
+{%- assign k_sponsor = 'sponsor' | append: sfx -%}
+{%- assign k_organization = 'organization' | append: sfx -%}
+{%- assign k_affiliation = 'affiliation' | append: sfx -%}
+{%- assign k_position = 'position' | append: sfx -%}
+{%- assign k_degree = 'degree' | append: sfx -%}
+{%- assign k_research = 'research' | append: sfx -%}
+{%- assign k_now = 'now' | append: sfx -%}
+{%- assign k_address = 'address' | append: sfx -%}
+{%- assign k_mission = 'mission' | append: sfx -%}
+{%- assign k_period = 'period' | append: sfx -%}
+{%- capture content_lang -%}{%- if lang != 'en' %} lang="en"{% endif -%}{%- endcapture -%}

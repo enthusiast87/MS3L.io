@@ -130,9 +130,15 @@ def fallback_validate():
     return 0
 
 
+def check_korean():
+    # The Korean pages fall back to English where a `_ko` field is missing;
+    # scripts/check_ko.py is what makes that visible. CI runs it too.
+    return subprocess.run([sys.executable, str(ROOT / "scripts" / "check_ko.py")], cwd=ROOT).returncode
+
+
 if shutil.which("ruby"):
     result = subprocess.run(["ruby", str(validator)], cwd=ROOT)
-    sys.exit(result.returncode)
+    sys.exit(result.returncode or check_korean())
 
 print("Ruby was not found; running Python fallback validation.")
-sys.exit(fallback_validate())
+sys.exit(fallback_validate() or check_korean())

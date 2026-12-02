@@ -1,0 +1,51 @@
+{% include language.html %}
+{% assign join = site.data.lab.join_us %}
+{% assign contact = site.data.lab.contact %}
+{% assign primary_email = contact.emails | first %}
+{% assign pi = site.data.members | where: "role_group", "Principal Investigator" | first %}
+{% assign k_inquiry_note = 'position_inquiry_note' | append: sfx %}
+{% assign k_inquiry_items = 'position_inquiry_items' | append: sfx %}
+{% assign inquiry_items = contact[k_inquiry_items] | default: contact.position_inquiry_items %}
+
+<div class="page-wrap">
+  <div class="container">
+    <div class="page-card">
+      <h1>{{ join[k_title] | default: join.title }}</h1>
+      <p>{{ join[k_body] | default: join.body }}</p>
+    </div>
+
+    <section class="profile-section">
+      <h2 class="section-title section-title-sm">{{ join.positions[k_title] | default: join.positions.title }}</h2>
+      <div class="card-grid three">
+        {% for item in join.positions.items %}
+        <div class="card">
+          <h3>{{ item[k_title] | default: item.title }}</h3>
+          <p>{{ item[k_summary] | default: item.summary }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="profile-section">
+      <h2 class="section-title section-title-sm">{{ ui.how_to_reach_out }}</h2>
+      <div class="card-grid two">
+        <div class="card">
+          <h3>{{ ui.start_with_email }}</h3>
+          <p>{{ contact[k_inquiry_note] | default: contact.position_inquiry_note }}</p>
+          <ol class="joinus-steps">
+            {% for item in inquiry_items %}
+            <li><span class="joinus-step-num">{{ forloop.index }}</span><span>{{ item }}</span></li>
+            {% endfor %}
+          </ol>
+        </div>
+        <div class="card">
+          <h3>{{ ui.where_to_send }}</h3>
+          <p><strong>{{ pi[k_name] | default: pi.name }}</strong> | {{ ui.roles[pi.role_group] | default: pi.role_group }}</p>
+          <p>{{ site.data.lab[k_institution] | default: site.data.lab.institution }}, {{ ui.city }}</p>
+          <p><a class="inline-link" href="mailto:{{ primary_email }}">{{ primary_email }}</a></p>
+          <p class="joinus-send"><a class="btn btn-primary" href="mailto:{{ primary_email }}">{{ ui.email_the_pi }}</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

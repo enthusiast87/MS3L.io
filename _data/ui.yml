@@ -1,0 +1,319 @@
+# Interface strings in both languages: navigation, headings, labels and date
+# formats that are written in the templates rather than in the content files.
+# Every key under `en` has a twin under `ko`; scripts/check_ko.py fails when one
+# is missing. Templates read them through `ui`, set by _includes/lang.html.
+#
+# Content (leads, titles, summaries) does not live here - it sits beside the
+# English in the other _data files as `<field>_ko`. See docs/content-guide.md.
+en:
+  site_description: Membrane-based Sustainable Separation Solutions Laboratory
+  og_locale: en_US
+  og_image_alt: MS3L, Membrane-based Sustainable Separation Solutions Laboratory, KRICT
+  skip_to_content: Skip to content
+  home_aria: MS3L home
+  menu: Menu
+  language: Language
+  lang_en: English
+  lang_ko: 한국어
+  nav:
+    home: Home
+    people: People
+    pi: PI
+    members: Members
+    research: Research
+    introduction: Introduction
+    themes: Themes
+    projects: Projects
+    achievements: Achievements
+    publications: Publications
+    invited_talks: Invited Talks
+    news: News
+    impact: Impact
+    patents: Patents
+    technology_transfer: Technology Transfer
+    scale_up: Scale-up
+    recognitions: Recognitions
+    join_us: Join Us
+    contact: Contact
+  # role_group values from members.yml, as shown on cards, the PI page and the footer
+  roles:
+    Principal Investigator: Principal Investigator
+    Postdoctoral Researcher: Postdoctoral Researcher
+    Internship Master Researcher: Internship Master Researcher
+    Ph.D. Student: Ph.D. Student
+    M.S. Student: M.S. Student
+  # Ruby strftime formats; %-d and %-m drop the leading zero
+  date_month: "%b %Y"
+  date_long: "%B %-d, %Y"
+  date_iso: "%Y-%m-%d"
+  city: Daejeon
+
+  # home
+  hero_research: Research
+  hero_process_label: Selective transport
+  hero_process_claim: From complex mixtures<br>to sustainable solutions.
+  hero_feed: Feed
+  hero_product: Product
+  hero_news_heading: Notice / News
+  more_news: More news
+  card_pi: Principal Investigator
+  card_members: Members
+  card_members_text: Graduate students and postdoctoral researchers in MS<sup>3</sup>L.
+  card_projects: Current Projects
+  card_projects_text: National R&amp;D and CCU related ongoing projects.
+  card_join: Join Us
+  card_join_text: Open to students and researchers in membrane science and sustainable separations.
+  themes_cta: View detailed theme summaries and figures
+  featured_publications: Featured Publications
+  featured_publications_lead: Representative work from the lab, spanning membrane materials, separations, and process design.
+  all_publications_cta: View full publication list
+  research_contact: Research Contact
+  research_contact_text: We welcome inquiries about research collaboration, student opportunities, and membrane-enabled separation topics connected to the themes above.
+  get_in_touch: Get in touch
+
+  # introduction
+  research_priorities: Research Priorities
+
+  # research themes
+  research_themes: Research Themes
+  research_intro: MS<sup>3</sup>L develops membrane-enabled separations for sustainable chemical processing, circular resource systems, and energy-related applications. Select a theme to see its figure, core topics, methods, and selected papers.
+  open_details_aria: Open %s details
+  examples_aria: "%s application examples"
+  details: Details
+  close: Close
+  figure_shows: What the figure shows
+  core_topics: Core topics
+  methods: Methods and approach
+  selected_papers: Selected papers
+
+  # projects
+  ongoing_projects: Ongoing projects
+  previous_projects: Previous projects
+
+  # join us
+  how_to_reach_out: How to reach out
+  start_with_email: Start with a short email
+  where_to_send: Where to send it
+  email_the_pi: Email the PI
+
+  # principal investigator
+  current_positions: Current positions
+  research_focus: "Research focus:"
+  career_history: Career history
+  short_biography: Short Biography
+  research_interests: Research Interests
+  profile_photo_alt: "%s profile photo"
+
+  # members
+  postdoctoral_researchers: Postdoctoral Researchers
+  internship_master_researchers: Internship Master Researchers
+  students: Students
+  alumni: Alumni
+  alumni_lead: Degrees completed in MS<sup>3</sup>L. Members who stayed on in the lab are also listed above.
+  now: Now
+  affiliation: Affiliation
+  degree: Degree
+  period: Period
+  research: "Research:"
+  highlights: Highlights
+
+  # contact
+  institution_label: "Institution:"
+  address_label: "Address:"
+  email_label: "Email:"
+  phone_label: "Phone:"
+  contact_join_before: "Interested in joining the lab? See "
+  contact_join_link: Join Us
+  contact_join_after: " for positions and how to reach out."
+
+  # impact pages
+  technology_transfer: Technology Transfer
+  scale_up: Scale-up
+  what_we_work_on: What we work on
+  plant_pilot_work: Plant and pilot-scale work
+  recognitions: Recognitions
+  registered: registered
+  # the registration line: %o is the office below, %n the number parsed from the entry
+  patent_registration: "%o %n"
+  # "<office> <number>" on the patents page; the number comes from the entry
+  patent_office:
+    KR: Korean Patent Registration Number
+    US: US Patent Registration Number
+    JP: Japanese Patent Registration Number
+    CN: Chinese Patent Registration Number
+
+  # news
+  related: Related
+
+  # publications
+  featured: Featured
+  read_the_paper: Read the paper &rarr;
+  previous_paper: Previous paper
+  next_paper: Next paper
+  all_publications: All publications
+  filter_aria: Filter publications by title, author or journal
+  filter_placeholder: Title, author or journal
+  year: Year
+  all_years: All years
+  support: "Support:"
+  # %d placeholders are filled by the layout script, in order
+  pub_count_all: "%d papers"
+  pub_count_some: "%d of %d"
+  no_publications_match: No publications match. Clear the filter to see the full list.
+
+  # invited talks
+  upcoming: Upcoming
+
+ko:
+  site_description: 한국화학연구원 분리막 기반 지속가능 분리 솔루션 연구실
+  og_locale: ko_KR
+  og_image_alt: MS3L, 분리막 기반 지속가능 분리 솔루션 연구실, 한국화학연구원
+  skip_to_content: 본문으로 건너뛰기
+  home_aria: MS3L 홈
+  menu: 메뉴
+  language: 언어
+  lang_en: English
+  lang_ko: 한국어
+  nav:
+    home: 홈
+    people: 구성원
+    pi: 연구책임자
+    members: 연구원
+    research: 연구
+    introduction: 연구실 소개
+    themes: 연구 분야
+    projects: 연구 과제
+    achievements: 연구 성과
+    publications: 논문
+    invited_talks: 초청 강연
+    news: 소식
+    impact: 성과 확산
+    patents: 특허
+    technology_transfer: 기술이전
+    scale_up: 스케일업
+    recognitions: 수상 및 선정
+    join_us: 연구원 모집
+    contact: 연락처
+  roles:
+    Principal Investigator: 연구책임자
+    Postdoctoral Researcher: 박사후연구원
+    Internship Master Researcher: 석사 인턴연구원
+    Ph.D. Student: 박사과정
+    M.S. Student: 석사과정
+  date_month: "%Y년 %-m월"
+  date_long: "%Y년 %-m월 %-d일"
+  date_iso: "%Y-%m-%d"
+  city: 대전
+
+  # home
+  hero_research: 연구 분야
+  hero_process_label: 선택적 투과
+  hero_process_claim: 복잡한 혼합물에서<br>지속가능한 솔루션으로.
+  hero_feed: 원료
+  hero_product: 제품
+  hero_news_heading: 공지 / 소식
+  more_news: 소식 더 보기
+  card_pi: 연구책임자
+  card_members: 구성원
+  card_members_text: MS<sup>3</sup>L의 대학원생과 박사후연구원.
+  card_projects: 수행 과제
+  card_projects_text: 국가 R&amp;D 과제와 CCU 관련 수행 중인 과제.
+  card_join: 연구원 모집
+  card_join_text: 분리막 과학과 지속가능 분리 공정에 관심 있는 학생과 연구자를 환영합니다.
+  themes_cta: 연구 분야별 상세 설명과 그림 보기
+  featured_publications: 대표 논문
+  featured_publications_lead: 분리막 소재, 분리 공정, 공정 설계를 아우르는 연구실의 대표 연구입니다.
+  all_publications_cta: 전체 논문 목록 보기
+  research_contact: 연구 협력 문의
+  research_contact_text: 연구 협력, 학생 참여, 그리고 위 연구 분야와 관련된 분리막 기반 분리 기술에 관한 문의를 환영합니다.
+  get_in_touch: 문의하기
+
+  # introduction
+  research_priorities: 중점 연구 분야
+
+  # research themes
+  research_themes: 연구 분야
+  research_intro: MS<sup>3</sup>L은 지속가능한 화학 공정, 자원 순환 시스템, 에너지 관련 응용을 위한 분리막 기반 분리 기술을 개발합니다. 분야를 선택하면 대표 그림, 핵심 주제, 연구 방법, 주요 논문을 볼 수 있습니다.
+  open_details_aria: "%s 상세 보기"
+  examples_aria: "%s 응용 사례"
+  details: 상세 보기
+  close: 닫기
+  figure_shows: 그림 설명
+  core_topics: 핵심 주제
+  methods: 연구 방법
+  selected_papers: 주요 논문
+
+  # projects
+  ongoing_projects: 수행 중인 과제
+  previous_projects: 완료 과제
+
+  # join us
+  how_to_reach_out: 지원 방법
+  start_with_email: 간단한 이메일로 시작하세요
+  where_to_send: 보낼 곳
+  email_the_pi: 연구책임자에게 이메일 보내기
+
+  # principal investigator
+  current_positions: 현재 직위
+  research_focus: "연구 분야:"
+  career_history: 경력
+  short_biography: 약력
+  research_interests: 연구 관심 분야
+  profile_photo_alt: "%s 프로필 사진"
+
+  # members
+  postdoctoral_researchers: 박사후연구원
+  internship_master_researchers: 석사 인턴연구원
+  students: 학생연구원
+  alumni: 졸업생
+  alumni_lead: MS<sup>3</sup>L에서 학위를 마친 구성원입니다. 연구실에 계속 재직 중인 구성원은 위에도 함께 표시됩니다.
+  now: 현재
+  affiliation: 소속
+  degree: 학위
+  period: 기간
+  research: "연구 분야:"
+  highlights: 주요 성과
+
+  # contact
+  institution_label: "기관:"
+  address_label: "주소:"
+  email_label: "이메일:"
+  phone_label: "전화:"
+  contact_join_before: "연구실 지원에 관심이 있으신가요? 모집 분야와 지원 방법은 "
+  contact_join_link: 연구원 모집
+  contact_join_after: " 페이지에서 확인하실 수 있습니다."
+
+  # impact pages
+  technology_transfer: 기술이전
+  scale_up: 스케일업
+  what_we_work_on: 주요 연구 내용
+  plant_pilot_work: 플랜트 및 파일럿 규모 실적
+  recognitions: 수상 및 선정
+  registered: 등록
+  patent_registration: "%o 제%n호"
+  patent_office:
+    KR: 대한민국 등록특허
+    US: 미국 등록특허
+    JP: 일본 등록특허
+    CN: 중국 등록특허
+
+  # news
+  related: 관련 기사
+
+  # publications
+  featured: 대표 논문
+  read_the_paper: 논문 보기 &rarr;
+  previous_paper: 이전 논문
+  next_paper: 다음 논문
+  all_publications: 전체 논문
+  filter_aria: 제목, 저자 또는 학술지로 논문 검색
+  filter_placeholder: 제목, 저자 또는 학술지
+  year: 연도
+  all_years: 전체 연도
+  support: "지원:"
+  pub_count_all: "논문 %d편"
+  pub_count_some: "%d / %d편"
+  no_publications_match: 조건에 맞는 논문이 없습니다. 필터를 지우면 전체 목록이 표시됩니다.
+
+  # invited talks
+  upcoming: 예정

@@ -1,0 +1,131 @@
+{% include language.html %}
+{% assign k_examples = 'application_examples' | append: sfx %}
+{% assign k_visual_points = 'visual_points' | append: sfx %}
+{% assign k_topics = 'topics' | append: sfx %}
+{% assign k_key_methods = 'key_methods' | append: sfx %}
+
+<div class="page-wrap">
+  <div class="container research-page">
+    <div class="page-card">
+      <h1>{{ ui.research_themes }}</h1>
+      <p>
+        {{ ui.research_intro }}
+      </p>
+    </div>
+
+    <div class="card-grid two research-theme-grid">
+      {% for item in site.data.research %}
+      {% assign item_title = item[k_title] | default: item.title %}
+      {% assign item_examples = item[k_examples] | default: item.application_examples %}
+      <article class="research-card research-card-clickable" role="button" tabindex="0"
+               data-modal-open="research-details-{{ forloop.index }}"
+               aria-label="{{ ui.open_details_aria | replace: '%s', item_title }}">
+        <div class="research-card-figure">
+          <img src="{{ item.image | relative_url }}" alt="{{ item[k_image_alt] | default: item.image_alt | default: item_title }}" loading="lazy">
+        </div>
+
+        <div class="research-card-caption">
+          <div class="research-card-label">{{ item_title }}</div>
+          <h2>{{ item[k_one_liner] | default: item.one_liner }}</h2>
+        </div>
+
+        <div class="research-card-body">
+          <p>{{ item[k_why_it_matters] | default: item.why_it_matters }}</p>
+          {% if item_examples %}
+          <div class="research-chip-row" aria-label="{{ ui.examples_aria | replace: '%s', item_title }}">
+            {% for example in item_examples %}
+            <span class="research-chip">{{ example }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+          <div class="research-card-actions">
+            <span class="research-details-button">
+              {{ ui.details }}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% comment %}
+  One dialog per theme: the whole card opens it, matching the card-link grammar
+  used on the home page. The figure lives inside the dialog with its caption.
+{% endcomment %}
+{% for item in site.data.research %}
+{% assign item_title = item[k_title] | default: item.title %}
+{% assign item_points = item[k_visual_points] | default: item.visual_points %}
+{% assign item_topics = item[k_topics] | default: item.topics %}
+{% assign item_methods = item[k_key_methods] | default: item.key_methods %}
+<div class="content-modal" id="research-details-{{ forloop.index }}" hidden>
+  <div class="content-modal-panel research-details-panel">
+    <button class="modal-close" type="button" data-modal-close>{{ ui.close }}</button>
+
+    <div class="research-details-head">
+      <div class="research-card-label">{{ item_title }}</div>
+      <h2>{{ item[k_one_liner] | default: item.one_liner }}</h2>
+      <p>{{ item[k_why_it_matters] | default: item.why_it_matters }}</p>
+    </div>
+
+    <div class="research-figure-stage research-details-figure">
+      <img src="{{ item.image | relative_url }}" alt="{{ item[k_image_alt] | default: item.image_alt | default: item_title }}">
+    </div>
+    {% if item.visual_caption %}
+    <p class="research-figure-caption">{{ item[k_visual_caption] | default: item.visual_caption }}</p>
+    {% endif %}
+
+    {% if item_points %}
+    <section class="research-details-section">
+      <h3>{{ ui.figure_shows }}</h3>
+      <ul>
+        {% for point in item_points %}
+        <li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if item_topics or item_methods %}
+    <div class="research-details-columns">
+      {% if item_topics %}
+      <section class="research-details-section">
+        <h3>{{ ui.core_topics }}</h3>
+        <ul>
+          {% for topic in item_topics %}
+          <li>{{ topic }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% if item_methods %}
+      <section class="research-details-section">
+        <h3>{{ ui.methods }}</h3>
+        <ul>
+          {% for method in item_methods %}
+          <li>{{ method }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if item.selected_papers %}
+    <section class="research-details-section">
+      <h3>{{ ui.selected_papers }}</h3>
+      <div class="card-grid two"{{ content_lang }}>
+        {% for paper in item.selected_papers %}
+        <div class="list-card publication-entry">
+          <div class="list-meta">{{ paper.year }} | {{ paper.venue }}</div>
+          <strong><a class="publication-link" href="{{ paper.url }}">{{ paper.title }}</a></strong>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}

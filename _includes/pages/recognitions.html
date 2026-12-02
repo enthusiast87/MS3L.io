@@ -1,0 +1,22 @@
+{% include language.html %}
+{% assign recognitions = site.data.lab.recognitions %}
+
+<div class="page-wrap">
+  <div class="container">
+    <div class="page-card">
+      <h1>{{ ui.recognitions }}</h1>
+      <p>{{ recognitions[k_lead] | default: recognitions.lead }}</p>
+    </div>
+
+    <div class="card-grid two impact-grid">
+      {% for item in recognitions.items %}
+      <article class="card impact-experience-card">
+        {% if item.year %}<div class="list-meta">{{ item.year }}</div>{% endif %}
+        <h3>{{ item[k_title] | default: item.title }}</h3>
+        <p>{{ item[k_summary] | default: item.summary }}</p>
+        {% if item.detail %}<p class="impact-experience-detail">{{ item[k_detail] | default: item.detail }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>

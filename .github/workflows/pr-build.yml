@@ -1,0 +1,48 @@
+# Builds a pull request the way pages.yml builds main, without deploying, so a
+# branch can be checked in the Actions log before it reaches ms3l.org. The
+# same Korean check runs first; the last step proves the /ko/ pages, their
+# hreflang pairs and the sitemap entries came out of the real Jekyll build.
+name: Build check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python for the Korean check
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the Korean twins of the content fields
+        run: |
+          python -m pip install --quiet pyyaml
+          python scripts/check_ko.py
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Check the Korean pages in the build output
+        run: |
+          set -e
+          for p in index introduction research projects join-us principal-investigator members contact technology-transfer scale-up recognitions news patents publications invited-talks; do
+            test -f "_site/ko/$p.html" || { echo "missing _site/ko/$p.html"; exit 1; }
+            grep -q 'hreflang="ko"' "_site/$p.html"
+            grep -q 'hreflang="en"' "_site/ko/$p.html"
+          done
+          grep -q '<html lang="ko">' _site/ko/index.html
+          grep -q '<html lang="en">' _site/index.html
+          echo "Korean URLs in the sitemap: $(grep -c 'ms3l.org/ko/' _site/sitemap.xml)"
+          test "$(grep -c 'ms3l.org/ko/' _site/sitemap.xml)" -eq 15

@@ -92,9 +92,14 @@ main {
 
 .header-inner {
   display: grid;
-  grid-template-columns: auto 1fr;
+  /* brand | navigation | language switch; .header-tools takes the third
+     column through `order`, see "Language switch" at the end of the file.
+     The row has 1180px for a 420px brand, seven links and the switch, so the
+     column gap and the link gap below are what keep the English nav on one
+     line: the brand column cannot give (its subtitle's first line is 397px). */
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 18px 28px;
+  gap: 18px 16px;
   padding: 18px 0;
 }
 
@@ -154,7 +159,7 @@ main {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 6px;
   justify-content: flex-end;
   align-items: center;
   min-width: 0;
@@ -2663,5 +2668,91 @@ a.news-link-chip:hover { background: rgba(0, 117, 194, 0.12); }
   .dgm-a-cross, .dgm-a-bounce, .dgm-a-spin {
     animation: none;
     opacity: 0.9;
+  }
+}
+
+/* Language switch ---------------------------------------------------------- */
+
+/* EN/KO beside the menu button. In the DOM it sits between the brand and the
+   nav so the Menu button keeps its place in the tab order; `order` moves it to
+   the last grid column on a wide screen, where the nav is a row of links. */
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  order: 3;
+  justify-self: end;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.lang-switch a {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+}
+
+.lang-switch a:hover {
+  color: var(--strong);
+  background: rgba(0, 92, 165, 0.14);
+}
+
+.lang-switch a.is-active {
+  color: #ffffff;
+  background: var(--ms3l-gradient);
+}
+
+/* Korean breaks lines between words, never inside one. overflow-wrap on the
+   text elements above still splits a word that would otherwise overflow. */
+:lang(ko) {
+  word-break: keep-all;
+}
+
+/* The PI's current posts: the Korean titles differ in length (책임연구원,
+   부교수), so with the flex row the dashes and the institutions start at
+   different x and the two rows read ragged. On the Korean page the list is a
+   two-column grid, the titles one column and the institutions the other, with
+   the dash leading the institution so it lines up too. English keeps the flex
+   row and its trailing dash: its titles are near-equal in length and its
+   institution names are long enough to want the full width when they wrap. */
+:lang(ko) .pi-positions {
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+}
+
+:lang(ko) .pi-positions li {
+  display: contents;
+}
+
+:lang(ko) .pi-position-title::after {
+  content: none;
+}
+
+:lang(ko) .pi-position-org::before {
+  content: "— ";
+  color: var(--line);
+}
+
+/* After the base rule, as docs/content-guide.md asks: on a narrow screen the
+   header is brand | tools on one row and the nav on the next, so the switch
+   goes back to document order and sits beside the Menu button. */
+@media (max-width: 1040px) {
+  .header-tools {
+    order: 0;
+    align-self: start;
   }
 }
