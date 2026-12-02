@@ -156,9 +156,6 @@ en:
   year: Year
   all_years: All years
   support: "Support:"
-  cite: Cite
-  copy: Copy
-  copied: Copied
   # %d placeholders are filled by the layout script, in order
   pub_count_all: "%d papers"
   pub_count_some: "%d of %d"
@@ -314,9 +311,6 @@ ko:
   year: 연도
   all_years: 전체 연도
   support: "지원:"
-  cite: 인용
-  copy: 복사
-  copied: 복사됨
   pub_count_all: "논문 %d편"
   pub_count_some: "%d / %d편"
   no_publications_match: 조건에 맞는 논문이 없습니다. 필터를 지우면 전체 목록이 표시됩니다.
