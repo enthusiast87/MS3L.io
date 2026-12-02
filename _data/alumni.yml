@@ -3,15 +3,27 @@
 # Co-supervision belongs here rather than on the current member card: it is a
 # fact about the degree, not about the person's present role.
 - name: Suyeon Park
+  name_ko: 박수연
   degree: M.S. in Chemical and Biomolecular Engineering
+  degree_ko: 화공생명공학 석사
   institution: Yonsei University | Co-supervised with Prof. Dae Woo Kim
+  institution_ko: 연세대학교 | 김대우 교수 공동지도
   period: 2024 Fall - 2026.08
+  period_ko: 2024년 가을 - 2026.08
   research: Diffusion dialysis, cation exchange membrane, polymer synthesis, thin-film composite membrane fabrication
+  research_ko: 확산투석, 양이온교환막, 고분자 합성, 박막 복합막 제조
   now: Internship Master Researcher, MS<sup>3</sup>L
+  now_ko: 석사 인턴연구원, MS<sup>3</sup>L
 
 - name: Yourim Noh
+  name_ko: 노유림
   degree: M.S. in Chemical and Biological Engineering
+  degree_ko: 화공생명공학 석사
   institution: Korea University | Co-supervised with Prof. Gwang Ho Song
+  institution_ko: 고려대학교 | 송광호 교수 공동지도
   period: 2024 Fall - 2026.08
+  period_ko: 2024년 가을 - 2026.08
   research: Bipolar membrane electrodialysis, bipolar membrane fabrication, catalyst modification, electrochemical analysis
+  research_ko: 바이폴라막 전기투석, 바이폴라막 제조, 촉매 개질, 전기화학 분석
   now: Internship Master Researcher, MS<sup>3</sup>L
+  now_ko: 석사 인턴연구원, MS<sup>3</sup>L

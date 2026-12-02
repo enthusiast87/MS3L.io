@@ -1,0 +1,34 @@
+{% include language.html %}
+{% assign scale = site.data.lab.scale_up %}
+{% assign k_focus = 'focus' | append: sfx %}
+{% assign focus = scale[k_focus] | default: scale.focus %}
+
+<div class="page-wrap">
+  <div class="container">
+    <div class="page-card">
+      <h1>{{ ui.scale_up }}</h1>
+      <p>{{ scale[k_lead] | default: scale.lead }}</p>
+      {% if focus %}
+      <h2>{{ ui.what_we_work_on }}</h2>
+      <ul>
+        {% for item in focus %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+
+    <section class="profile-section">
+      <h2 class="section-title section-title-sm">{{ ui.plant_pilot_work }}</h2>
+      <div class="card-grid two impact-grid">
+        {% for item in scale.items %}
+        <article class="card impact-experience-card">
+          <h3>{{ item[k_title] | default: item.title }}</h3>
+          <p>{{ item[k_summary] | default: item.summary }}</p>
+          {% if item.detail %}<p class="impact-experience-detail">{{ item[k_detail] | default: item.detail }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>

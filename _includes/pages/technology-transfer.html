@@ -1,0 +1,21 @@
+{% include language.html %}
+{% assign transfer = site.data.lab.technology_transfer %}
+
+<div class="page-wrap">
+  <div class="container">
+    <div class="page-card">
+      <h1>{{ ui.technology_transfer }}</h1>
+      <p>{{ transfer[k_lead] | default: transfer.lead }}</p>
+    </div>
+
+    <div class="card-grid two impact-grid">
+      {% for item in transfer.items %}
+      <article class="card impact-experience-card">
+        <h3>{{ item[k_title] | default: item.title }}</h3>
+        <p>{{ item[k_summary] | default: item.summary }}</p>
+        {% if item.detail %}<p class="impact-experience-detail">{{ item[k_detail] | default: item.detail }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>

@@ -1,4 +1,10 @@
+# One entry per patent family, newest Korean registration first. `title` is the
+# English title, `title_ko` the Korean title as registered (발명의 명칭); the
+# Korean page shows the latter. See docs/content-guide.md.
+
 - title: Catalyst for coproducing sugar alcohols and sugar acids from sugar and method of coproducing sugar alcohols and sugar acids from sugar using the same
+  # provisional translation: the registered Korean title was not yet published on Google Patents on 2026-12-02; replace with the title on the registration certificate
+  title_ko: 당으로부터 당알코올 및 당산을 동시 생산하기 위한 촉매 및 이를 이용한 당으로부터 당알코올 및 당산의 동시 생산 방법
   inventors: Young Kyu Hwang, Seung Hyeok Cha, Dong Won Hwang, Gwang Nam Yun, Ji Hoon Kim, Ma Eum Lee, Awad Ali, In Young Eom
   country: KR
   registration: Korean Patent Registration Number 10-3035775
@@ -6,12 +12,16 @@
   date: 2026-10-15
 
 - title: Concentration system for methyl formate from mixtures of methanol and methyl formate
+  # title as published in application KR20250019467A; confirm against the registration certificate
+  title_ko: 메탄올과 메틸포메이트 혼합물에서 메틸포메이트의 농축 시스템
   inventors: Young Kyu Hwang, Changho Yoo, Ji Hoon Kim, Dong Won Hwang, Seung Hyeok Cha, Ju Won Min, In Young Eom, Gwang Nam Yun, Ma Eum Lee, In Hyoup Song
   country: KR
   registration: Korean Patent Registration Number 10-3035734
   date: 2026-10-15
 
 - title: Glycerol dehydrogenation catalyst and method of preparing the same
+  # provisional translation: the registered Korean title was not yet published on Google Patents on 2026-12-02; replace with the title on the registration certificate
+  title_ko: 글리세롤 탈수소화 촉매 및 이의 제조방법
   inventors: Young Kyu Hwang, Dong Won Hwang, In Hyoup Song, Ji Hoon Kim, Ju Won Min, In Young Eom, Do Young Hong, Gwang Nam Yun, Seung Hyeok Cha, Macchindra Gulabrao Chandgude, Anil Haribhau Valekar, Kyung Ryul Oh
   country: KR
   registration: Korean Patent Registration Number 10-3035729
@@ -19,6 +29,8 @@
   date: 2026-10-15
 
 - title: Catalyst for conversion of sugar into alcohol and acid, and method for simultaneous production of alcohol and acid from sugar using the same
+  # provisional translation: the registered Korean title was not yet published on Google Patents on 2026-12-02; replace with the title on the registration certificate
+  title_ko: 당을 알코올과 산으로 전환하기 위한 촉매 및 이를 이용한 당으로부터 알코올과 산의 동시 생산 방법
   inventors: Young Kyu Hwang, Kyung Ryul Oh, Dong Won Hwang, Ji Hoon Kim, Seong Woo Lee, Ma Eum Lee, Awad Ali
   country: KR
   registration: Korean Patent Registration Number 10-3035014
@@ -26,12 +38,14 @@
   date: 2026-10-14
 
 - title: Method for induced crystallization of multicarboxylic acid using bipolar membrane electrodialysis device and recovering polycarboxylic acids using the same
+  title_ko: 바이폴라막 전기투석 장치를 이용한 다가카르복실산 유도 결정화 방법 및 이를 이용한 다가카르복실산 분리회수 방법
   inventors: Ji Hoon Kim, Young Kyu Hwang, Jin Joo An, Ju Won Min, Seung Jun Baek, Kyung Ryul Oh, Hyeok Jun Seo, Khilola Kholmirzaeva
   country: KR
   registration: Korean Patent Registration Number 10-2953407
   date: 2026-04-13
 
 - title: Method for preparing 5-acetoxymethylfurfural from sugar component and method for preparing 2,5-furandicarboxylic acid (FDCA) comprising the same
+  title_ko: 당 성분으로부터의 5-아세톡시메틸푸르푸랄(AMF) 제조방법 및 이를 포함하는 2,5-퓨란디카복실산(FDCA) 제조 방법
   inventors: Dong Won Hwang, In Yong Eom, Ma Eum Lee, Ji Hoon Kim, Young Kyu Hwang, Yeo Jin Kim
   country: KR
   registration: Korean Patent Registration Number 10-2909315
@@ -39,30 +53,35 @@
   date: 2026-01-05
 
 - title: System and method for environmentally friendly simultaneous conversion of hydrocarbons containing at least one hydroxy group and CO2
+  title_ko: 환경친화적인 하이드록시 그룹을 하나 이상 포함하는 탄화수소와 이산화탄소의 동시전환 시스템 및 그 방법
   inventors: Jin Joo An, Changho Yoo, Young Kyu Hwang, Jae Deuk Park, Ji Hoon Kim, Ju Won Min, Awad Ali
   country: KR
   registration: Korean Patent Registration Number 10-2854895
   date: 2025-09-01
 
 - title: Apparatus and method for separating organic acid alkali salt into organic acid and alkali salt using diffusion dialysis
+  title_ko: 확산투석을 이용하여 유기산 알칼리염을 유기산과 알칼리염으로 분리하는 장치 및 방법
   inventors: Ji Hoon Kim, Young Kyu Hwang, Changho Yoo, In Hyoup Song, Dong Won Hwang, Gwang Nam Yun, Seung Hyeok Cha
   country: KR
   registration: Korean Patent Registration Number 10-2842480
   date: 2025-07-31
 
 - title: Ion exchange membrane with improved separation selectivity of organic acid anions
+  title_ko: 유기산 음이온의 분리 선택성이 증진된 이온교환막 및 이를 이용한 분리 장치
   inventors: Ji Hoon Kim, Young Kyu Hwang, Dong Won Hwang, In Hyoup Song, Gwang Nam Yun, In Young Eom, Seung Hyeok Cha, Kyung Ryul Oh, You Rim Noh, Su Yeon Park
   country: KR
   registration: Korean Patent Registration Number 10-2807424
   date: 2025-05-09
 
 - title: Method for recovering lactic acid from lactate alkali metal salt
+  title_ko: 알칼리금속 젖산염으로부터 젖산을 회수하는 방법
   inventors: Ji Hoon Kim, Young Kyu Hwang, In Hyoup Song, Changho Yoo, Ju Won Min, Jin Joo An
   country: KR
   registration: Korean Patent Registration Number 10-2799278
   date: 2025-04-17
 
 - title: Method for producing 5-chloromethylfurfural (CMF) involving pretreatment of biomass-derived components
+  title_ko: 전처리 단계를 수반하는 5-할로메틸푸르푸랄 제조방법
   inventors: Dong Won Hwang, In Young Eom, Ma Eum Lee, Jihoon Kim, Changho Yoo, Young Kyu Hwang, Gwang Nam Yun
   country: KR
   registration: Korean Patent Registration Number 10-2752224
@@ -70,18 +89,21 @@
   date: 2025-01-06
 
 - title: Organic acid separation method and separation device using sequential cation exchange process
+  title_ko: 순차적 양이온교환 공정을 이용한 금속 유기산염 분리방법 및 분리장치
   inventors: Ji Hoon Kim, Young Kyu Hwang, In Hyoup Song, Ju Won Min, Seoung Jun Baek, You Rim Noh, Su Yeon Park, Jin Joo An
   country: KR
   registration: Korean Patent Registration Number 10-2732208
   date: 2024-11-15
 
 - title: Method for controlling energy efficiency and relative permeability of organic acid ions and nonionic substances in the feed during bipolar membrane electrodialysis separation
+  title_ko: 바이폴라막 전기투석 분리시 에너지 효율 및 피드내 유기산 이온과 비이온성 물질의 상대적 투과도 제어방법
   inventors: Ji Hoon Kim, Young Kyu Hwang, Dong Won Hwang, Ali Awad, Jin Joo An, In Hyoup Song, Ju Won Min
   country: KR
   registration: Korean Patent Registration Number 10-2732559
   date: 2024-11-15
 
 - title: Apparatus and method for separating lactic acid alkali salt into lactic acid and alkali salt using diffusion dialysis
+  title_ko: 확산투석을 이용한, 젖산 알칼리염을 젖산과 알칼리염으로 분리하는 장치 및 방법
   inventors: Ji Hoon Kim, Young Kyu Hwang, Changho Yoo, In Hyoup Song, Ju Won Min, Jin Joo An
   country: KR
   registration: Korean Patent Registration Number 10-2692703
@@ -89,6 +111,7 @@
   date: 2024-08-02
 
 - title: Catalyst for production of lactic acid by dehydrogenation of glycerol and method for producing the same
+  title_ko: 글리세롤의 탈수소화에 의한 젖산 생성용 촉매 및 그 제조방법
   inventors: Young Kyu Hwang, Dong Won Hwang, In Hyoup Song, Ji Hoon Kim, Ju Won Min, Anil Haribhau Valekar, Macchindra Gulabrao Chandgude
   country: KR
   registration: Korean Patent Registration Number 10-2638357
@@ -96,6 +119,7 @@
   date: 2024-02-15
 
 - title: Method for continuous recovering styrene monomer from waste polystyrene
+  title_ko: 폐 폴리스티렌으로부터 스티렌 모노머의 연속 회수 방법
   inventors: Dong Won Hwang, Gwang Nam Yun, In Hyoup Song, Ji Hoon Kim, Jae Deuk Park, Ju Won Min, Seung Hyeok Cha, In Young Eom, Changho Yoo
   country: KR
   registration: Korean Patent Registration Number 10-2551161
@@ -107,6 +131,7 @@
   date: 2023-06-29
 
 - title: Methyl formate continuous manufacturing process
+  title_ko: 메틸포메이트 연속제조공정
   inventors: Young Kyu Hwang, Chang Ho Yoo, Gwang Nam Yun, Seung Hyeok Cha, Ji Hoon Kim, Awad Ali, Oh Kyung Ryul
   country: KR
   registration: Korean Patent Registration Number 10-2489732
@@ -114,18 +139,21 @@
   date: 2023-01-13
 
 - title: Thermally rearranged thin film composite membrane for organic solvent nanofiltration and preparation method thereof
+  title_ko: 유기용매 나노여과용 초박형 복합막 및 그 제조방법
   inventors: Ji Hoon Kim, Sang Hyun Park, Sun Ju Moon, Jun Tae Jung, Young Moo Lee
   country: KR
   registration: Korean Patent Registration Number 10-1979683
   date: 2019-05-13
 
 - title: Crosslinked sulfonated hydrocarbon thin film composite membrane for organic solvent nanofiltration and preparation method thereof
+  title_ko: 유기용매 나노여과용 박막 복합막 및 그 제조방법
   inventors: Ji Hoon Kim, Sang Hyun Park, Sun Ju Moon, Jun Tae Jung, Young Moo Lee
   country: KR
   registration: Korean Patent Registration Number 10-1979685
   date: 2019-05-13
 
 - title: Thermally rearranged poly(benzoxazole-co-imide) separation membrane for pressure retarded osmosis and preparation method thereof
+  title_ko: 압력지연삼투공정용 다공성 지지체, 이를 포함하는 초박형 복합막 및 그 제조방법
   inventors: Ji Hoon Kim, Sang Hyun Park, Sang Min Lee, Sun Ju Moon, Na Rae Kang, Jong Myoung Lee, Ju-Sung Kim, Young Moo Lee
   country: KR
   registration: Korean Patent Registration Number 10-1929992
@@ -133,18 +161,21 @@
   date: 2018-12-11
 
 - title: Crosslinked thermally-rearranged polyimide-benzoxazole membranes for organic solvent nanofiltration (OSN)
+  title_ko: 유기용매 나노여과막 및 그 제조방법
   inventors: Jeong Kim, Ji Hoon Kim, Guangxi Dong, Ju Sung Kim, Hye Jin Jo, Young Moo Lee
   country: KR
   registration: Korean Patent Registration Number 10-1925504
   date: 2018-11-29
 
 - title: Nanocomposite membrane for separator of lithium secondary battery and preparation method thereof
+  title_ko: 리튬이차전지 세퍼레이터용 나노 복합막 및 그 제조방법
   inventors: Ji Hoon Kim, So Young Lee, Moon Joo Lee, Hyung-Seok Lim, Hyung Kyun Yu, Joo Sung Lee, Kyung-Do Suh, Young Moo Lee
   country: KR
   registration: Korean Patent Registration Number 10-1915328
   date: 2018-10-30
 
 - title: Preparation of crosslinked sulfonated hydrocarbon copolymer membrane and its water application
+  title_ko: 수처리 분리막용 다공성 지지체, 이를 포함하는 초박형 복합막 및 그 제조방법
   inventors: Ji Hoon Kim, Sang Min Lee, Sun Ju Moon, Sang Hyun Park, Na Rae Kang, Young Moo Lee
   country: KR
   registration: Korean Patent Registration Number 10-1823050
@@ -152,6 +183,7 @@
   date: 2018-02-23
 
 - title: Thermally rearranged poly(benzoxazole-co-imide) separation membrane for membrane distillation and preparation method thereof
+  title_ko: 막 증류용 열전환 폴리(벤즈옥사졸-이미드) 공중합체 분리막 및 그 제조방법
   inventors: Ji Hoon Kim, So Young Lee, Moon Joo Lee, Won Hyo Lee, Young Moo Lee
   country: KR
   registration: Korean Patent Registration Number 10-1571393

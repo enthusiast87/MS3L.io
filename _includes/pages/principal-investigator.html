@@ -1,0 +1,76 @@
+{% include language.html %}
+{% assign pi = site.data.lab.introduction.principal_investigator %}
+{% assign member_pi = site.data.members | where: "role_group", "Principal Investigator" | first %}
+{% assign pi_name = member_pi[k_name] | default: member_pi.name %}
+{% assign k_current_period = 'current_period' | append: sfx %}
+{% assign k_biography = 'biography' | append: sfx %}
+{% assign k_research_interests = 'research_interests' | append: sfx %}
+{% assign biography = pi[k_biography] | default: pi.biography %}
+{% assign research_interests = pi[k_research_interests] | default: pi.research_interests %}
+
+<div class="page-wrap">
+  <div class="container">
+    <div class="profile-card pi-profile-card">
+      <div class="profile-photo pi-profile-photo">
+        {% if member_pi.image_url %}
+        <img src="{{ member_pi.image_url | relative_url }}" alt="{{ ui.profile_photo_alt | replace: '%s', pi_name }}" loading="lazy">
+        {% endif %}
+      </div>
+      <div class="profile-body">
+        <div class="profile-label">{{ ui.roles[member_pi.role_group] | default: member_pi.role_group }}</div>
+        <h2>{{ pi_name }}</h2>
+
+        <div class="pi-current">
+          <div class="pi-current-head">
+            <span class="pi-current-label">{{ ui.current_positions }}</span>
+            <span class="pi-current-period">{{ pi[k_current_period] | default: pi.current_period }}</span>
+          </div>
+          <ul class="pi-positions">
+            {% for position in pi.current_positions %}
+            <li>
+              <span class="pi-position-title">{{ position[k_title] | default: position.title }}</span>
+              <span class="pi-position-org">{{ position[k_organization] | default: position.organization }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <p class="pi-research-focus"><strong>{{ ui.research_focus }}</strong> {{ member_pi[k_research] | default: member_pi.research }}</p>
+        {% include profile-links.html person=member_pi class="pi-links" %}
+
+        <h3 class="pi-career-heading">{{ ui.career_history }}</h3>
+        <ul class="pi-career">
+          {% for item in pi.career %}
+          <li class="pi-career-item">
+            <span class="pi-career-period">{{ item[k_period] | default: item.period }}</span>
+            <span class="pi-career-role">
+              <span class="pi-career-title">{{ item[k_title] | default: item.title }}</span>
+              <span class="pi-career-affiliation">{{ item[k_affiliation] | default: item.affiliation }}{% if item.note %} ({{ item[k_note] | default: item.note }}){% endif %}</span>
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="pi-details">
+      {% if biography %}
+      <section class="page-card pi-detail-card">
+        <h2>{{ ui.short_biography }}</h2>
+        {% for paragraph in biography %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if research_interests %}
+      <section class="page-card pi-detail-card">
+        <h2>{{ ui.research_interests }}</h2>
+        {% for paragraph in research_interests %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</div>

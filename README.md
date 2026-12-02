@@ -4,6 +4,8 @@ MS<sup>3</sup>L GitHub Pages website for the Membrane-based Sustainable Separati
 
 Page content lives in `_data/*.yml`, and the site is deployed to <https://ms3l.org> by `.github/workflows/pages.yml` on every push to `main`.
 
+The site is in English and Korean (<https://ms3l.org/ko/>). Both read the same data files: Korean text sits beside the English as `<field>_ko`, page bodies are shared through `_includes/pages/`, and `scripts/check_ko.py` fails the deploy when a Korean field is missing. See the first section of the content guide.
+
 ## Documentation
 
 `docs/` is excluded from the site build, so these are notes for whoever works on the repository rather than pages on ms3l.org.
@@ -52,6 +54,9 @@ python scripts/validate_site.py
 
 This invokes `scripts/validate_site.rb` to validate YAML syntax and required fields for members, publications, and patents.
 If Ruby is not installed, the Python wrapper runs a fallback validation pass for the same core fields.
+Either way it then runs `scripts/check_ko.py` (needs `pip install pyyaml`), which lists every Korean `_ko` field, `_data/ui.yml` key or `ko/` page that is missing; the same check gates the GitHub Pages deploy.
+
+Without Ruby, `python scripts/render_pages.py . _site/replica index.md ko/index.md` renders pages with python-liquid (`pip install python-liquid pyyaml`) for a before/after diff of template or data changes.
 
 ## Local Admin
 

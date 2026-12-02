@@ -5,15 +5,145 @@ adding a person, a paper or a news item almost never means touching `.md` or
 `.html`. This file records the conventions the data already follows, so a new
 entry lands consistent with the ones around it.
 
+The site is bilingual: every page exists in English and, under `/ko/`, in
+Korean, reading the same data files. **Both languages are edited together** -
+a new entry carries its Korean fields in the same commit. [How that works](#korean-pages-ko-and-the-_ko-fields)
+is the first section below, because it touches every other one.
+
 Before publishing:
 
 ```bash
-python scripts/validate_site.py     # YAML syntax and required fields
+python scripts/validate_site.py     # YAML syntax, required fields, and the Korean twins (scripts/check_ko.py)
 .\scripts\dev-up.ps1                # local preview at http://localhost:4000/
 ```
 
 `docs/`, `scripts/`, `README.md` and `certs/` are excluded from the build in
 `_config.yml`, so nothing in this folder reaches the live site.
+
+## Korean pages (`/ko/`) and the `_ko` fields
+
+Every English page `x.md` has a twin `ko/x.md`, published at `/ko/x.html`. Both
+are three-line wrappers; the page body lives once, in `_includes/pages/x.html`,
+and reads the page's language from the front matter:
+
+```yaml
+---
+layout: default
+lang: ko            # the only difference from x.md, besides title and description
+title: 연구 분야
+description: "MS3L의 연구 분야: ..."
+---
+{% include pages/research.html %}
+```
+
+`_includes/language.html`, included first by every page body and by the
+layout, turns `page.lang` into the variables the templates use:
+
+| Variable | English page | Korean page | Use |
+| --- | --- | --- | --- |
+| `lang` | `en` | `ko` | `<html lang>`, hreflang, `lang=` attributes |
+| `ui` | `site.data.ui.en` | `site.data.ui.ko` | interface strings, see below |
+| `lang_prefix` | `` | `/ko` | every internal link: `{{ '/research' \| prepend: lang_prefix \| relative_url }}` |
+| `sfx` | `` | `_ko` | suffix of the content field for this language |
+| `k_title`, `k_summary`, `k_lead`, ... | `title` | `title_ko` | the field name to read |
+
+A translated field is read as `{{ item[k_title] | default: item.title }}`, and
+a translated list as `{% assign k = 'focus' | append: sfx %}{% assign focus = scale[k] | default: scale.focus %}`.
+The layout computes the other language's URL from `page.url` (`/x.html` <->
+`/ko/x.html`, `/` <-> `/ko/`) for the EN/KO switch in the header and the
+`hreflang` pair in `<head>`, so a page only exists in both languages if both
+files exist - `scripts/check_ko.py` checks that too.
+
+### Content: `<field>_ko` directly under `<field>`
+
+Korean content is not in a separate file. Each translatable field has a twin
+with the `_ko` suffix on the line after it, in the same entry:
+
+```yaml
+- date: 2026-08-31
+  title: Master's degrees completed by Suyeon Park and Yourim Noh.
+  title_ko: 박수연, 노유림 석사 학위 취득.
+  summary: Congratulations to Suyeon Park, who earned ...
+  summary_ko: 연세대학교 화공생명공학과에서 석사 학위를 받은 박수연, ...
+  note: Both continue with the lab as Internship Master Researchers from September 2026.
+  note_ko: 두 사람은 2026년 9월부터 석사 인턴연구원으로 연구실에서 연구를 이어갑니다.
+```
+
+A list field gets a list twin with the **same number of items**, placed after
+the English list (`focus` / `focus_ko`, `overview` / `overview_ko`,
+`achievements` / `achievements_ko`). Nested entries carry their own twins
+(`links[].label_ko` in news, `career[].affiliation_ko` for the PI). Patents take
+`title_ko` from the registered Korean title (발명의 명칭) as it appears on
+KIPRIS or Google Patents, not a translation; four entries carry a
+`# provisional translation` comment where the registered title had not been
+published yet.
+
+What stays English on the Korean site, by decision: paper titles, authors and
+venues (Publications, the Selected papers in each theme, the Highlights lines
+that name a journal), the invited talks, patent inventors, registration and
+project numbers, periods written as `2025.03 - present` get a `period_ko`
+(`2025.03 - 현재`) but dates stay numeric. An international member keeps the
+Latin spelling of their name: `name_ko` is optional and the card falls back to
+`name`. The unpublished Six separations diagrams have English labels inside the
+SVG; their `title_ko`, `summary_ko` and `alt_ko` exist, the drawings do not.
+
+### Interface strings: `_data/ui.yml`
+
+Words the templates used to carry themselves - navigation labels, section
+headings, `Related`, `Cite`, date formats - live in `_data/ui.yml` under `en:`
+and `ko:`, with identical keys, and templates read them as `{{ ui.core_topics }}`.
+A new heading in a template means a new key in **both** blocks; the English
+value is what the English page showed before. Two conventions inside the
+values: `%s` is replaced in the template (`{{ ui.open_details_aria | replace: '%s', item_title }}`),
+and `%d` in `pub_count_all` / `pub_count_some` is filled by the layout script.
+The `roles` map translates `role_group` values from `members.yml`, so a new
+`role_group` needs an entry there as well as a section on the members page.
+`date_long` and `date_month` are Ruby `strftime` formats; `%-d` and `%-m` drop
+the leading zero, which is what `2026년 11월 1일` needs.
+
+### The fallback, and why a check exists
+
+A Korean page never shows a hole: where `title_ko` is missing it renders
+`title`, in English. That is deliberate - a half-translated entry is better
+than a blank card - but it is also silent, so `scripts/check_ko.py` lists
+every required field without a twin, every `ui.yml` key missing from `ko`, and
+every page without its pair, and exits non-zero. It runs in
+`.github/workflows/pages.yml` before the Jekyll build, so **a push to `main`
+with a missing Korean field does not deploy**; `python scripts/validate_site.py`
+runs it locally first (it needs `pip install pyyaml`). The required fields are
+the lists at the top of `check_ko.py` - a new translatable field in a template
+goes there too, otherwise nothing guards it.
+
+### Adding a page
+
+Create `x.md` and `ko/x.md` as wrappers (see above), put the body in
+`_includes/pages/x.html` starting with `{% include language.html %}`, write
+links with `lang_prefix`, headings through `ui`, data through the `k_*` keys,
+and add the navigation entry to `_layouts/default.html` with its label in both
+`ui.nav` blocks. `check_ko.py` fails until `ko/x.md` exists with `lang: ko` and
+a `description`.
+
+### Rendering without Ruby
+
+`python scripts/render_pages.py . _site/replica index.md ko/index.md ...`
+renders pages with python-liquid (`pip install python-liquid pyyaml`) using the
+real layout, includes and data, so a change can be checked by diffing the
+output before and after. It is a replica, not Jekyll - the docstring lists what
+it does not do - but it is how the Korean pages and the unchanged English ones
+were verified before this was pushed. The real build is the Actions log.
+
+### Register
+
+The Korean copy is written in the register of a government research
+institute's lab page: declarative `-합니다` sentences in leads and summaries,
+noun phrases for titles and chips, no honorific inflation. Technical terms
+follow KRICT usage: 분리막 (membrane), 바이폴라막 전기투석 (bipolar membrane
+electrodialysis), 확산투석 (diffusion dialysis), 유기용매 나노여과 (organic
+solvent nanofiltration), 막증류 (membrane distillation), 압력지연삼투 (pressure
+retarded osmosis), 플랫폼 화학물질 (platform chemicals), 바이오리파이너리,
+스케일업, 기술이전. Journal names, programme names (STS forum, UST-KOICA) and
+company names with no settled Korean form (Evonik Industries) stay in Latin
+script; 롯데케미칼, 삼성SDI, LG화학, 현대자동차 are written in Korean.
 
 ## Order matters: file order is display order
 
@@ -92,6 +222,11 @@ card on `/members`.
 (`_includes/profile-links.html`), on the member card and on the PI page. The
 PI's also feed the structured data in `_layouts/default.html`.
 
+`position`, `affiliation`, `degree`, `period`, `research` and `achievements`
+each take a `_ko` twin; `name_ko` is optional (see the Korean section). The
+`role_group` label is translated through `roles` in `_data/ui.yml`, so a new
+role_group value needs an entry there in both languages.
+
 ### Highlights (`achievements`)
 
 Renders as the collapsed **Highlights** disclosure on the card. Every line ends
@@ -160,6 +295,8 @@ home page fresh without creating an obligation to post.
   them the text jumps down when the file arrives.
 - `note` is the italic closing line. Keep it to what is actually news.
 - HTML is allowed in `title`, `summary` and `note` — write `MS<sup>3</sup>L`.
+- `title_ko`, `summary_ko`, `note_ko`, `image_alt_ko` and a `label_ko` per link
+  are required; the Korean news page and the home panel read them.
 
 ## Publications (`_data/publications.yml`)
 
@@ -202,14 +339,15 @@ and is what every page offers to KakaoTalk, LinkedIn and Slack.
 Every page carries a `description:` in its front matter — one sentence, under
 about 160 characters, on what the page holds. It becomes the meta description
 and the share-card text for that page; a page without one falls back to the
-site line, which is fine for a stub and wrong for anything else.
+lab's name, which is fine for a stub and wrong for anything else. The `ko/`
+twin carries its own Korean `description` and `title`.
 
 ## Page lead lines (`_data/lab.yml`)
 
 Each page's `lead` is one line about the content itself — never about the state
 of the website. Lines like "migrated from the original Google homepage" or
 "profiles can be added as the roster is finalized" describe the build rather
-than the lab, and go stale silently.
+than the lab, and go stale silently. Every `lead` has a `lead_ko` beneath it.
 
 ## CSS: keep breakpoint overrides after the base rule
 

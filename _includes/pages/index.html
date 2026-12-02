@@ -1,0 +1,173 @@
+{% include language.html %}
+{% assign lab = site.data.lab %}
+{% assign pi = site.data.members | where: "role_group", "Principal Investigator" | first %}
+{% assign k_examples = 'application_examples' | append: sfx %}
+
+<section class="hero hero-clean">
+  <div class="container">
+    <div class="hero-board">
+      <div class="hero-main">
+        <div class="hero-identity-v2">
+          <h1>MS<sup>3</sup>L</h1>
+          <p class="hero-fullname"><b>M</b>embrane-based <b>S</b>ustainable <b>S</b>eparation <b>S</b>olutions <b>L</b>aboratory</p>
+          <p class="hero-mission">{{ lab.hero[k_mission] | default: lab.hero.mission }}</p>
+        </div>
+
+        <div class="hero-process" aria-hidden="true">
+          <div class="hero-process-copy">
+            <span>{{ ui.hero_process_label }}</span>
+            <strong>{{ ui.hero_process_claim }}</strong>
+          </div>
+          <div class="separation-visual">
+            <span class="visual-label visual-label-feed">{{ ui.hero_feed }}</span>
+            <span class="visual-label visual-label-product">{{ ui.hero_product }}</span>
+            <div class="flow-line flow-line-one"></div>
+            <div class="flow-line flow-line-two"></div>
+            <div class="membrane-layer">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span class="particle particle-pass particle-cyan particle-one"></span>
+            <span class="particle particle-pass particle-green particle-two"></span>
+            <span class="particle particle-pass particle-cyan particle-three"></span>
+            <span class="particle particle-pass particle-green particle-four"></span>
+            <span class="particle particle-reject particle-large particle-five"></span>
+            <span class="particle particle-reject particle-large particle-six"></span>
+            <span class="particle particle-reject particle-medium particle-seven"></span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ '/research' | prepend: lang_prefix | relative_url }}">{{ ui.hero_research }}</a>
+          <a class="btn btn-secondary" href="{{ '/publications' | prepend: lang_prefix | relative_url }}">{{ ui.nav.publications }}</a>
+          <a class="btn btn-secondary" href="{{ '/join-us' | prepend: lang_prefix | relative_url }}">{{ ui.nav.join_us }}</a>
+        </div>
+      </div>
+
+      <aside class="hero-side" aria-labelledby="hero-news-heading">
+        <h2 id="hero-news-heading" class="hero-side-title">{{ ui.hero_news_heading }}</h2>
+        {% for item in site.data.news limit: 3 %}
+        {% assign item_title = item[k_title] | default: item.title %}
+        <div class="side-news-item">
+          <div class="list-meta">{{ item.date | date: ui.date_month }}</div>
+          {% if item.url %}
+          <strong class="side-item-title"><a class="publication-link" href="{{ item.url }}">{{ item_title }}</a></strong>
+          {% else %}
+          <strong class="side-item-title">{{ item_title }}</strong>
+          {% endif %}
+          {% if item.summary %}<p class="side-item-summary">{{ item[k_summary] | default: item.summary }}</p>{% endif %}
+        </div>
+        {% endfor %}
+        <a class="inline-link" href="{{ '/news' | prepend: lang_prefix | relative_url }}">{{ ui.more_news }}</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container home-overview-grid">
+    <a class="card card-link" href="{{ '/principal-investigator' | prepend: lang_prefix | relative_url }}">
+      <h3>{{ ui.card_pi }}</h3>
+      <p>{{ pi[k_name] | default: pi.name }} | {{ pi[k_position] | default: pi.position }}</p>
+    </a>
+    <a class="card card-link" href="{{ '/members' | prepend: lang_prefix | relative_url }}">
+      <h3>{{ ui.card_members }}</h3>
+      <p>{{ ui.card_members_text }}</p>
+    </a>
+    <a class="card card-link" href="{{ '/projects' | prepend: lang_prefix | relative_url }}">
+      <h3>{{ ui.card_projects }}</h3>
+      <p>{{ ui.card_projects_text }}</p>
+    </a>
+    <a class="card card-link" href="{{ '/join-us' | prepend: lang_prefix | relative_url }}">
+      <h3>{{ ui.card_join }}</h3>
+      <p>{{ ui.card_join_text }}</p>
+    </a>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <h2 class="section-title">{{ lab.research[k_title] | default: lab.research.title }}</h2>
+    <p class="section-lead">{{ lab.research[k_lead] | default: lab.research.lead }}</p>
+    <div class="card-grid two">
+      {% for theme in site.data.research limit: 4 %}
+      {% assign theme_title = theme[k_title] | default: theme.title %}
+      {% assign theme_examples = theme[k_examples] | default: theme.application_examples %}
+      <a class="card card-link research-theme-card" href="{{ '/research' | prepend: lang_prefix | relative_url }}">
+        <div class="research-theme-thumb">
+          {% if theme.image %}
+          <img src="{{ theme.image | relative_url }}" alt="{{ theme[k_image_alt] | default: theme.image_alt | default: theme_title }}" loading="lazy">
+          {% endif %}
+        </div>
+        <h3>{{ theme_title }}</h3>
+        <p class="research-theme-summary">{{ theme[k_one_liner] | default: theme.one_liner | default: theme[k_summary] | default: theme.summary }}</p>
+        {% if theme_examples %}
+        <div class="research-chip-row research-chip-row-compact">
+          {% for example in theme_examples limit: 2 %}
+          <span class="research-chip">{{ example }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    <p class="theme-cta"><a class="inline-link" href="{{ '/research' | prepend: lang_prefix | relative_url }}">{{ ui.themes_cta }}</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">{{ lab.technology_impact[k_title] | default: lab.technology_impact.title }}</h2>
+    <p class="section-lead">{{ lab.technology_impact[k_lead] | default: lab.technology_impact.lead }}</p>
+    <div class="card-grid four">
+      {% for entry in lab.technology_impact.pages %}
+      <a class="card card-link impact-card" href="{{ entry.slug | prepend: '/' | prepend: lang_prefix | relative_url }}">
+        <h3>{{ entry[k_title] | default: entry.title }}</h3>
+        <p>{{ entry[k_summary] | default: entry.summary }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <h2 class="section-title">{{ ui.featured_publications }}</h2>
+    <p class="section-lead">{{ ui.featured_publications_lead }}</p>
+    {% assign featured = site.data.publications | where: "featured", true %}
+    <div class="card-grid three featured-grid">
+      {% for item in featured %}
+      <article class="card publication-featured">
+        <div class="publication-badge">{{ item.venue }} &middot; {{ item.year }}</div>
+        {% if item.url %}
+        <h3><a class="publication-link" href="{{ item.url }}">{{ item.title }}</a></h3>
+        {% else %}
+        <h3>{{ item.title }}</h3>
+        {% endif %}
+        {% if item.summary %}<p class="publication-summary">{{ item.summary }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <p><a class="inline-link" href="{{ '/publications' | prepend: lang_prefix | relative_url }}">{{ ui.all_publications_cta }}</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="page-card contact-banner">
+      <div class="contact-banner-copy">
+        <h2>{{ ui.research_contact }}</h2>
+        <p>
+          {{ ui.research_contact_text }}
+        </p>
+      </div>
+      <div class="contact-banner-meta">
+        <p class="contact-summary-meta"><strong>{{ lab[k_institution] | default: lab.institution }}</strong></p>
+        {% assign primary_email = lab.contact.emails | first %}
+        <p class="contact-summary-email">
+          <a class="inline-link" href="mailto:{{ primary_email }}">{{ primary_email }}</a>
+        </p>
+      </div>
+      <a class="btn btn-primary" href="{{ '/contact' | prepend: lang_prefix | relative_url }}">{{ ui.get_in_touch }}</a>
+    </div>
+  </div>
+</section>

@@ -1,33 +1,36 @@
 {% assign member = include.member %}
+{% assign member_name = member[k_name] | default: member.name %}
+{% assign k_achievements = 'achievements' | append: sfx %}
+{% assign achievements = member[k_achievements] | default: member.achievements %}
 <article class="member-card-compact">
   <div class="member-card-top{% if member.image_url %} has-photo{% endif %}">
     {% if member.image_url %}
     <div class="member-photo">
-      <img src="{{ member.image_url | relative_url }}" alt="{{ member.name }} profile photo" loading="lazy">
+      <img src="{{ member.image_url | relative_url }}" alt="{{ ui.profile_photo_alt | replace: '%s', member_name }}" loading="lazy">
     </div>
     {% endif %}
 
     <div class="member-identity">
-      <div class="profile-label">{{ member.role_group }}</div>
-      <h3>{{ member.name }}</h3>
+      <div class="profile-label">{{ ui.roles[member.role_group] | default: member.role_group }}</div>
+      <h3>{{ member_name }}</h3>
 
       <dl class="member-meta">
         {% if member.affiliation %}
         <div class="member-meta-row">
-          <dt>Affiliation</dt>
-          <dd>{{ member.affiliation }}</dd>
+          <dt>{{ ui.affiliation }}</dt>
+          <dd>{{ member[k_affiliation] | default: member.affiliation }}</dd>
         </div>
         {% endif %}
         {% if member.degree %}
         <div class="member-meta-row">
-          <dt>Degree</dt>
-          <dd>{{ member.degree }}</dd>
+          <dt>{{ ui.degree }}</dt>
+          <dd>{{ member[k_degree] | default: member.degree }}</dd>
         </div>
         {% endif %}
         {% if member.period %}
         <div class="member-meta-row">
-          <dt>Period</dt>
-          <dd>{{ member.period }}</dd>
+          <dt>{{ ui.period }}</dt>
+          <dd>{{ member[k_period] | default: member.period }}</dd>
         </div>
         {% endif %}
       </dl>
@@ -39,14 +42,14 @@
     </div>
   </div>
 
-  {% if member.research or member.achievements %}
+  {% if member.research or achievements %}
   <div class="member-card-details">
-    {% if member.research %}<p class="member-research"><strong>Research:</strong> {{ member.research }}</p>{% endif %}
-    {% if member.achievements %}
+    {% if member.research %}<p class="member-research"><strong>{{ ui.research }}</strong> {{ member[k_research] | default: member.research }}</p>{% endif %}
+    {% if achievements %}
     <details class="member-achievements">
-      <summary>Highlights</summary>
+      <summary>{{ ui.highlights }}</summary>
       <ul>
-        {% for item in member.achievements %}
+        {% for item in achievements %}
         <li>{{ item }}</li>
         {% endfor %}
       </ul>

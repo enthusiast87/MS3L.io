@@ -21,6 +21,19 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      # A Korean page shows the English text where a `_ko` field is missing,
+      # which nobody would notice; this fails the deploy instead. See
+      # scripts/check_ko.py and docs/content-guide.md.
+      - name: Set up Python for the Korean check
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the Korean twins of the content fields
+        run: |
+          python -m pip install --quiet pyyaml
+          python scripts/check_ko.py
+
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:

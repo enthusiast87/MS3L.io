@@ -2,236 +2,406 @@ short_name: MS<sup>3</sup>L
 brand_mark: MS<sup>3</sup>L
 logo_image: /assets/images/logo/ms3l-logo.svg
 full_name: Membrane-based Sustainable Separation Solutions Laboratory
+full_name_ko: 분리막 기반 지속가능 분리 솔루션 연구실
 subtitle: Membrane Science | Sustainable Separation | Process Innovation
 institution: Korea Research Institute of Chemical Technology
+institution_ko: 한국화학연구원
 
 hero:
   mission: We develop membrane-enabled, low-energy separation technologies for circular chemical processes, resource recovery, and sustainable energy applications.
+  mission_ko: 순환형 화학 공정, 자원 회수, 지속가능 에너지 응용을 위한 분리막 기반 저에너지 분리 기술을 개발합니다.
 
 research:
   title: Research Themes
+  title_ko: 연구 분야
   lead: The lab's core research areas.
+  lead_ko: 연구실의 핵심 연구 영역입니다.
 
 approach:
   title: From membrane science to process impact
+  title_ko: 분리막 과학에서 공정 혁신까지
   lead: MS<sup>3</sup>L connects molecular-scale membrane design to scalable process performance in chemically demanding liquid systems.
+  lead_ko: MS<sup>3</sup>L은 분자 수준의 분리막 설계를 화학적으로 까다로운 액상 시스템에서의 스케일업 가능한 공정 성능으로 연결합니다.
   areas:
     - title: Molecular selectivity
+      title_ko: 분자 선택성
       summary: Designing membranes and interfaces for challenging ion and organic-liquid separations.
+      summary_ko: 난분리 이온 및 유기 액체 분리를 위한 분리막과 계면을 설계합니다.
     - title: Process integration
+      title_ko: 공정 통합
       summary: Linking membrane performance to practical recovery, purification, and recycle schemes.
+      summary_ko: 분리막 성능을 실질적인 회수, 정제, 재순환 공정으로 연결합니다.
     - title: Circular systems
+      title_ko: 순환 시스템
       summary: Applying separation science to biorefinery, recycling, and energy-related resource loops.
+      summary_ko: 분리 과학을 바이오리파이너리, 재활용, 에너지 관련 자원 순환에 적용합니다.
     - title: Scale-up relevance
+      title_ko: 스케일업 연계
       summary: Connecting lab-scale membrane insight to robust operating windows, modules, and deployable process conditions.
+      summary_ko: 실험실 규모의 분리막 지식을 안정적인 운전 범위, 모듈, 현장 적용 가능한 공정 조건으로 연결합니다.
 
 introduction:
   title: Introduction
+  title_ko: 연구실 소개
   overview:
     - Membrane-based Sustainable Separation Solutions Laboratory (MS<sup>3</sup>L) develops membrane-based technologies for energy-efficient ion and liquid separations in sustainable chemical processes, circular resource systems, and energy applications.
     - Our research integrates separation science, process design, and membrane engineering to build practical low-energy solutions for chemically demanding liquid systems.
+  overview_ko:
+    - 분리막 기반 지속가능 분리 솔루션 연구실(MS<sup>3</sup>L)은 지속가능한 화학 공정, 자원 순환 시스템, 에너지 응용 분야에서 에너지 효율적인 이온 및 액체 분리를 위한 분리막 기반 기술을 개발합니다.
+    - 분리 과학, 공정 설계, 분리막 공학을 통합하여 화학적으로 까다로운 액상 시스템을 위한 실용적인 저에너지 솔루션을 구축합니다.
   priorities:
     - Sustainable biorefinery and product recovery
     - Circular plastic and solvent systems
     - Resource recovery from complex liquid streams
     - Membrane-enabled energy and electrochemical separations
+  priorities_ko:
+    - 지속가능 바이오리파이너리 및 생산물 회수
+    - 순환형 플라스틱 및 용매 시스템
+    - 복합 액상 흐름으로부터의 자원 회수
+    - 분리막 기반 에너지 및 전기화학 분리
   separations:
     # Off the live site until the set is settled. Flip to true to publish; the
     # section renders only when this is true, so nothing else has to move.
     published: false
     title: Six separations
+    title_ko: 여섯 가지 분리
     lead: >-
       Separation is not one operation, and the group does not work on one. Each of these runs on a
       different driving force; the research themes are these put to a problem.
+    lead_ko: >-
+      분리는 하나의 조작이 아니며, 연구실도 하나의 분리만 다루지 않습니다. 아래 여섯 가지는 각각 다른
+      구동력으로 작동하며, 연구 분야는 이들을 실제 문제에 적용한 것입니다.
     items:
       - key: salt-split
         title: A salt back into its acid and base
+        title_ko: 염을 다시 산과 염기로
         summary: >-
           <strong>Electric field.</strong> One stream in, acid and base out separately, no reagent
           spent and no waste salt left.
+        summary_ko: >-
+          <strong>전기장.</strong> 하나의 흐름이 들어가 산과 염기가 따로 나오며, 시약 소모도 폐염도
+          남지 않습니다.
         alt: >-
           Bipolar membrane electrodialysis. A salt feed enters the middle compartment; anions cross
           an anion-exchange membrane into the acid compartment above and cations cross a
           cation-exchange membrane into the base compartment below, while bipolar membranes at
           either end supply hydrogen and hydroxide ions.
+        alt_ko: >-
+          바이폴라막 전기투석. 염 공급액이 중간 구획으로 들어가고, 음이온은 음이온교환막을 지나 위쪽 산
+          구획으로, 양이온은 양이온교환막을 지나 아래쪽 염기 구획으로 이동하며, 양 끝의 바이폴라막이
+          수소 이온과 수산화 이온을 공급합니다.
       - key: selective-recovery
         title: One molecule out of a mixture
+        title_ko: 혼합물에서 한 분자만
         summary: >-
           <strong>Concentration difference.</strong> The target crosses into an extractant that
           never mixes with the feed, and nothing is boiled.
+        summary_ko: >-
+          <strong>농도 차.</strong> 목표 분자가 공급액과 섞이지 않는 추출상으로 넘어가며, 아무것도
+          끓이지 않습니다.
         alt: >-
           A dense membrane separates a feed from an extractant. The target molecule crosses the
           membrane into the extractant and leaves as product; larger species are rejected and stay
           in the feed, which leaves separately.
+        alt_ko: >-
+          치밀한 분리막이 공급액과 추출상을 나눕니다. 목표 분자는 막을 지나 추출상으로 이동해 제품으로
+          나오고, 더 큰 물질은 배제되어 공급액에 남아 따로 배출됩니다.
       - key: retention
         title: A cut sharpened, then a volume reduced
+        title_ko: 분리 경계를 선명하게, 그다음 부피를 줄이기
         summary: >-
           <strong>Pressure.</strong> Wash solvent into the first stage to sharpen the cut, none
           into the second so the volume comes down.
+        summary_ko: >-
+          <strong>압력.</strong> 첫 단계에는 세정 용매를 넣어 분리 경계를 선명하게 하고, 둘째 단계에는
+          넣지 않아 부피를 줄입니다.
         alt: >-
           Two membrane stages in series. The first is fed fresh wash solvent, which carries smaller
           species through the membrane while the product is retained at constant volume. The second
           has no wash, so solvent leaves and the retained product concentrates.
+        alt_ko: >-
+          두 개의 분리막 단계가 직렬로 연결됩니다. 첫 단계에는 새 세정 용매가 공급되어 작은 물질을 막
+          너머로 보내고 제품은 일정한 부피로 유지됩니다. 둘째 단계에는 세정 용매가 없어 용매가 빠져나가고
+          잔류 제품이 농축됩니다.
       - key: diffusion-dialysis
         title: One ion moved, the other left
+        title_ko: 한 이온은 보내고, 다른 이온은 남기기
         summary: >-
           <strong>Concentration gradient - no current, no pressure.</strong> Cations cross and the
           acid anions stay, carbonating for CO<sub>2</sub> mineralisation.
+        summary_ko: >-
+          <strong>농도 기울기 - 전류도 압력도 없이.</strong> 양이온은 막을 건너가고 산 음이온은 남아,
+          CO<sub>2</sub> 광물화를 위한 탄산화가 일어납니다.
         alt: >-
           Diffusion dialysis across a cation-exchange membrane. Cations from an acid salt stream
           cross into a carbon dioxide stream, where they form a solid carbonate; the acid anions
           are held back and the purified acid leaves on the feed side.
+        alt_ko: >-
+          양이온교환막을 통한 확산투석. 산 염 흐름의 양이온이 이산화탄소 흐름으로 건너가 고체 탄산염을
+          형성하고, 산 음이온은 막에 가로막혀 정제된 산이 공급 측에서 배출됩니다.
       - key: md-crystallization
         title: Concentrated past saturation, then crystallised
+        title_ko: 포화를 넘어 농축하고, 결정화하기
         summary: >-
           <strong>Temperature difference.</strong> Vapour crosses a hydrophobic membrane and the
           salt cannot, until the stream saturates and the mineral comes out solid.
+        summary_ko: >-
+          <strong>온도 차.</strong> 증기는 소수성 막을 통과하지만 염은 통과하지 못해, 흐름이 포화에
+          이르면 무기물이 고체로 석출됩니다.
         alt: >-
           Membrane distillation with crystallisation. A warm feed runs along a hydrophobic
           membrane; water vapour crosses to a cooler distillate channel while dissolved salt is
           retained, and the feed concentrates past saturation so crystals form and are collected.
+        alt_ko: >-
+          결정화를 결합한 막증류. 따뜻한 공급액이 소수성 막을 따라 흐르고 수증기는 더 차가운 투과액
+          채널로 건너가며 용존 염은 남습니다. 공급액은 포화를 넘어 농축되어 결정이 생성되고 회수됩니다.
       - key: osmotic-power
         title: Work out of a salinity difference
+        title_ko: 염도 차에서 얻는 일
         summary: >-
           <strong>Osmotic pressure.</strong> Water crosses to the brine on its own and arrives
           pressurised; the pressure turns a turbine.
+        summary_ko: >-
+          <strong>삼투압.</strong> 물이 스스로 염수 쪽으로 건너가 가압된 상태로 도달하고, 그 압력이
+          터빈을 돌립니다.
         alt: >-
           A membrane separates fresh water from a pressurised high-salinity draw solution. Water
           crosses into the draw side, and the pressurised flow leaving it turns a turbine to
           generate power.
+        alt_ko: >-
+          분리막이 담수와 가압된 고염도 유도용액을 나눕니다. 물이 유도용액 쪽으로 건너가고, 그곳에서
+          나오는 가압 흐름이 터빈을 돌려 전력을 생산합니다.
   principal_investigator:
     name: Jihoon Kim
     current_period: March 2026 - present
+    current_period_ko: 2026년 3월 - 현재
     current_positions:
       - title: Principal Researcher
+        title_ko: 책임연구원
         organization: Chemical Process Technology Division, Korea Research Institute of Chemical Technology (KRICT)
+        organization_ko: 한국화학연구원 화학공정연구본부
       - title: Associate Professor
+        title_ko: 부교수
         organization: Advanced Materials and Chemical Engineering, University of Science and Technology (UST)
+        organization_ko: 과학기술연합대학원대학교(UST) 첨단소재 및 화학공학 전공
     career:
       - title: Senior Researcher
+        title_ko: 선임연구원
         period: 2021 - February 2026
+        period_ko: 2021 - 2026년 2월
         affiliation: Chemical Process Technology Division, Korea Research Institute of Chemical Technology (KRICT)
+        affiliation_ko: 한국화학연구원 화학공정연구본부
       - title: Postdoctoral Research Associate in Chemical Engineering
+        title_ko: 화학공학 박사후연구원
         period: 2018 - 2021
+        period_ko: 2018 - 2021
         affiliation: Imperial College London
+        affiliation_ko: 임페리얼 칼리지 런던(Imperial College London)
         note: Prof. Andrew G. Livingston
+        note_ko: Andrew G. Livingston 교수
       - title: Integrated MS-PhD in Energy Engineering
+        title_ko: 에너지공학 석박사통합과정
         period: 2012 - 2017
+        period_ko: 2012 - 2017
         affiliation: Hanyang University
+        affiliation_ko: 한양대학교
         note: Prof. Young Moo Lee
+        note_ko: 이영무 교수
       - title: BS in Chemical Engineering
+        title_ko: 화학공학 학사
         period: 2006 - 2008<br>2010 - 2012
+        period_ko: 2006 - 2008<br>2010 - 2012
         affiliation: Hanyang University
+        affiliation_ko: 한양대학교
     biography:
       - Dr. Jihoon Kim received his BS in Chemical Engineering from Hanyang University in 2012. On completing his mandatory military service in 2010 he became a regular member of the Young Engineers Honour Society (YEHS) of the National Academy of Engineering of Korea.
       - He completed an integrated MS-PhD program in Energy Engineering at Hanyang University under Prof. Young Moo Lee. His graduate research covered lithium-ion battery separators, pressure-retarded osmosis, membrane distillation, and organic solvent nanofiltration, including collaborative research in Prof. Andrew G. Livingston's group at Imperial College London.
       - After earning his PhD in 2017, he joined Imperial College London as a Postdoctoral Research Associate in 2018. There, he expanded his research into membrane technologies for biofuel recovery, crude-oil fractionation, iterative synthesis, and precision separation.
       - He began his independent research career at KRICT in 2021. His work connects fundamental membrane science with practical, scalable separation technologies for carbon-neutral and resource-circulating chemical processes.
       - His research record includes publications in Energy & Environmental Science, Nature Sustainability, Angewandte Chemie, Journal of Membrane Science, Chemical Engineering Journal, and Science, together with industrial know-how consultancy for Evonik Industries and technology transfer to Lotte Chemical.
+    biography_ko:
+      - 김지훈 박사는 2012년 한양대학교 화학공학과에서 학사 학위를 받았습니다. 2010년 병역을 마친 뒤 한국공학한림원 차세대공학리더(YEHS) 정회원이 되었습니다.
+      - 한양대학교 에너지공학과에서 이영무 교수의 지도로 석박사통합과정을 마쳤습니다. 대학원 연구는 리튬이온전지 분리막, 압력지연삼투, 막증류, 유기용매 나노여과를 다루었으며, 임페리얼 칼리지 런던 Andrew G. Livingston 교수 연구실과의 공동연구를 포함합니다.
+      - 2017년 박사 학위 취득 후 2018년 임페리얼 칼리지 런던에서 박사후연구원으로 연구를 이어갔습니다. 그곳에서 바이오연료 회수, 원유 분획, 반복 합성, 정밀 분리를 위한 분리막 기술로 연구 범위를 넓혔습니다.
+      - 2021년 한국화학연구원에서 독립 연구자로서의 경력을 시작했습니다. 그의 연구는 기초 분리막 과학을 탄소중립·자원순환형 화학 공정을 위한 실용적이고 스케일업 가능한 분리 기술과 연결합니다.
+      - 연구 성과로는 Energy & Environmental Science, Nature Sustainability, Angewandte Chemie, Journal of Membrane Science, Chemical Engineering Journal, Science 게재 논문과 함께 Evonik Industries 기술 자문 및 롯데케미칼 기술이전이 있습니다.
     research_interests:
       - Sustainable membrane-based separation systems for ion and liquid separations, supported by transport phenomena, membrane material design, and process engineering.
       - Practical membrane processes for biofuel recovery, crude-oil fractionation, iterative synthesis, resource circulation, and carbon-neutral chemical manufacturing, with particular emphasis on robustness, scalability, waste minimization, and energy efficiency.
+    research_interests_ko:
+      - 이동 현상, 분리막 소재 설계, 공정 공학에 기반한 이온 및 액체 분리용 지속가능 분리막 분리 시스템.
+      - 바이오연료 회수, 원유 분획, 반복 합성, 자원 순환, 탄소중립 화학 제조를 위한 실용적인 분리막 공정. 특히 견고성, 스케일업 가능성, 폐기물 최소화, 에너지 효율에 중점을 둡니다.
 
 projects:
   title: Projects
+  title_ko: 연구 과제
   lead: Ongoing and completed funded research projects.
+  lead_ko: 수행 중인 과제와 완료된 연구 과제입니다.
   ongoing:
     - title: Development of AI-powered Integrated Biomass Fractionation and Conversion Process Using Renewable Power
+      title_ko: 재생에너지 전력을 활용한 AI 기반 바이오매스 통합 분획·전환 공정 개발
       period: 2026.04 - 2030.12
       sponsor: NRF - Basic Science Research Program (RS-2026-25535057)
+      sponsor_ko: 한국연구재단 - 기초연구사업 (RS-2026-25535057)
     - title: "Global TOP Strategic Research Group: CO2 Utilization for Climate Crisis Response (CCU)"
+      title_ko: "글로벌 TOP 전략연구단: 기후위기 대응 이산화탄소 활용(CCU)"
       period: 2025.05 - 2030.04
       sponsor: NST - Global TOP Strategic Research Group Program (GTL25021-000)
+      sponsor_ko: 국가과학기술연구회 - 글로벌 TOP 전략연구단 사업 (GTL25021-000)
     - title: Development of Demonstration Technologies for Carbon-Neutral Chemical Processes Utilizing Digital Transformation (DX)
+      title_ko: 디지털 전환(DX)을 활용한 탄소중립 화학공정 실증 기술 개발
       period: 2024.01 - 2029.12
       sponsor: Korean Research Institute of Chemical Technology (KRICT)
+      sponsor_ko: 한국화학연구원
     - title: Development of polymer platform materials utilizing organic resources and carbon dioxide
+      title_ko: 유기 자원과 이산화탄소를 활용한 고분자 플랫폼 소재 개발
       period: 2022.05 - 2027.01
       sponsor: NRF - Basic Science Research Program (RS-2022-NR068679)
+      sponsor_ko: 한국연구재단 - 기초연구사업 (RS-2022-NR068679)
     - title: Carbon dioxide conversion to platform chemicals (C4, C6) using under-utilized biomass resources
+      title_ko: 미활용 바이오매스 자원을 이용한 이산화탄소의 플랫폼 화학물질(C4, C6) 전환
       period: 2022.05 - 2027.02
       sponsor: NRF - Basic Science Research Program (RS-2022-NR068725)
+      sponsor_ko: 한국연구재단 - 기초연구사업 (RS-2022-NR068725)
   previous:
     - title: 3kT/yr scale continuous plastic recycling plant design
+      title_ko: 연 3천 톤 규모 연속식 플라스틱 재활용 플랜트 설계
       period: 2023.02 - 2024.12
       sponsor: Lotte Chemicals
+      sponsor_ko: 롯데케미칼
     - title: Plastic value-up based on the catalytic depolymerization
+      title_ko: 촉매 해중합 기반 플라스틱 고부가가치화
       period: 2021.10 - 2024.12
       sponsor: Korea Research Institute of Chemical Technology (KRICT)
+      sponsor_ko: 한국화학연구원
     - title: Highly pure acetophenone purification plant design
+      title_ko: 고순도 아세토페논 정제 플랜트 설계
       period: 2022.12 - 2024.07
       sponsor: SK picglobal
+      sponsor_ko: SK피아이씨글로벌
     - title: Roll-to-roll robust membrane fabrication for methoxy carboxylation pilot-plant
+      title_ko: 메톡시 카르복실화 파일럿 플랜트용 롤투롤 고내구성 분리막 제조
       period: 2020.07 - 2020.12
       sponsor: Evonik Industries - Know-how consultancy
+      sponsor_ko: Evonik Industries - 기술 자문
     - title: Liquid-phase iterative oligonucleotide synthesis through organic solvent nanofiltration
+      title_ko: 유기용매 나노여과를 이용한 액상 반복 올리고뉴클레오타이드 합성
       period: 2019.03 - 2021.08
       sponsor: European Research Council - Advanced Grant
+      sponsor_ko: 유럽연구위원회(ERC) - Advanced Grant
     - title: Membrane development for separation of complex hydrocarbon mixtures
+      title_ko: 복합 탄화수소 혼합물 분리용 분리막 개발
       period: 2019.08 - 2021.08
       sponsor: ExxonMobil
+      sponsor_ko: 엑손모빌(ExxonMobil)
     - title: Membrane-based extraction of organic molecules from actual fermentation broth
+      title_ko: 실제 발효액으로부터 유기 분자의 분리막 기반 추출
       period: 2018.05 - 2019.08
       sponsor: British Petroleum - International Centre of Advanced Materials
+      sponsor_ko: BP - International Centre for Advanced Materials
     - title: Developing innovative and environmental-friendly spraying thin-film composite membranes for interactive separation in organic solvents
+      title_ko: 유기용매 내 상호작용 분리를 위한 혁신적·친환경 스프레이 박막 복합막 개발
       period: 2018.09 - 2019.08
       sponsor: NRF - Basic Science Research Program (Principal Investigator)
+      sponsor_ko: 한국연구재단 - 기초연구사업 (연구책임자)
     - title: Development of innovative lithium-ion battery separator supported for next-generation lithium-ion battery
+      title_ko: 차세대 리튬이온전지용 혁신 분리막 개발
       period: 2016.11 - 2018.04
       sponsor: Samsung SDI
+      sponsor_ko: 삼성SDI
     - title: Development of durable anion exchange reinforced composite membrane using innovative robust support for alkaline membrane fuel cell supported
+      title_ko: 알칼리 막 연료전지용 고내구성 지지체 기반 음이온교환 강화 복합막 개발
       period: 2015.10 - 2018.04
       sponsor: NRF - Nano Material Technology Development Program
+      sponsor_ko: 한국연구재단 - 나노소재기술개발사업
     - title: Development of innovative original polymer membrane materials for energy harvesting
+      title_ko: 에너지 하베스팅용 혁신 원천 고분자 분리막 소재 개발
       period: 2012.09 - 2017.08
       sponsor: NRF - Nano Material Technology Development Program
+      sponsor_ko: 한국연구재단 - 나노소재기술개발사업
     - title: New Battery Separator with Excellent Thermal Stability
+      title_ko: 열안정성이 우수한 신규 전지 분리막
       period: 2011.04 - 2014.06
       sponsor: LG Chemicals
+      sponsor_ko: LG화학
     - title: Development of robust hydrocarbon polymer electrolyte membranes for high-temperature proton exchange membrane fuel cell
+      title_ko: 고온 양성자교환막 연료전지용 고내구성 탄화수소계 고분자 전해질막 개발
       period: 2012.01 - 2013.12
       sponsor: Korean Institute of Science and Technology (KIST)
+      sponsor_ko: 한국과학기술연구원(KIST)
     - title: Development of innovative hydrocarbon polymer electrolyte membranes for low-temperature proton exchange membrane fuel cell
+      title_ko: 저온 양성자교환막 연료전지용 혁신 탄화수소계 고분자 전해질막 개발
       period: 2012.01 - 2013.07
       sponsor: Hyundai Motors
+      sponsor_ko: 현대자동차
 technology_transfer:
   lead: Research outcomes moved into industrial practice through licensing and know-how consultancy.
+  lead_ko: 라이선싱과 기술 자문을 통해 산업 현장에 적용된 연구 성과입니다.
   items:
     - title: Technology transfer to Lotte Chemical
+      title_ko: 롯데케미칼 기술이전
       summary: Continuous waste polystyrene catalytic depolymerization and separation.
+      summary_ko: 폐폴리스티렌 연속 촉매 해중합 및 분리 기술.
       detail: 2022-07-11 | 396,000 USD | 10% contribution
+      detail_ko: 2022-07-11 | 396,000 USD | 기여도 10%
     - title: Know-how consultancy to Evonik Industries
+      title_ko: Evonik Industries 기술 자문
       summary: Roll-to-roll robust membrane fabrication and module preparation.
+      summary_ko: 롤투롤 고내구성 분리막 제조 및 모듈 제작.
       detail: 2020-07 to 2020-12 | 8,000 GBP | 100% contribution
+      detail_ko: 2020-07 - 2020-12 | 8,000 GBP | 기여도 100%
 
 scale_up:
   lead: Membrane separations only matter if they survive outside the lab. We work on the step between a coating on a coupon and a unit a plant can run.
+  lead_ko: 분리막 분리 기술은 실험실 밖에서 살아남아야 비로소 의미가 있습니다. 우리는 쿠폰 위의 코팅과 플랜트가 운전할 수 있는 장치 사이의 단계를 연구합니다.
   focus:
     - Lab-to-pilot progression, from single cells and coupons to multi-stack modules and pilot skids
     - Module and roll-to-roll fabrication that holds performance beyond bench coupons
     - Process simulation and separation-train design at plant throughput
     - Operating windows, solvent and catalyst recycle loops, and energy duty at scale
+  focus_ko:
+    - 단일 셀과 쿠폰에서 다단 스택 모듈과 파일럿 스키드까지, 실험실에서 파일럿으로의 단계적 확장
+    - 벤치 쿠폰을 넘어 성능이 유지되는 모듈 및 롤투롤 제조
+    - 플랜트 처리량 규모의 공정 모사 및 분리 공정열 설계
+    - 운전 범위, 용매·촉매 재순환 루프, 규모 확대 시 에너지 소요량
   items:
     - title: Bipolar membrane electrodialysis, lab cell to pilot skid
+      title_ko: 바이폴라막 전기투석, 실험실 셀에서 파일럿 스키드까지
       summary: >-
         BMED carried from single-cell screening through bench multi-stack assembly to continuous
         pilot operation, producing lactic acid at <strong>about 110 kg/day</strong> and handling
         sodium sulfate streams <strong>above 100 kg/day</strong>. The pilot unit was built and is
         operated with the KRICT Carbon-Neutral Chemical Process Demonstration Center in Yeosu.
+      summary_ko: >-
+        단일 셀 스크리닝에서 벤치 다단 스택 조립을 거쳐 연속 파일럿 운전까지 진행한 BMED로, 젖산을
+        <strong>하루 약 110 kg</strong> 생산하고 황산나트륨 흐름을 <strong>하루 100 kg 이상</strong>
+        처리합니다. 파일럿 장치는 여수 한국화학연구원 탄소중립화학공정실증센터와 함께 구축·운전하고 있습니다.
       detail: KRICT in-house technology | 2022.05 - present
+      detail_ko: 한국화학연구원 자체 기술 | 2022.05 - 현재
     - title: 3 kT/yr continuous plastic recycling plant design
+      title_ko: 연 3천 톤 규모 연속식 플라스틱 재활용 플랜트 설계
       summary: Process design for continuous polystyrene depolymerization and downstream separation.
+      summary_ko: 연속식 폴리스티렌 해중합 및 후단 분리 공정 설계.
       detail: Lotte Chemical | 2023.02 - 2024.12
+      detail_ko: 롯데케미칼 | 2023.02 - 2024.12
     - title: High-purity acetophenone purification plant design
+      title_ko: 고순도 아세토페논 정제 플랜트 설계
       summary: Separation train design for high-purity product isolation.
+      summary_ko: 고순도 제품 분리를 위한 분리 공정열 설계.
       detail: SK picglobal | 2022.12 - 2024.07
+      detail_ko: SK피아이씨글로벌 | 2022.12 - 2024.07
     - title: Roll-to-roll membrane fabrication for a methoxy carboxylation pilot plant
+      title_ko: 메톡시 카르복실화 파일럿 플랜트용 롤투롤 분리막 제조
       summary: Robust membrane and module preparation for pilot-scale operation.
+      summary_ko: 파일럿 규모 운전을 위한 고내구성 분리막 및 모듈 제작.
       detail: Evonik Industries | 2020.07 - 2020.12
+      detail_ko: Evonik Industries | 2020.07 - 2020.12
 
 invited_talks:
   title: Invited Talks
+  title_ko: 초청 강연
   lead: Invited lectures and conference presentations by MS<sup>3</sup>L.
+  lead_ko: MS<sup>3</sup>L의 초청 강연과 학회 발표입니다.
   items:
     - title: Low-Energy Membrane Separations Enabled by Affinity-Driven Transport
       event: AIChE Annual Meeting
@@ -291,72 +461,114 @@ invited_talks:
 
 recognitions:
   lead: Awards and honours received by the lab and its members.
+  lead_ko: 연구실과 구성원이 받은 수상과 선정 실적입니다.
   items:
     - title: "STS forum Young Leaders Program"
+      title_ko: STS forum 영 리더스 프로그램
       year: 2026
       summary: Invited to the Young Leaders Program, including the dialogue sessions with Nobel laureates.
+      summary_ko: 노벨상 수상자와의 대화 세션을 포함한 영 리더스 프로그램에 초청되었습니다.
       detail: Kyoto International Conference Center, 3 October 2026, ahead of the STS forum annual meeting on 4 - 6 October.
+      detail_ko: 교토국제회의장, 2026년 10월 3일. 10월 4 - 6일 STS forum 연차총회에 앞서 진행.
     - title: KRICT Outstanding Researcher Commendation
+      title_ko: 한국화학연구원 우수연구자 표창
       year: 2025
       summary: Institutional recognition of research leadership and performance.
+      summary_ko: 연구 리더십과 성과에 대한 기관 포상.
       detail: Awarded to Jihoon Kim by the Korea Research Institute of Chemical Technology.
+      detail_ko: 한국화학연구원이 김지훈 박사에게 수여.
     - title: National R&D Excellence Achievements 100 Case
+      title_ko: 국가연구개발 우수성과 100선
       year: 2023
       summary: Continuous waste polystyrene catalytic depolymerization and separation.
+      summary_ko: 폐폴리스티렌 연속 촉매 해중합 및 분리 기술.
       detail: Selected and published by the Korea Institute of Science and Technology Evaluation and Planning (KISTEP).
+      detail_ko: 한국과학기술기획평가원(KISTEP) 선정·발표.
 
 members:
   title: Members
+  title_ko: 연구원
   lead: Researchers, students, and alumni of MS<sup>3</sup>L.
+  lead_ko: MS<sup>3</sup>L의 연구원, 학생, 졸업생입니다.
 
 publications:
   title: Publications
+  title_ko: 논문
   lead: Selected publications from MS<sup>3</sup>L.
+  lead_ko: MS<sup>3</sup>L의 주요 논문입니다.
 
 news_page:
   title: News
+  title_ko: 소식
   lead: Recent updates and milestones from the lab.
+  lead_ko: 연구실의 최근 소식과 주요 성과입니다.
 
 technology_impact:
   title: Technology and Impact
+  title_ko: 기술 및 성과 확산
   lead: MS<sup>3</sup>L translates membrane research into practical solutions through patents, technology transfer, and industry-relevant process innovation.
+  lead_ko: MS<sup>3</sup>L은 특허, 기술이전, 산업 연계 공정 혁신을 통해 분리막 연구를 실질적인 솔루션으로 전환합니다.
   pages:
     - title: Patents
+      title_ko: 특허
       slug: patents
       summary: Intellectual property in membrane-based separations and sustainable process technologies.
+      summary_ko: 분리막 기반 분리 및 지속가능 공정 기술 분야의 지식재산.
     - title: Technology Transfer
+      title_ko: 기술이전
       slug: technology-transfer
       summary: Research outcomes licensed and consulted into industrial practice.
+      summary_ko: 라이선싱과 기술 자문을 통해 산업 현장에 적용된 연구 성과.
     - title: Scale-up
+      title_ko: 스케일업
       slug: scale-up
       summary: Moving membrane separations from lab coupons to modules, pilot lines, and plant design.
+      summary_ko: 분리막 분리 기술을 실험실 쿠폰에서 모듈, 파일럿 라인, 플랜트 설계로 확장.
     - title: Recognitions
+      title_ko: 수상 및 선정
       slug: recognitions
       summary: Awards and honours for the lab's research and its industrial impact.
+      summary_ko: 연구실의 연구와 산업적 성과에 대한 수상과 선정.
 
 join_us:
   title: Join Us
+  title_ko: 연구원 모집
   body: MS<sup>3</sup>L welcomes students and researchers interested in membrane science and sustainable separation processes.
+  body_ko: MS<sup>3</sup>L은 분리막 과학과 지속가능 분리 공정에 관심 있는 학생과 연구자를 환영합니다.
   cta_label: Contact MS<sup>3</sup>L
   cta_url: /contact
   positions:
     title: Positions we host
+    title_ko: 모집 분야
     items:
       - title: Graduate students
+        title_ko: 대학원생
         summary: M.S. and Ph.D. through the UST programme at KRICT, Daejeon.
+        summary_ko: 대전 한국화학연구원에서 UST 과정으로 석사 및 박사 학위를 취득합니다.
       - title: Postdoctoral researchers
+        title_ko: 박사후연구원
         summary: Fixed-term research posts on the group's funded projects.
+        summary_ko: 연구실의 연구 과제에 참여하는 기간제 연구직입니다.
       - title: Internship researchers
+        title_ko: 인턴연구원
         summary: Internship master researchers and visiting students.
+        summary_ko: 석사 인턴연구원 및 방문 학생입니다.
 
 contact:
   title: Contact
+  title_ko: 연락처
   note: Please reach out regarding research collaboration, student opportunities, or general inquiries about MS<sup>3</sup>L.
+  note_ko: 연구 협력, 학생 참여, 또는 MS<sup>3</sup>L에 관한 일반 문의는 아래로 연락해 주시기 바랍니다.
   address: W6, 141 Gajeong-ro, Yuseong-gu, Daejeon, South Korea
+  address_ko: 대전광역시 유성구 가정로 141 한국화학연구원 W6
   position_inquiry_note: "No formal application needed - just send:"
+  position_inquiry_note_ko: "정식 지원 절차는 없습니다. 다음을 보내 주시면 됩니다:"
   position_inquiry_items:
     - A short resume
     - A few lines on what you would like to work on
+  position_inquiry_items_ko:
+    - 간단한 이력서
+    - 하고 싶은 연구에 대한 몇 줄의 설명
   emails:
     - jh.kim@krict.re.kr
     - enthusiast87@gmail.com

@@ -1,0 +1,47 @@
+{% include language.html %}
+{% assign impact = site.data.lab.technology_impact %}
+{% assign patents = site.data.patents %}
+{% assign patent_page = impact.pages | where: "slug", "patents" | first %}
+
+<div class="page-wrap">
+  <div class="container">
+    <div class="page-card">
+      <h1>{{ patent_page[k_title] | default: patent_page.title }}</h1>
+      <p>{{ patent_page[k_summary] | default: patent_page.summary }}</p>
+    </div>
+
+    <div class="pub-list">
+      {% assign prev_year = "" %}
+      {% for patent in patents %}
+      {% assign year = patent.date | date: "%Y" | default: "N/A" %}
+      {% capture countries %}{{ patent.country | default: "KR" }}{% for reg in patent.foreign %}, {{ reg.country }}{% endfor %}{% endcapture %}
+      {%- comment -%}
+        The registration line is rebuilt from its number so the Korean page can
+        word it its own way: `registration` is "<office> Number <number>" and
+        the office name comes from ui.patent_office by country code.
+      {%- endcomment -%}
+      {% assign reg_country = patent.country | default: "KR" %}
+      {% assign reg_number = patent.registration | split: "Number " | last %}
+      {% assign reg_office = ui.patent_office[reg_country] | default: reg_country %}
+      <article class="pub-row{% if year != prev_year %} pub-year-start{% endif %}">
+        <div class="pub-year">{% if year != prev_year %}{{ year }}{% endif %}</div>
+        <div>
+          <h3 class="pub-title">{{ patent[k_title] | default: patent.title }}</h3>
+          <p class="pub-meta">{{ countries }}</p>
+          <p class="pub-authors">{% include highlight-members.html text=patent.inventors %}</p>
+          <p class="publication-doi">{{ ui.patent_registration | replace: '%o', reg_office | replace: '%n', reg_number }}{% if patent.date %}<span class="patent-reg-date"> · {{ ui.registered }} {{ patent.date | date: ui.date_iso }}</span>{% endif %}</p>
+          {% for reg in patent.foreign %}
+          {% assign reg_number = reg.registration | split: "Number " | last %}
+          {% assign reg_office = ui.patent_office[reg.country] | default: reg.country %}
+          <p class="publication-doi">{{ ui.patent_registration | replace: '%o', reg_office | replace: '%n', reg_number }}{% if reg.date %}<span class="patent-reg-date"> · {{ ui.registered }} {{ reg.date | date: ui.date_iso }}</span>{% endif %}</p>
+          {% endfor %}
+          {% if patent.pct %}
+          <p class="publication-doi">PCT: {{ patent.pct }}</p>
+          {% endif %}
+        </div>
+      </article>
+      {% assign prev_year = year %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
