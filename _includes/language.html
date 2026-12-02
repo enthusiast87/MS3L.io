@@ -1,6 +1,6 @@
 {%- comment -%}
-  Language context for a page. Every page include and the layout start with
-  `{% include language.html %}`; the variables it assigns stay visible afterwards.
+  Language context for a page. Every page include and the layout start by
+  including this file; the variables it assigns stay visible afterwards.
 
     lang         'en' or 'ko', from the page's front matter (`lang: ko`), en by default
     ui           the interface strings for that language, from _data/ui.yml
@@ -12,12 +12,16 @@
                  element whose text stays English (paper titles, talks), so
                  a screen reader does not read English with Korean rules
 
-  Read a translated field as `{{ item[k_title] | default: item.title }}`: the
-  `default` falls back to the English text when the Korean field is missing.
-  That fallback is deliberate (the page never has a hole) and is caught before
-  deploy by scripts/check_ko.py, which fails the build when a required `_ko`
-  field is absent. A field not in the list below is read the same way after a
-  one-off `{% assign k = 'field' | append: sfx %}`.
+  Read a translated field as item[k_title] piped through default: item.title,
+  so the English text shows where the Korean field is missing. That fallback
+  is deliberate (the page never has a hole) and is caught before deploy by
+  scripts/check_ko.py, which fails the build when a required _ko field is
+  absent. A field not in the list below is read the same way after a one-off
+  assign of 'field' appended with sfx.
+
+  Written without a single brace pair on purpose: Ruby's Liquid tokenises the
+  body of a comment block, so a tag or output written here as an example would
+  be parsed, and a malformed one breaks the build.
 {%- endcomment -%}
 {%- assign lang = page.lang | default: 'en' -%}
 {%- assign ui = site.data.ui[lang] -%}
