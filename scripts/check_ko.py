@@ -57,6 +57,7 @@ REQUIRED = {
         "invited_talks.title", "invited_talks.lead",
         "recognitions.lead",
         "recognitions.items[].title", "recognitions.items[].summary", "recognitions.items[].detail",
+        "patents.lead",
         "members.title", "members.lead",
         "publications.title", "publications.lead",
         "news_page.title", "news_page.lead",

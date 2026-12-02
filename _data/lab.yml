@@ -467,7 +467,7 @@ recognitions:
       title_ko: STS forum 영 리더스 프로그램
       year: 2026
       summary: Invited to the Young Leaders Program, including the dialogue sessions with Nobel laureates.
-      summary_ko: 노벨상 수상자와의 대화 세션을 포함한 영 리더스 프로그램에 초청되었습니다.
+      summary_ko: 노벨상 수상자와의 대화 세션을 포함한 영 리더스 프로그램 초청.
       detail: Kyoto International Conference Center, 3 October 2026, ahead of the STS forum annual meeting on 4 - 6 October.
       detail_ko: 교토국제회의장, 2026년 10월 3일. 10월 4 - 6일 STS forum 연차총회에 앞서 진행.
     - title: KRICT Outstanding Researcher Commendation
@@ -484,6 +484,14 @@ recognitions:
       summary_ko: 폐폴리스티렌 연속 촉매 해중합 및 분리 기술.
       detail: Selected and published by the Korea Institute of Science and Technology Evaluation and Planning (KISTEP).
       detail_ko: 한국과학기술기획평가원(KISTEP) 선정·발표.
+
+# The patents page's own lead. The home card for Patents keeps its summary in
+# technology_impact.pages below; the two read the same in English, but the
+# Korean page lead is a sentence like the other three Impact pages' leads,
+# while the Korean home cards are all noun phrases.
+patents:
+  lead: Intellectual property in membrane-based separations and sustainable process technologies.
+  lead_ko: 분리막 기반 분리 및 지속가능 공정 기술 분야의 지식재산입니다.
 
 members:
   title: Members

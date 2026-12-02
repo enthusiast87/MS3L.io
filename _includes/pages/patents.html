@@ -2,12 +2,13 @@
 {% assign impact = site.data.lab.technology_impact %}
 {% assign patents = site.data.patents %}
 {% assign patent_page = impact.pages | where: "slug", "patents" | first %}
+{% assign patents_page = site.data.lab.patents %}
 
 <div class="page-wrap">
   <div class="container">
     <div class="page-card">
       <h1>{{ patent_page[k_title] | default: patent_page.title }}</h1>
-      <p>{{ patent_page[k_summary] | default: patent_page.summary }}</p>
+      <p>{{ patents_page[k_lead] | default: patents_page.lead }}</p>
     </div>
 
     <div class="pub-list">
