@@ -266,6 +266,50 @@
         syncNavVisibility();
       })();
 
+      // Featured carousel on /publications: one paper at a time. Every slide
+      // is in the markup, so without scripting they stack; this hides all but
+      // one and wires the arrows, the dots and the arrow keys.
+      (function () {
+        const carousel = document.querySelector('[data-carousel]');
+        if (!carousel) return;
+        const slides = Array.from(carousel.querySelectorAll('[data-slide]'));
+        if (slides.length < 2) return;
+        const dotsBox = carousel.querySelector('[data-carousel-dots]');
+        const counter = carousel.querySelector('[data-carousel-counter]');
+        let index = 0;
+
+        const dots = slides.map((slide, n) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'featured-dot';
+          dot.setAttribute('aria-label', 'Paper ' + (n + 1) + ' of ' + slides.length);
+          dot.addEventListener('click', () => show(n));
+          dotsBox.appendChild(dot);
+          return dot;
+        });
+
+        function show(n) {
+          index = (n + slides.length) % slides.length;
+          slides.forEach((slide, k) => { slide.hidden = k !== index; });
+          dots.forEach((dot, k) => {
+            dot.classList.toggle('is-active', k === index);
+            if (k === index) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+          });
+          if (counter) counter.textContent = (index + 1) + ' / ' + slides.length;
+        }
+
+        carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => show(index - 1));
+        carousel.querySelector('[data-carousel-next]').addEventListener('click', () => show(index + 1));
+        carousel.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowRight') { event.preventDefault(); show(index + 1); }
+          if (event.key === 'ArrowLeft') { event.preventDefault(); show(index - 1); }
+        });
+
+        carousel.classList.add('is-ready');
+        show(0);
+      })();
+
       (function () {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (!('IntersectionObserver' in window)) return;

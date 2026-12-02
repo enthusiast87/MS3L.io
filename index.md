@@ -142,7 +142,7 @@ title: Home
         {% else %}
         <h3>{{ item.title }}</h3>
         {% endif %}
-        {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+        {% if item.summary %}<p class="publication-summary">{{ item.summary }}</p>{% endif %}
       </article>
       {% endfor %}
     </div>

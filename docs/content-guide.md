@@ -158,6 +158,18 @@ home page fresh without creating an obligation to post.
 `/publications`. Six entries carry it today; it is a deliberate selection, not
 "most recent".
 
+### Fields
+
+| Field | Shown | Notes |
+| --- | --- | --- |
+| `venue`, `year`, `doi`, `url` | every entry | the DOI is the link; `url` is the resolver form of it |
+| `volume`, `pages` | the meta line, after the venue | `pages` takes a range (`594-605`, rendered with an en dash) or an article number (`184600`, `e202502180`). Take both from Crossref (`https://api.crossref.org/works/<doi>`), not from a pre-proof. A book chapter has neither. |
+| `summary` | featured entries only | two or three sentences on what the paper shows; it fills the carousel on `/publications` and, cut to three lines, the home page cards |
+| `image`, `image_alt` | featured entries only | the carousel's key figure: the paper's TOC graphic where one exists, otherwise its first figure cropped to the part that tells the story. JPEG, 1200 px wide at most, under `assets/images/publications/`. The alt text says what the figure depicts, not "graphical abstract". |
+
+The carousel is one slide per featured entry, in file order, so the first
+featured entry in the file is the one a visitor sees on opening the section.
+
 ## Page lead lines (`_data/lab.yml`)
 
 Each page's `lead` is one line about the content itself — never about the state

@@ -17,19 +17,40 @@ title: Publications
       <summary class="featured-toggle">
         <h2 class="section-title section-title-sm">Featured <span class="featured-count">{{ featured.size }}</span><svg class="featured-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
       </summary>
-      <div class="card-grid three featured-grid">
-        {% for item in featured %}
-        <article class="card publication-featured">
-          <div class="publication-badge">{{ item.venue }} &middot; {{ item.year }}</div>
-          {% if item.url %}
-          <h3><a class="publication-link" href="{{ item.url }}">{{ item.title }}</a></h3>
-          {% else %}
-          <h3>{{ item.title }}</h3>
-          {% endif %}
-          {% if item.authors %}<p class="publication-authors">{% include highlight-members.html text=item.authors %}</p>{% endif %}
-          {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
-        </article>
-        {% endfor %}
+      {%- comment -%}
+        One paper at a time, key figure beside the summary. Every slide is in the
+        markup; the layout script hides all but one and wires the arrows and
+        dots, so with scripting off the slides simply stack.
+      {%- endcomment -%}
+      <div class="featured-carousel" data-carousel tabindex="-1">
+        <div class="featured-stage">
+          {% for item in featured %}
+          <article class="featured-slide" data-slide>
+            {% if item.image %}
+            <figure class="featured-figure">
+              <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}" loading="lazy">
+            </figure>
+            {% endif %}
+            <div class="featured-body">
+              <div class="publication-badge">{{ item.venue }} &middot; {{ item.year }}</div>
+              {% if item.url %}
+              <h3><a class="publication-link" href="{{ item.url }}">{{ item.title }}</a></h3>
+              {% else %}
+              <h3>{{ item.title }}</h3>
+              {% endif %}
+              {% if item.summary %}<p class="featured-summary">{{ item.summary }}</p>{% endif %}
+              {% if item.authors %}<p class="publication-authors">{% include highlight-members.html text=item.authors %}</p>{% endif %}
+              {% if item.url %}<a class="featured-cta" href="{{ item.url }}">Read the paper &rarr;</a>{% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        <div class="featured-nav">
+          <button class="featured-arrow" type="button" data-carousel-prev aria-label="Previous paper">&lsaquo;</button>
+          <div class="featured-dots" data-carousel-dots></div>
+          <span class="featured-counter" data-carousel-counter></span>
+          <button class="featured-arrow" type="button" data-carousel-next aria-label="Next paper">&rsaquo;</button>
+        </div>
       </div>
     </details>
     {% endif %}
@@ -46,7 +67,7 @@ title: Publications
           {% else %}
           <h3 class="pub-title">{{ item.title }}</h3>
           {% endif %}
-          <p class="pub-meta">{{ item.venue }}</p>
+          <p class="pub-meta">{{ item.venue }}{% if item.volume or item.pages %}<span class="pub-vol">{{ item.volume }}{% if item.volume and item.pages %}, {% endif %}{{ item.pages | replace: "-", "–" }}</span>{% endif %}</p>
           {% if item.authors %}
           <p class="pub-authors">{% include highlight-members.html text=item.authors %}</p>
           {% endif %}
