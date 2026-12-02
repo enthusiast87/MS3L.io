@@ -2721,6 +2721,32 @@ a.news-link-chip:hover { background: rgba(0, 117, 194, 0.12); }
   word-break: keep-all;
 }
 
+/* The PI's current posts: the Korean titles differ in length (책임연구원,
+   부교수), so with the flex row the dashes and the institutions start at
+   different x and the two rows read ragged. On the Korean page the list is a
+   two-column grid, the titles one column and the institutions the other, with
+   the dash leading the institution so it lines up too. English keeps the flex
+   row and its trailing dash: its titles are near-equal in length and its
+   institution names are long enough to want the full width when they wrap. */
+:lang(ko) .pi-positions {
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+}
+
+:lang(ko) .pi-positions li {
+  display: contents;
+}
+
+:lang(ko) .pi-position-title::after {
+  content: none;
+}
+
+:lang(ko) .pi-position-org::before {
+  content: "— ";
+  color: var(--line);
+}
+
 /* After the base rule, as docs/content-guide.md asks: on a narrow screen the
    header is brand | tools on one row and the nav on the next, so the switch
    goes back to document order and sits beside the Menu button. */
