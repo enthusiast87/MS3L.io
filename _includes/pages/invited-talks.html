@@ -13,7 +13,7 @@
       Talk titles, venues and notes stay in English on every language version,
       hence the lang attribute on the Korean page.
     {% endcomment %}
-    <div class="news-feed"{% if lang != 'en' %} lang="en"{% endif %}>
+    <div class="news-feed"{{ content_lang }}>
       {% for item in talks.items %}
       {% assign talk_ts = item.date | date: '%s' | plus: 0 %}
       <article class="news-card news-card-text-only">

@@ -2,9 +2,8 @@
 {% assign lab = site.data.lab %}
 {%- comment -%}
   Paper titles, authors and venues stay in English on every language version,
-  hence the lang attribute on the Korean page's lists.
+  hence content_lang (from language.html) on the Korean page's lists.
 {%- endcomment -%}
-{% capture content_lang %}{% if lang != 'en' %} lang="en"{% endif %}{% endcapture %}
 
 <div class="page-wrap">
   <div class="container publications-page">

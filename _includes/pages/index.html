@@ -9,7 +9,7 @@
       <div class="hero-main">
         <div class="hero-identity-v2">
           <h1>MS<sup>3</sup>L</h1>
-          <p class="hero-fullname"><b>M</b>embrane-based <b>S</b>ustainable <b>S</b>eparation <b>S</b>olutions <b>L</b>aboratory</p>
+          <p class="hero-fullname"{{ content_lang }}><b>M</b>embrane-based <b>S</b>ustainable <b>S</b>eparation <b>S</b>olutions <b>L</b>aboratory</p>
           <p class="hero-mission">{{ lab.hero[k_mission] | default: lab.hero.mission }}</p>
         </div>
 
@@ -136,7 +136,7 @@
     {% assign featured = site.data.publications | where: "featured", true %}
     <div class="card-grid three featured-grid">
       {% for item in featured %}
-      <article class="card publication-featured">
+      <article class="card publication-featured"{{ content_lang }}>
         <div class="publication-badge">{{ item.venue }} &middot; {{ item.year }}</div>
         {% if item.url %}
         <h3><a class="publication-link" href="{{ item.url }}">{{ item.title }}</a></h3>

@@ -116,7 +116,7 @@
     {% if item.selected_papers %}
     <section class="research-details-section">
       <h3>{{ ui.selected_papers }}</h3>
-      <div class="card-grid two">
+      <div class="card-grid two"{{ content_lang }}>
         {% for paper in item.selected_papers %}
         <div class="list-card publication-entry">
           <div class="list-meta">{{ paper.year }} | {{ paper.venue }}</div>

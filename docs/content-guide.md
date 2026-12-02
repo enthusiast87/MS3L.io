@@ -46,6 +46,7 @@ layout, turns `page.lang` into the variables the templates use:
 | `lang_prefix` | `` | `/ko` | every internal link: `{{ '/research' \| prepend: lang_prefix \| relative_url }}` |
 | `sfx` | `` | `_ko` | suffix of the content field for this language |
 | `k_title`, `k_summary`, `k_lead`, ... | `title` | `title_ko` | the field name to read |
+| `content_lang` | `` | ` lang="en"` | on an element whose text stays English on the Korean page (paper cards, talks), so screen readers do not read English with Korean rules |
 
 A translated field is read as `{{ item[k_title] | default: item.title }}`, and
 a translated list as `{% assign k = 'focus' | append: sfx %}{% assign focus = scale[k] | default: scale.focus %}`.

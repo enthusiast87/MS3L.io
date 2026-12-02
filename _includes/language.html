@@ -8,6 +8,9 @@
     sfx          '' or '_ko': the suffix of the content field for this language
     k_<field>    the field name to read for this language, e.g. k_title is
                  'title' on the English site and 'title_ko' on the Korean one
+    content_lang ' lang="en"' on a non-English page, else empty: put it on an
+                 element whose text stays English (paper titles, talks), so
+                 a screen reader does not read English with Korean rules
 
   Read a translated field as `{{ item[k_title] | default: item.title }}`: the
   `default` falls back to the English text when the Korean field is missing.
@@ -49,3 +52,4 @@
 {%- assign k_address = 'address' | append: sfx -%}
 {%- assign k_mission = 'mission' | append: sfx -%}
 {%- assign k_period = 'period' | append: sfx -%}
+{%- capture content_lang -%}{%- if lang != 'en' %} lang="en"{% endif -%}{%- endcapture -%}
