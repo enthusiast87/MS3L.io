@@ -368,10 +368,10 @@ scale_up:
     - title: Bipolar membrane electrodialysis, lab cell to pilot skid
       title_ko: 바이폴라막 전기투석, 실험실 셀에서 파일럿 스키드까지
       summary: >-
-        BMED carried from single-cell screening through bench multi-stack assembly to continuous
-        pilot operation, producing lactic acid at <strong>about 110 kg/day</strong> and handling
-        sodium sulfate streams <strong>above 100 kg/day</strong>. The pilot unit was built and is
-        operated with the KRICT Carbon-Neutral Chemical Process Demonstration Center in Yeosu.
+        Lab-to-pilot progression from single-cell screening through bench multi-stack assembly to
+        continuous pilot operation. Lactic acid production at <strong>about 110 kg/day</strong> and
+        sodium sulfate streams <strong>above 100 kg/day</strong>. Pilot unit built and operated with
+        the KRICT Carbon-Neutral Chemical Process Demonstration Center in Yeosu.
       summary_ko: >-
         단일 셀 스크리닝에서 벤치 다단 스택 조립, 연속 파일럿 운전까지 단계적 확장. 젖산
         <strong>하루 약 110 kg</strong> 생산, 황산나트륨 흐름 <strong>하루 100 kg 이상</strong> 처리.
