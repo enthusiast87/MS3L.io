@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Patents
-description: Registered and pending patents from MS3L in membrane-based separations and sustainable process technologies.
+description: "Registered and pending patents from MS3L in membrane-based separations and sustainable process technologies."
 ---
 {% assign impact = site.data.lab.technology_impact %}
 {% assign patents = site.data.patents %}

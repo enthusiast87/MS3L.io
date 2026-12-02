@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Technology Transfer
-description: MS3L research outcomes moved into industrial practice through licensing and know-how consultancy.
+description: "MS3L research outcomes moved into industrial practice through licensing and know-how consultancy."
 ---
 {% assign transfer = site.data.lab.technology_transfer %}
 

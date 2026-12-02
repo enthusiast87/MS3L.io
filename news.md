@@ -1,7 +1,7 @@
 ---
 layout: default
 title: News
-description: Milestones from MS3L at KRICT, with awards, press coverage, graduations and new members.
+description: "Milestones from MS3L at KRICT, with awards, press coverage, graduations and new members."
 ---
 {% assign lab = site.data.lab %}
 

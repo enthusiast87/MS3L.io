@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Principal Investigator
-description: Jihoon Kim, Principal Researcher at KRICT and Associate Professor at UST, leads MS3L. Career, biography and research interests.
+description: "Jihoon Kim, Principal Researcher at KRICT and Associate Professor at UST, leads MS3L. Career, biography and research interests."
 ---
 {% assign pi = site.data.lab.introduction.principal_investigator %}
 {% assign member_pi = site.data.members | where: "role_group", "Principal Investigator" | first %}

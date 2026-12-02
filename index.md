@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Home
-description: MS3L at KRICT develops membrane-enabled, low-energy separation technologies for circular chemical processes, resource recovery and sustainable energy.
+description: "MS3L at KRICT develops membrane-enabled, low-energy separation technologies for circular chemical processes, resource recovery and sustainable energy."
 ---
 {% assign lab = site.data.lab %}
 {% assign pi = site.data.members | where: "role_group", "Principal Investigator" | first %}

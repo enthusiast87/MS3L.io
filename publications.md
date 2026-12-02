@@ -1,12 +1,13 @@
 ---
 layout: default
 title: Publications
-description: Peer-reviewed publications from MS3L and its principal investigator, from Science and Nature Sustainability to Journal of Membrane Science, with featured papers and their key figures.
+description: "Peer-reviewed publications from MS3L and its principal investigator, from Science and Nature Sustainability to Journal of Membrane Science, with featured papers and their key figures."
 ---
 {% assign lab = site.data.lab %}
 {%- comment -%}
-  Braces for the BibTeX blocks further down. Liquid reads "{{" as the start of
-  an output tag, so a brace that touches one has to come out of a variable.
+  Braces for the BibTeX blocks further down. Liquid reads two opening braces
+  as the start of an output tag, so a brace that touches one has to come out
+  of a variable.
 {%- endcomment -%}
 {% assign ob = "{" %}
 {% assign cb = "}" %}
