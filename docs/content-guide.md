@@ -85,7 +85,7 @@ card on `/members`.
 | `position` | role with the same period in parentheses | `Postdoctoral Researcher (2025.03 - present)` |
 | `affiliation` | pipe-separated; a current program and its co-supervisor belong here | `UST \| UST-KOICA Program \| Co-supervised with Prof. Young Kyu Hwang` |
 | `image_url` | optional — the photo area only renders when present; a WebP under `assets/images/members/` | |
-| `orcid` | optional — the bare id, only once the record on orcid.org is confirmed to be theirs (works list or affiliation) | `0000-0003-2012-9904` |
+| `orcid` | optional — the bare id, only once the record on orcid.org is confirmed to be theirs (works list or affiliation). Students and postdocs only with their consent; today only the PI carries it | `0000-0003-2012-9904` |
 | `scholar` | optional — the `user=` value of the Google Scholar profile URL | `yDPiJpYAAAAJ` |
 
 `orcid` and `scholar` render as chips under the contact line
@@ -172,7 +172,7 @@ home page fresh without creating an obligation to post.
 | Field | Shown | Notes |
 | --- | --- | --- |
 | `venue`, `year`, `doi`, `url` | every entry | the DOI is the link; `url` is the resolver form of it |
-| `authors` | every entry | one string, `First Last` names separated by `, `, with `*` for corresponding and `†` for equal contribution glued to the name. The Cite button builds its BibTeX from this string, so keep that shape. |
+| `authors` | every entry | one string, `First Last` names separated by `, `, with `*` for corresponding and `†` for equal contribution glued to the name |
 | `volume`, `pages` | the meta line, after the venue | `pages` takes a range (`594-605`, rendered with an en dash) or an article number (`184600`, `e202502180`). Take both from Crossref (`https://api.crossref.org/works/<doi>`), not from a pre-proof. A book chapter has neither. |
 | `summary` | featured entries only | two or three sentences on what the paper shows; it fills the carousel on `/publications` and, cut to three lines, the home page cards |
 | `image`, `image_alt` | featured entries only | the carousel's key figure: the paper's TOC graphic where one exists, otherwise its first figure cropped to the part that tells the story. JPEG, 1200 px wide at most, under `assets/images/publications/`. The alt text says what the figure depicts, not "graphical abstract". |
@@ -181,11 +181,8 @@ home page fresh without creating an obligation to post.
 The carousel is one slide per featured entry, in file order, so the first
 featured entry in the file is the one a visitor sees on opening the section.
 
-The list has a text-and-year filter and a **Cite** disclosure per entry; both
-are automatic. Cite appears only on entries with a `doi`, and its BibTeX is
-assembled in `publications.md` from `authors`, `title`, `venue`, `year`,
-`volume`, `pages` and `doi` — nothing to write by hand, but a typo in those
-fields ends up in someone's bibliography.
+The list has a text-and-year filter; it reads the rendered title, venue and
+author lines, so there is nothing to maintain for it.
 
 ## Images
 

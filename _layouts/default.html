@@ -365,9 +365,8 @@
         show(0);
       })();
 
-      // Publications: the filter bar and the Cite panels. The bar is hidden
-      // until this runs, so with scripting off the page is simply the full
-      // list; the BibTeX itself is in the markup, only the Copy button needs us.
+      // Publications: the filter bar. It is hidden until this runs, so with
+      // scripting off the page is simply the full list.
       (function () {
         const form = document.querySelector('[data-pub-filter]');
         const rows = Array.from(document.querySelectorAll('.pub-list .pub-row'));
@@ -376,8 +375,7 @@
           const yearSelect = form.querySelector('[data-pub-year]');
           const count = form.querySelector('[data-pub-count]');
           const empty = document.querySelector('[data-pub-empty]');
-          // title, venue and authors only - not the BibTeX, where "article"
-          // and "doi" would match every row
+          // title, venue and authors only
           const haystacks = rows.map((row) => Array.from(row.querySelectorAll('.pub-title, .pub-meta, .pub-authors'))
             .map((el) => el.textContent).join(' ').replace(/\s+/g, ' ').toLowerCase());
 
@@ -407,27 +405,6 @@
           apply();
         }
 
-        document.querySelectorAll('[data-copy-bibtex]').forEach((button) => {
-          button.addEventListener('click', () => {
-            const panel = button.closest('.pub-cite-panel');
-            const pre = panel && panel.querySelector('pre');
-            if (!pre) return;
-            const label = button.textContent;
-            const done = () => {
-              button.textContent = 'Copied';
-              setTimeout(() => { button.textContent = label; }, 1600);
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(pre.textContent).then(done, () => {});
-            } else {
-              const range = document.createRange();
-              range.selectNodeContents(pre);
-              const selection = window.getSelection();
-              selection.removeAllRanges();
-              selection.addRange(range);
-            }
-          });
-        });
       })();
 
       (function () {
