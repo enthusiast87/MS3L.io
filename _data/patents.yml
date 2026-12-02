@@ -1,6 +1,7 @@
 # One entry per patent family, newest Korean registration first. `title` is the
-# English title, `title_ko` the Korean title as registered (발명의 명칭); the
-# Korean page shows the latter. See docs/content-guide.md.
+# English title as registered with KIPO (the one Google Patents shows), `title_ko`
+# the Korean title as registered (발명의 명칭); the Korean page shows the latter.
+# See docs/content-guide.md.
 
 - title: Catalyst for coproducing sugar alcohols and sugar acids from sugar and method of coproducing sugar alcohols and sugar acids from sugar using the same
   # provisional translation: the registered Korean title was not yet published on Google Patents on 2026-12-02; replace with the title on the registration certificate
@@ -80,7 +81,7 @@
   registration: Korean Patent Registration Number 10-2799278
   date: 2025-04-17
 
-- title: Method for producing 5-chloromethylfurfural (CMF) involving pretreatment of biomass-derived components
+- title: Method for producing 5-halomethylfurfural involving pretreatment of biomass-derived components
   title_ko: 전처리 단계를 수반하는 5-할로메틸푸르푸랄 제조방법
   inventors: Dong Won Hwang, In Young Eom, Ma Eum Lee, Jihoon Kim, Changho Yoo, Young Kyu Hwang, Gwang Nam Yun
   country: KR
@@ -88,7 +89,7 @@
   pct: PCT/KR2023/014749
   date: 2025-01-06
 
-- title: Organic acid separation method and separation device using sequential cation exchange process
+- title: Metal organic acid salt separation method and separation device using sequential cation exchange process
   title_ko: 순차적 양이온교환 공정을 이용한 금속 유기산염 분리방법 및 분리장치
   inventors: Ji Hoon Kim, Young Kyu Hwang, In Hyoup Song, Ju Won Min, Seoung Jun Baek, You Rim Noh, Su Yeon Park, Jin Joo An
   country: KR
@@ -138,21 +139,22 @@
   pct: PCT/KR2023/010341
   date: 2023-01-13
 
-- title: Thermally rearranged thin film composite membrane for organic solvent nanofiltration and preparation method thereof
+  # the registered English title is identical to 10-1979685's; this one follows the Korean 초박형 (ultrathin) so the two rows read apart
+- title: Ultrathin composite membrane for organic solvent nanofiltration and preparation method thereof
   title_ko: 유기용매 나노여과용 초박형 복합막 및 그 제조방법
   inventors: Ji Hoon Kim, Sang Hyun Park, Sun Ju Moon, Jun Tae Jung, Young Moo Lee
   country: KR
   registration: Korean Patent Registration Number 10-1979683
   date: 2019-05-13
 
-- title: Crosslinked sulfonated hydrocarbon thin film composite membrane for organic solvent nanofiltration and preparation method thereof
+- title: Thin-film composite membrane for organic solvent nanofiltration and preparation method thereof
   title_ko: 유기용매 나노여과용 박막 복합막 및 그 제조방법
   inventors: Ji Hoon Kim, Sang Hyun Park, Sun Ju Moon, Jun Tae Jung, Young Moo Lee
   country: KR
   registration: Korean Patent Registration Number 10-1979685
   date: 2019-05-13
 
-- title: Thermally rearranged poly(benzoxazole-co-imide) separation membrane for pressure retarded osmosis and preparation method thereof
+- title: Porous support for pressure retarded osmosis process, thin-film composite membrane containing the same and preparation method thereof
   title_ko: 압력지연삼투공정용 다공성 지지체, 이를 포함하는 초박형 복합막 및 그 제조방법
   inventors: Ji Hoon Kim, Sang Hyun Park, Sang Min Lee, Sun Ju Moon, Na Rae Kang, Jong Myoung Lee, Ju-Sung Kim, Young Moo Lee
   country: KR
@@ -174,7 +176,7 @@
   registration: Korean Patent Registration Number 10-1915328
   date: 2018-10-30
 
-- title: Preparation of crosslinked sulfonated hydrocarbon copolymer membrane and its water application
+- title: Porous support for water treatment membrane, thin-film composite membrane containing the same and preparation method thereof
   title_ko: 수처리 분리막용 다공성 지지체, 이를 포함하는 초박형 복합막 및 그 제조방법
   inventors: Ji Hoon Kim, Sang Min Lee, Sun Ju Moon, Sang Hyun Park, Na Rae Kang, Young Moo Lee
   country: KR
