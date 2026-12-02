@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Invited Talks
+description: Invited lectures and conference presentations by MS3L on membrane separations, organic solvent nanofiltration and biorefinery.
 ---
 {% assign talks = site.data.lab.invited_talks %}
 {% assign now_ts = site.time | date: '%s' | plus: 0 %}

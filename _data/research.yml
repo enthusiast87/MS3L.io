@@ -4,7 +4,7 @@
   why_it_matters: >-
     Conversion chemistry and low-energy separation designed as one process, replacing
     neutralization-heavy purification steps.
-  image: /assets/images/research/biorefinery.jpg
+  image: /assets/images/research/biorefinery.webp
   image_alt: Biorefinery separation workflow and recovery concept for biomass-derived products.
   visual_caption: Membrane-assisted recovery routes for biomass-derived acids, bases, and purified product streams.
   application_examples:
@@ -43,7 +43,7 @@
   why_it_matters: >-
     Selective separation routes that cut process heat duty and solvent loss in chemical
     recycling of mixed polymer streams.
-  image: /assets/images/research/plastic-recycling.jpg
+  image: /assets/images/research/plastic-recycling.webp
   image_alt: Circular plastics workflow with membrane-enabled solvent and monomer recovery.
   visual_caption: Circular separation schemes for depolymerization products, solvent recycle, and catalyst recovery.
   application_examples:
@@ -77,7 +77,7 @@
   why_it_matters: >-
     Membrane-first pathways for feed streams where conventional purification is too
     expensive to justify.
-  image: /assets/images/research/resource-recovery.jpg
+  image: /assets/images/research/resource-recovery.webp
   image_alt: Resource recovery concept showing concentration, crystallization, and selective purification.
   visual_caption: Intensified recovery routes for dilute, mixed, or contamination-prone liquid streams.
   application_examples:
@@ -110,7 +110,7 @@
   why_it_matters: >-
     Selectivity that has to survive from material to module, across fuel recovery,
     salinity-gradient power, and storage.
-  image: /assets/images/research/energy.jpg
+  image: /assets/images/research/energy.webp
   image_alt: Energy-related membrane applications spanning biofuels, osmosis modules, and battery materials.
   visual_caption: Membrane materials and modules tailored for fuel, osmotic, and electrochemical systems.
   application_examples:

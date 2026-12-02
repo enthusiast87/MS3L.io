@@ -1,8 +1,15 @@
 ---
 layout: default
 title: Publications
+description: Peer-reviewed publications from MS3L and its principal investigator, from Science and Nature Sustainability to Journal of Membrane Science, with featured papers and their key figures.
 ---
 {% assign lab = site.data.lab %}
+{%- comment -%}
+  Braces for the BibTeX blocks further down. Liquid reads "{{" as the start of
+  an output tag, so a brace that touches one has to come out of a variable.
+{%- endcomment -%}
+{% assign ob = "{" %}
+{% assign cb = "}" %}
 
 <div class="page-wrap">
   <div class="container publications-page">
@@ -62,12 +69,27 @@ title: Publications
     </details>
     {% endif %}
 
-    <h2 class="section-title section-title-sm all-publications-title">All publications</h2>
+    <div class="pub-list-head">
+      <h2 class="section-title section-title-sm all-publications-title">All publications</h2>
+      {%- comment -%}
+        Text and year filter. The layout script shows it and does the
+        filtering; without scripting the list below is simply the whole list.
+      {%- endcomment -%}
+      <form class="pub-filter" data-pub-filter role="search" onsubmit="return false">
+        <input type="search" data-pub-search aria-label="Filter publications by title, author or journal" placeholder="Title, author or journal" autocomplete="off">
+        <select data-pub-year aria-label="Year">
+          <option value="">All years</option>
+          {% assign years = site.data.publications | map: "year" | uniq %}
+          {% for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+        </select>
+        <span class="pub-filter-count" data-pub-count aria-live="polite"></span>
+      </form>
+    </div>
     <div class="pub-list">
       {% assign prev_year = "" %}
       {% for item in site.data.publications %}
-      <article class="pub-row{% if item.year != prev_year %} pub-year-start{% endif %}">
-        <div class="pub-year">{% if item.year != prev_year %}{{ item.year }}{% endif %}</div>
+      <article class="pub-row{% if item.year != prev_year %} pub-year-start{% endif %}" data-year="{{ item.year }}">
+        <div class="pub-year">{{ item.year }}</div>
         <div>
           {% if item.url %}
           <h3 class="pub-title"><a class="publication-link" href="{{ item.url }}">{{ item.title }}</a></h3>
@@ -81,10 +103,42 @@ title: Publications
           {% if item.support %}
           <p class="publication-support"><strong>Support:</strong> {{ item.support }}</p>
           {% endif %}
+          {% if item.doi %}
+          {%- comment -%}
+            BibTeX from the entry's own fields. The key is first author's
+            surname, year and the first word of the title (the second when the
+            first is an article); authors are the comma-separated string with
+            the * and † markers dropped. The venue's "&" becomes "\&", written
+            as "\\&" here because Ruby's gsub reads "\&" in a replacement as the
+            matched text (so the local python-liquid replica shows "\\&").
+          {%- endcomment -%}
+          {%- assign bib_surname = item.authors | split: ", " | first | remove: "*" | remove: "†" | split: " " | last | downcase -%}
+          {%- assign bib_words = item.title | split: " " -%}
+          {%- assign bib_word = bib_words[0] | downcase -%}
+          {%- if bib_word == "a" or bib_word == "an" or bib_word == "the" -%}{%- assign bib_word = bib_words[1] | downcase -%}{%- endif -%}
+          {%- assign bib_word = bib_word | remove: ":" | remove: "," | remove: "(" | remove: ")" -%}
+          {%- assign bib_authors = item.authors | remove: "*" | remove: "†" | split: ", " | join: " and " -%}
+          <details class="pub-cite">
+            <summary>Cite</summary>
+            <div class="pub-cite-panel">
+<pre class="pub-bibtex">@article{{ ob }}{{ bib_surname }}{{ item.year }}{{ bib_word }},
+  title = {{ ob }}{{ ob }}{{ item.title | escape }}{{ cb }}{{ cb }},
+  author = {{ ob }}{{ bib_authors | escape }}{{ cb }},
+  journal = {{ ob }}{{ item.venue | replace: "&", "\\&" | escape }}{{ cb }},
+  year = {{ ob }}{{ item.year }}{{ cb }},{% if item.volume %}
+  volume = {{ ob }}{{ item.volume }}{{ cb }},{% endif %}{% if item.pages %}
+  pages = {{ ob }}{{ item.pages | replace: "-", "--" }}{{ cb }},{% endif %}
+  doi = {{ ob }}{{ item.doi }}{{ cb }}
+{{ cb }}</pre>
+              <button class="pub-copy" type="button" data-copy-bibtex>Copy</button>
+            </div>
+          </details>
+          {% endif %}
         </div>
       </article>
       {% assign prev_year = item.year %}
       {% endfor %}
+      <p class="pub-empty" data-pub-empty hidden>No publications match. Clear the filter to see the full list.</p>
     </div>
   </div>
 </div>

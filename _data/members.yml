@@ -6,14 +6,17 @@
   position: Principal Researcher | Associate Professor
   affiliation: Korea Research Institute of Chemical Technology (KRICT) | University of Science and Technology (UST)
   email: jh.kim@krict.re.kr
+  orcid: 0000-0003-2012-9904
+  scholar: yDPiJpYAAAAJ
   research: Membrane-based sustainable separation, resource recovery, and energy-related applications
   bio: Leads MS<sup>3</sup>L with a focus on membrane science for sustainable chemical processing, circular resource systems, and energy-related separations.
-  image_url: /assets/images/members/jihoon_kim.jpg
+  image_url: /assets/images/members/jihoon_kim.webp
 
 - name: Khilola Kholmizaeva
   aliases:
     - Khilola Kholmirzaeva
-  image_url: /assets/images/members/khilola_kholmizaeva.png
+  image_url: /assets/images/members/khilola_kholmizaeva.webp
+  orcid: 0000-0002-4772-3674
   role_group: Ph.D. Student
   position: UST-KOICA Program (2023.03 - present)
   affiliation: University of Science and Technology (UST) | UST-KOICA Program | Co-supervised with Prof. Young Kyu Hwang
@@ -30,7 +33,7 @@
 - name: Suyeon Park
   aliases:
     - Su Yeon Park
-  image_url: /assets/images/members/suyeon_park.jpg
+  image_url: /assets/images/members/suyeon_park.webp
   role_group: Internship Master Researcher
   position: Internship Master Researcher (2026.09 - present)
   affiliation: Korea Research Institute of Chemical Technology (KRICT)
@@ -47,7 +50,7 @@
 - name: Yourim Noh
   aliases:
     - You Rim Noh
-  image_url: /assets/images/members/yourim_noh.jpg
+  image_url: /assets/images/members/yourim_noh.webp
   role_group: Internship Master Researcher
   position: Internship Master Researcher (2026.09 - present)
   affiliation: Korea Research Institute of Chemical Technology (KRICT)
@@ -63,7 +66,7 @@
 - name: Dr. Hyeokjun Seo
   aliases:
     - Hyeok Jun Seo
-  image_url: /assets/images/members/hyeokjun_seo.jpg
+  image_url: /assets/images/members/hyeokjun_seo.webp
   role_group: Postdoctoral Researcher
   position: Postdoctoral Researcher (2025.03 - present)
   affiliation: Korea Research Institute of Chemical Technology (KRICT)

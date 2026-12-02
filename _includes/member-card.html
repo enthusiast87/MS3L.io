@@ -35,6 +35,7 @@
       {% if member.email %}
       <p class="member-contact"><a class="inline-link" href="mailto:{{ member.email }}">{{ member.email }}</a></p>
       {% endif %}
+      {% include profile-links.html person=member %}
     </div>
   </div>
 

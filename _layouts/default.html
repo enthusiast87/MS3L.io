@@ -18,7 +18,8 @@
     {% endif %}
     <title>{{ document_title }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description }}">
+    {% assign page_description = page.description | default: site.description | strip_html %}
+    <meta name="description" content="{{ page_description }}">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
     {%- comment -%}
       A browser tab is 16px, where the full wordmark is a smudge - checked.
@@ -26,13 +27,66 @@
       is the part of the name that survives being shortened.
     {%- endcomment -%}
     <link rel="icon" href="{{ '/assets/images/logo/ms3l-favicon.png' | relative_url }}" type="image/png">
-    <link rel="apple-touch-icon" href="{{ '/assets/images/logo/ms3l-avatar-fill.png' | relative_url }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/logo/ms3l-touch-icon.png' | relative_url }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ site_title }}">
     <meta property="og:title" content="{{ document_title }}">
-    <meta property="og:description" content="{{ site.description }}">
+    <meta property="og:description" content="{{ page_description }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta name="twitter:card" content="summary">
+    {%- comment -%}
+      The share card: one image for every page, the lockup on white at
+      1200x630, so a link pasted into KakaoTalk, LinkedIn or Slack shows the
+      lab's name rather than a grey tile. Absolute URLs - crawlers do not
+      resolve relative ones.
+    {%- endcomment -%}
+    {% assign share_image = '/assets/images/logo/ms3l-og.png' | absolute_url %}
+    <meta property="og:image" content="{{ share_image }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MS3L, Membrane-based Sustainable Separation Solutions Laboratory, KRICT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ share_image }}">
+    {%- comment -%}
+      Structured data for search: the lab as an organisation on the home page,
+      the PI as a person on his page. Everything here is already on the page in
+      plain text; this only names what each piece is.
+    {%- endcomment -%}
+    {% assign pi_member = site.data.members | where: "role_group", "Principal Investigator" | first %}
+    {% if page.url == '/' %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ResearchOrganization",
+      "name": {{ site.data.lab.full_name | jsonify }},
+      "alternateName": "MS3L",
+      "url": {{ '/' | absolute_url | jsonify }},
+      "logo": {{ '/assets/images/logo/ms3l-avatar.png' | absolute_url | jsonify }},
+      "image": {{ share_image | jsonify }},
+      "description": {{ site.data.lab.hero.mission | strip_html | jsonify }},
+      "email": {{ site.data.lab.contact.emails | first | jsonify }},
+      "telephone": {{ site.data.lab.contact.phone | jsonify }},
+      "address": {{ site.data.lab.contact.address | jsonify }},
+      "parentOrganization": { "@type": "ResearchOrganization", "name": {{ site.data.lab.institution | jsonify }}, "url": "https://www.krict.re.kr/" },
+      "founder": { "@type": "Person", "name": {{ pi_member.name | jsonify }}, "url": {{ '/principal-investigator.html' | absolute_url | jsonify }}{% if pi_member.orcid %}, "sameAs": {{ pi_member.orcid | prepend: 'https://orcid.org/' | jsonify }}{% endif %} }
+    }
+    </script>
+    {% elsif page.url contains 'principal-investigator' %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ pi_member.name | jsonify }},
+      "alternateName": {{ pi_member.aliases | first | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "image": {{ pi_member.image_url | absolute_url | jsonify }},
+      "email": {{ pi_member.email | prepend: 'mailto:' | jsonify }},
+      "jobTitle": {{ site.data.lab.introduction.principal_investigator.current_positions | map: 'title' | join: ', ' | jsonify }},
+      "worksFor": { "@type": "ResearchOrganization", "name": {{ site.data.lab.full_name | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} },
+      "affiliation": [{% for position in site.data.lab.introduction.principal_investigator.current_positions %}{% unless forloop.first %}, {% endunless %}{ "@type": "Organization", "name": {{ position.organization | jsonify }} }{% endfor %}],
+      "sameAs": [{% if pi_member.orcid %}{{ pi_member.orcid | prepend: 'https://orcid.org/' | jsonify }}{% endif %}{% if pi_member.scholar %}{% if pi_member.orcid %}, {% endif %}{{ pi_member.scholar | prepend: 'https://scholar.google.com/citations?user=' | jsonify }}{% endif %}]
+    }
+    </script>
+    {% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -53,7 +107,7 @@
               <img class="brand-logo-image" src="{{ site.data.lab.logo_image | relative_url }}" alt="MS3L">
             </a>
             <span class="brand-mark-divider" aria-hidden="true"></span>
-            <img class="brand-affiliation" src="{{ '/assets/images/logos/krict-logo.png' | relative_url }}"
+            <img class="brand-affiliation" src="{{ '/assets/images/logos/krict-logo.webp' | relative_url }}"
                  alt="{{ site.data.lab.institution }}">
           </div>
           <div class="brand-subtitle">{{ site.data.lab.full_name }}</div>
@@ -119,7 +173,7 @@
           {% assign footer_pi = site.data.members | where: "role_group", "Principal Investigator" | first %}
           <div>{{ footer_pi.name }} | {{ footer_pi.role_group }}</div>
           <div>{{ site.data.lab.institution }}</div>
-          <img class="footer-affiliation" src="{{ '/assets/images/logos/krict-logo.png' | relative_url }}"
+          <img class="footer-affiliation" src="{{ '/assets/images/logos/krict-logo.webp' | relative_url }}"
                alt="{{ site.data.lab.institution }}">
         </div>
         <div class="footer-right">
@@ -309,6 +363,71 @@
 
         carousel.classList.add('is-ready');
         show(0);
+      })();
+
+      // Publications: the filter bar and the Cite panels. The bar is hidden
+      // until this runs, so with scripting off the page is simply the full
+      // list; the BibTeX itself is in the markup, only the Copy button needs us.
+      (function () {
+        const form = document.querySelector('[data-pub-filter]');
+        const rows = Array.from(document.querySelectorAll('.pub-list .pub-row'));
+        if (form && rows.length) {
+          const search = form.querySelector('[data-pub-search]');
+          const yearSelect = form.querySelector('[data-pub-year]');
+          const count = form.querySelector('[data-pub-count]');
+          const empty = document.querySelector('[data-pub-empty]');
+          // title, venue and authors only - not the BibTeX, where "article"
+          // and "doi" would match every row
+          const haystacks = rows.map((row) => Array.from(row.querySelectorAll('.pub-title, .pub-meta, .pub-authors'))
+            .map((el) => el.textContent).join(' ').replace(/\s+/g, ' ').toLowerCase());
+
+          function apply() {
+            const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+            const year = yearSelect.value;
+            let shown = 0;
+            let lastYear = null;
+            rows.forEach((row, i) => {
+              const rowYear = row.getAttribute('data-year');
+              const hit = (!year || rowYear === year) && terms.every((term) => haystacks[i].includes(term));
+              row.hidden = !hit;
+              row.classList.toggle('is-first-visible', hit && shown === 0);
+              if (!hit) return;
+              shown += 1;
+              // the year rail labels the first visible row of each year
+              row.classList.toggle('pub-year-start', rowYear !== lastYear);
+              lastYear = rowYear;
+            });
+            if (count) count.textContent = (terms.length || year) ? shown + ' of ' + rows.length : rows.length + ' papers';
+            if (empty) empty.hidden = shown !== 0;
+          }
+
+          search.addEventListener('input', apply);
+          yearSelect.addEventListener('change', apply);
+          form.classList.add('is-ready');
+          apply();
+        }
+
+        document.querySelectorAll('[data-copy-bibtex]').forEach((button) => {
+          button.addEventListener('click', () => {
+            const panel = button.closest('.pub-cite-panel');
+            const pre = panel && panel.querySelector('pre');
+            if (!pre) return;
+            const label = button.textContent;
+            const done = () => {
+              button.textContent = 'Copied';
+              setTimeout(() => { button.textContent = label; }, 1600);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(pre.textContent).then(done, () => {});
+            } else {
+              const range = document.createRange();
+              range.selectNodeContents(pre);
+              const selection = window.getSelection();
+              selection.removeAllRanges();
+              selection.addRange(range);
+            }
+          });
+        });
       })();
 
       (function () {

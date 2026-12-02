@@ -1,0 +1,12 @@
+{%- comment -%}
+  A person's public research identifiers, as small chips. Renders nothing for
+  someone without any. `orcid` is the bare 16-digit id and `scholar` the
+  `user=` value of the Scholar profile URL; both are in members.yml.
+{%- endcomment -%}
+{%- assign person = include.person -%}
+{%- if person.orcid or person.scholar -%}
+<p class="profile-links{% if include.class %} {{ include.class }}{% endif %}">
+  {%- if person.orcid %}<a href="https://orcid.org/{{ person.orcid }}" rel="me noopener">ORCID</a>{% endif -%}
+  {%- if person.scholar %}<a href="https://scholar.google.com/citations?user={{ person.scholar }}" rel="noopener">Google Scholar</a>{% endif -%}
+</p>
+{%- endif -%}

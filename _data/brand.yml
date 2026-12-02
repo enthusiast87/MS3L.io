@@ -58,7 +58,9 @@ marks:
     use: >-
       The institution's own mark, from KRICT's CI page. Sits beside the MS3L
       wordmark in the header and under the institution line in the footer, so
-      where the lab sits is readable at a glance
+      where the lab sits is readable at a glance. The site itself loads
+      logos/krict-logo.webp, a 600 px copy of this file; the PNG is the source
+      for slides and templates
   - file: logos/krict-logo-white.png
     use: The same mark in white, for dark and gradient grounds
 

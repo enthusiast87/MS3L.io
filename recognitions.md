@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Recognitions
+description: Awards and honours received by MS3L and its members.
 ---
 {% assign recognitions = site.data.lab.recognitions %}
 

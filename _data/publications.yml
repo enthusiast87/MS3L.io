@@ -42,8 +42,8 @@
 - title: Advancing membrane technology in organic liquids towards a sustainable future
   featured: true
   summary: "A Review of how membrane technology can make separations in organic liquids, such as crude oil fractionation, genuinely sustainable rather than merely faster. It proposes six sustainable development goals for the membrane industry and weighs promising materials, manufacturing routes and industrial applications against energy saving, process intensification and environmental impact."
-  image: /assets/images/publications/advancing-membrane-technology-in-organic-liquids.jpg
-  thumbnail: /assets/images/publications/thumbs/advancing-membrane-technology-in-organic-liquids.jpg
+  image: /assets/images/publications/advancing-membrane-technology-in-organic-liquids.webp
+  thumbnail: /assets/images/publications/thumbs/advancing-membrane-technology-in-organic-liquids.webp
   image_alt: "Six sustainable development goals for the membrane industry, as tiles and as a closed loop"
   authors: Jihoon Kim, Jeong F. Kim, Zhiwei Jiang, Andrew G Livingston*
   venue: Nature Sustainability
@@ -86,17 +86,17 @@
   url: https://doi.org/10.1002/cssc.202401651
 - title: Ir(triNHC)-Catalyzed Upcycling of Waste PET for Lactic Acid Production with Sustainable Isolation via Bipolar Membrane Electrodialysis
   authors: Mi-hyun Lee†, Ji Hoon Kim†, Young Kyu Hwang*, Hye-Young Jang*
-  venue: Angewandte Chemie
+  venue: Angewandte Chemie International Edition
   year: 2024
-  volume: 136
+  volume: 63
   pages: e202410003
-  doi: 10.1002/ange.202410003
-  url: https://doi.org/10.1002/ange.202410003
+  doi: 10.1002/anie.202410003
+  url: https://doi.org/10.1002/anie.202410003
 - title: Hydrophobic Polyamide Nanofilms Provide Rapid Transport for Crude Oil Separation
   featured: true
   summary: "Multiblock oligomer amines, a central amine flanked by two hydrophobic oligomer blocks, self-assemble into vesicles and are interfacially polymerised into hydrophobic polyamide nanofilms. The films transport hydrophobic liquids more than 100 times faster than conventional polyamide, and at about 10 nm thick they fractionate light crude oil with ten times the permeance of the best hydrophobic membranes."
-  image: /assets/images/publications/hydrophobic-polyamide-nanofilms.jpg
-  thumbnail: /assets/images/publications/thumbs/hydrophobic-polyamide-nanofilms.jpg
+  image: /assets/images/publications/hydrophobic-polyamide-nanofilms.webp
+  thumbnail: /assets/images/publications/thumbs/hydrophobic-polyamide-nanofilms.webp
   image_alt: "Synthesis of multiblock oligomer amines and their self-assembly into vesicles on adding water"
   authors: Siyao Li, Ruijiao Dong, Valentina-Elena Musteata, Ji Hoon Kim, Neel D. Rangnekar, J. R. Johnson, Bennett D. Marshall, Stefan Chisca, Jia Xu, Scott Hoy, Benjamin A. McCool, Suzana P. Nunes, Zhiwei Jiang, Andrew G. Livingston*
   venue: Science
@@ -108,8 +108,8 @@
 - title: N-Aryl Linked Spirocyclic Polymers for Membrane Separations of Complex Hydrocarbon Mixtures
   featured: true
   summary: "Spirocyclic polymers joined through N-aryl bonds form glassy membranes that are microporous without the ladder linkages of earlier polymers of intrinsic microporosity. The membranes fractionate light crude oil without heat, enriching molecules below 170 daltons through combined size- and class-based sorting, which points to hybrid membrane-distillation refining."
-  image: /assets/images/publications/n-aryl-linked-spirocyclic-polymers.jpg
-  thumbnail: /assets/images/publications/thumbs/n-aryl-linked-spirocyclic-polymers.jpg
+  image: /assets/images/publications/n-aryl-linked-spirocyclic-polymers.webp
+  thumbnail: /assets/images/publications/thumbs/n-aryl-linked-spirocyclic-polymers.webp
   image_alt: "Reaction scheme for N-aryl linked spirocyclic polymers and simulated pore structures of SBAD-1 to SBAD-4 and PIM-1"
   authors: Kirstie A. Thompson†, Ronita Mathias†, Daeok Kim, Ji Hoon Kim, Neel Rangekar, J. R. Johnson, Scott J. Hoy, Irene Bechis, Andrew Tarzia, Kim E. Jelfs, Benjamin A. McCool, Andrew G. Livingston, Ryan P. Lively*, M. G. Finn*
   venue: Science
@@ -121,8 +121,8 @@
 - title: Low energy-intensive production of fuel-grade bio-butanol enabled by membrane-based extraction
   featured: true
   summary: "A membrane-based extraction (perstraction) system recovers fuel-grade n-butanol above 99.5% purity from fermentation broth, using a spray-coated thin-film composite membrane and 2-ethyl-1-hexanol as the extractant. The membrane keeps the extractant away from the micro-organisms and the pairing avoids the water-butanol azeotrope, so recovery takes 3.9 MJ per kg, under a quarter of current options."
-  image: /assets/images/publications/membrane-based-extraction-bio-butanol.jpg
-  thumbnail: /assets/images/publications/thumbs/membrane-based-extraction-bio-butanol.jpg
+  image: /assets/images/publications/membrane-based-extraction-bio-butanol.webp
+  thumbnail: /assets/images/publications/thumbs/membrane-based-extraction-bio-butanol.webp
   image_alt: "Conventional biofuel production with fermentation, recovery and distillation steps compared with continuous membrane-based extraction"
   authors: Ji Hoon Kim, Marcus Cook, Ludmila Peeva, Jet Yeo, Leslie W Bolton, Young Moo Lee, Andrew G Livingston*
   venue: Energy & Environmental Science
@@ -171,8 +171,8 @@
 - title: A robust thin film composite membrane incorporating thermally rearranged polymer support for organic solvent nanofiltration and pressure retarded osmosis
   featured: true
   summary: "A nanofibrous support made from a thermally rearranged polymer is combined with a polyamide active layer into a thin-film composite membrane that holds up in any organic liquid, including hot dimethylformamide. The same TR-TFC membrane delivers 40 W per square metre in pressure retarded osmosis with a brine as concentrated as reverse osmosis plant discharge."
-  image: /assets/images/publications/tr-tfc-membrane-osn-pro.jpg
-  thumbnail: /assets/images/publications/thumbs/tr-tfc-membrane-osn-pro.jpg
+  image: /assets/images/publications/tr-tfc-membrane-osn-pro.webp
+  thumbnail: /assets/images/publications/thumbs/tr-tfc-membrane-osn-pro.webp
   image_alt: "Layered structure of the TR-TFC membrane, from HPI nanofibres through the TR-PDA interlayer to the polyamide layer, used for organic solvent nanofiltration and osmotic power generation"
   authors: Ji Hoon Kim, Sun Ju Moon, Sang Hyun Park, Marcus Cook, Andrew G. Livingston, Young Moo Lee*
   venue: Journal of Membrane Science
@@ -224,8 +224,8 @@
 - title: Thermally rearranged polymer membranes for desalination
   featured: true
   summary: "Electrospun thermally rearranged polybenzoxazole-co-imide nanofibrous membranes, coated with polymer particles, are applied to membrane distillation and membrane crystallization. They hold a water flux of 80 kg per square metre per hour with 99.99% NaCl rejection for more than 186 hours, and their surface morphology is used, for the first time, to control heterogeneous nucleation in membrane crystallization."
-  image: /assets/images/publications/tr-membranes-for-desalination.jpg
-  thumbnail: /assets/images/publications/thumbs/tr-membranes-for-desalination.jpg
+  image: /assets/images/publications/tr-membranes-for-desalination.webp
+  thumbnail: /assets/images/publications/thumbs/tr-membranes-for-desalination.webp
   image_alt: "Thermally rearranged nanofibrous and nanocomposite membranes treating brine by membrane distillation, with long-term flux and salt rejection, and NaCl and sodium sulfate crystals grown by membrane crystallization"
   authors: Ji Hoon Kim, Sang Hyun Park, Moon Joo Lee, Sang Min Lee, Won Hyo Lee, Kang Hyuck Lee, Na Rae Kang, Hye Jin Jo, Jeong F. Kim, Enrico Drioli, Young Moo Lee*
   venue: Energy & Environmental Science

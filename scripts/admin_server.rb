@@ -312,7 +312,7 @@ def admin_html
               <label>Summary <textarea name="summary"></textarea></label>
               <label>Note <textarea name="note"></textarea></label>
               <div class="form-grid">
-                <label>Image path <input name="image" placeholder="/assets/images/news/example.jpg"></label>
+                <label>Image path <input name="image" placeholder="/assets/images/news/example.webp"></label>
                 <label>Image alt <input name="image_alt"></label>
               </div>
               <label>Primary URL <input name="url" type="url"></label>
@@ -328,7 +328,7 @@ def admin_html
               <label>Affiliation <input name="affiliation"></label>
               <div class="form-grid">
                 <label>Email <input name="email" type="email"></label>
-                <label>Image path <input name="image_url" placeholder="/assets/images/members/name.jpg"></label>
+                <label>Image path <input name="image_url" placeholder="/assets/images/members/name.webp"></label>
               </div>
               <label>Research <textarea name="research"></textarea></label>
               <label>Bio <textarea name="bio"></textarea></label>
@@ -338,7 +338,7 @@ def admin_html
 
             <div data-fields="research_image" hidden>
               <label>Research title <input name="title" placeholder="Biorefinery" required></label>
-              <label>Image path <input name="image" placeholder="/assets/images/research/biorefinery.jpg" required></label>
+              <label>Image path <input name="image" placeholder="/assets/images/research/biorefinery.webp" required></label>
               <label>Image alt <input name="image_alt"></label>
             </div>
 

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: News
+description: Milestones from MS3L at KRICT, with awards, press coverage, graduations and new members.
 ---
 {% assign lab = site.data.lab %}
 
@@ -16,7 +17,7 @@ title: News
       <article class="news-card{% unless item.image %} news-card-text-only{% endunless %}">
         {% if item.image %}
         <div class="news-card-media">
-          <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}" loading="lazy">
+          <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}"{% if item.image_width %} width="{{ item.image_width }}" height="{{ item.image_height }}"{% endif %} loading="lazy">
         </div>
         {% endif %}
 

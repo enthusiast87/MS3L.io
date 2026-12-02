@@ -96,6 +96,14 @@ as tap feedback.
 group on every click.** It runs for every click anywhere on the page; it now
 only touches groups that actually carry the attribute.
 
+**Images (2026-12).** Content images are WebP: the news, research, member and
+publication set went from 3.5 MB to 1.6 MB with no visible change at the sizes
+they are shown. News images carry `width`/`height` so the stacked phone layout
+reserves the box before the file arrives. The apple-touch-icon is a 180 px PNG
+(15 KB) instead of the 1024 px avatar (385 KB), and the KRICT mark in the header
+and footer is a 600 px WebP (18 KB) instead of the 1200 px PNG (67 KB) - those
+two were on every page load.
+
 ## The reveal now cleans up after itself
 
 Found while verifying the above, and the more consequential fix. See

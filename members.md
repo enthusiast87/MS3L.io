@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Members
+description: Postdoctoral researchers, students and alumni of MS3L, the membrane-based separation group at KRICT.
 ---
 {% assign members = site.data.members %}
 {% assign lab = site.data.lab %}
