@@ -2166,19 +2166,33 @@ details.publication-featured-section:not([open]) {
 .featured-body .publication-authors { margin: 0; font-size: 0.84rem; line-height: 1.5; color: var(--muted); }
 .featured-cta { align-self: flex-start; font-size: 0.86rem; font-weight: 700; color: var(--accent-strong); text-decoration: none; }
 .featured-cta:hover { text-decoration: underline; }
-.featured-nav { display: none; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+.featured-nav { display: none; align-items: center; gap: 12px; margin-top: 14px; }
 .featured-carousel.is-ready .featured-nav { display: flex; }
-.featured-arrow { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent-strong); font-size: 1.1rem; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px rgba(15, 43, 70, 0.08); }
+.featured-arrow { flex: 0 0 auto; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent-strong); font-size: 1.1rem; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px rgba(15, 43, 70, 0.08); }
 .featured-arrow:hover { background: var(--accent-soft); }
 .featured-arrow:focus-visible,
-.featured-dot:focus-visible { outline: 3px solid rgba(0, 117, 194, 0.45); outline-offset: 2px; }
-.featured-dots { display: flex; gap: 8px; }
-.featured-dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: var(--line); cursor: pointer; transition: width 0.15s ease; }
-.featured-dot.is-active { width: 22px; background: var(--brand-primary); }
-.featured-counter { min-width: 40px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); text-align: center; }
+.featured-thumb:focus-visible { outline: 3px solid rgba(0, 117, 194, 0.45); outline-offset: 2px; }
+
+/* One small card per featured paper, so the whole set is visible at a glance
+   and any of them is one click away. The active one carries the brand border. */
+.featured-thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; flex: 1 1 auto; min-width: 0; }
+.featured-thumb { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 6px; border: 2px solid transparent; border-radius: 12px; background: var(--surface); box-shadow: 0 6px 16px rgba(15, 43, 70, 0.06); color: var(--muted); font: inherit; text-align: left; cursor: pointer; opacity: 0.72; transition: opacity 0.15s ease, border-color 0.15s ease; }
+.featured-thumb img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; border-radius: 8px; background: var(--surface-soft); }
+.featured-thumb-label { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 0.68rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.02em; }
+.featured-thumb:hover,
+.featured-thumb.is-active { opacity: 1; }
+.featured-thumb.is-active { border-color: var(--brand-primary); }
+.featured-thumb.is-active .featured-thumb-label { color: var(--accent-strong); }
+.featured-counter { display: none; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
 @media (max-width: 760px) {
   .featured-slide { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; min-height: 0; }
   .featured-figure { min-height: 160px; }
+  /* Arrows and the counter on one row, the strip scrolling sideways under them. */
+  .featured-nav { flex-wrap: wrap; justify-content: space-between; }
+  .featured-counter { display: block; }
+  .featured-thumbs { order: 3; flex-basis: 100%; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .featured-thumb { flex: 0 0 112px; scroll-snap-align: start; }
+}
 }
 
 /* Impact cards ------------------------------------------------------------- */
@@ -2468,10 +2482,11 @@ details.publication-featured-section:not([open]) {
 .pub-year { font-weight: 800; font-size: 1.02rem; letter-spacing: -0.01em; color: #0075c2; line-height: 1.5; }
 .pub-title { margin: 0 0 4px; font-size: 1rem; line-height: 1.45; font-weight: 700; }
 .pub-meta { margin: 0 0 6px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; color: var(--muted, #5b708a); }
-/* Volume and page or article number, when the entry carries them. The dot is
-   drawn here, so an entry without them is just the venue. */
-.pub-vol { font-weight: 500; }
-.pub-vol::before { content: " \00b7 "; color: var(--line); }
+/* Volume and page or article number, when the entry carries them: lighter and
+   unbolded, so the venue is what the eye lands on. The space is drawn here, so
+   an entry without them is just the venue. */
+.pub-vol { font-weight: 400; letter-spacing: 0; color: #7b8fa3; }
+.pub-vol::before { content: " "; }
 .pub-authors { margin: 0; font-size: 0.86rem; line-height: 1.55; color: var(--muted, #5b708a); }
 @media (max-width: 640px) {
   .pub-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }

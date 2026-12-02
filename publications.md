@@ -47,7 +47,14 @@ title: Publications
         </div>
         <div class="featured-nav">
           <button class="featured-arrow" type="button" data-carousel-prev aria-label="Previous paper">&lsaquo;</button>
-          <div class="featured-dots" data-carousel-dots></div>
+          <div class="featured-thumbs" data-carousel-thumbs>
+            {% for item in featured %}
+            <button class="featured-thumb" type="button" data-carousel-go="{{ forloop.index0 }}" aria-label="{{ item.title | escape }}">
+              {% if item.thumbnail or item.image %}<img src="{{ item.thumbnail | default: item.image | relative_url }}" alt="" loading="lazy">{% endif %}
+              <span class="featured-thumb-label">{{ item.venue }} &middot; {{ item.year }}</span>
+            </button>
+            {% endfor %}
+          </div>
           <span class="featured-counter" data-carousel-counter></span>
           <button class="featured-arrow" type="button" data-carousel-next aria-label="Next paper">&rsaquo;</button>
         </div>

@@ -268,37 +268,38 @@
 
       // Featured carousel on /publications: one paper at a time. Every slide
       // is in the markup, so without scripting they stack; this hides all but
-      // one and wires the arrows, the dots and the arrow keys.
+      // one and wires the arrows, the thumbnail strip and the arrow keys.
       (function () {
         const carousel = document.querySelector('[data-carousel]');
         if (!carousel) return;
         const slides = Array.from(carousel.querySelectorAll('[data-slide]'));
         if (slides.length < 2) return;
-        const dotsBox = carousel.querySelector('[data-carousel-dots]');
+        const thumbs = Array.from(carousel.querySelectorAll('[data-carousel-go]'));
+        const strip = carousel.querySelector('[data-carousel-thumbs]');
         const counter = carousel.querySelector('[data-carousel-counter]');
         let index = 0;
-
-        const dots = slides.map((slide, n) => {
-          const dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'featured-dot';
-          dot.setAttribute('aria-label', 'Paper ' + (n + 1) + ' of ' + slides.length);
-          dot.addEventListener('click', () => show(n));
-          dotsBox.appendChild(dot);
-          return dot;
-        });
 
         function show(n) {
           index = (n + slides.length) % slides.length;
           slides.forEach((slide, k) => { slide.hidden = k !== index; });
-          dots.forEach((dot, k) => {
-            dot.classList.toggle('is-active', k === index);
-            if (k === index) dot.setAttribute('aria-current', 'true');
-            else dot.removeAttribute('aria-current');
+          thumbs.forEach((thumb) => {
+            const k = Number(thumb.getAttribute('data-carousel-go'));
+            thumb.classList.toggle('is-active', k === index);
+            if (k === index) thumb.setAttribute('aria-current', 'true');
+            else thumb.removeAttribute('aria-current');
           });
           if (counter) counter.textContent = (index + 1) + ' / ' + slides.length;
+          // On a phone the strip scrolls sideways; keep the active card in view
+          // without moving the page itself.
+          const active = thumbs[index];
+          if (strip && active && strip.scrollWidth > strip.clientWidth) {
+            strip.scrollTo({ left: active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' });
+          }
         }
 
+        thumbs.forEach((thumb) => {
+          thumb.addEventListener('click', () => show(Number(thumb.getAttribute('data-carousel-go'))));
+        });
         carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => show(index - 1));
         carousel.querySelector('[data-carousel-next]').addEventListener('click', () => show(index + 1));
         carousel.addEventListener('keydown', (event) => {
