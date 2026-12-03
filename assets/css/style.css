@@ -1558,7 +1558,12 @@ a.card {
 .profile-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
 .profile-links a { display: inline-flex; align-items: center; padding: 3px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; color: var(--accent-strong); text-decoration: none; }
 .profile-links a:hover { border-color: var(--accent); background: var(--surface-soft); }
-.pi-links { margin-top: 14px; }
+/* On the PI page the identifiers sit beside the name as small chips and wrap
+   under it when the row runs out of room. */
+.pi-name-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+.pi-name-row h2 { margin-bottom: 0; }
+.pi-links { margin: 0; gap: 6px; }
+.pi-links a { padding: 2px 9px; font-size: 0.68rem; }
 
 .member-identity {
   min-width: 0;
