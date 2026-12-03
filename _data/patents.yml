@@ -139,8 +139,8 @@
   pct: PCT/KR2023/010341
   date: 2023-01-13
 
-  # the registered English title is identical to 10-1979685's; this one follows the Korean 초박형 (ultrathin) so the two rows read apart
-- title: Ultrathin composite membrane for organic solvent nanofiltration and preparation method thereof
+  # registered English title identical to 10-1979685's; the Korean titles differ (초박형 vs 박막) and the two rows are told apart by their numbers
+- title: Thin-film composite membrane for organic solvent nanofiltration and preparation method thereof
   title_ko: 유기용매 나노여과용 초박형 복합막 및 그 제조방법
   inventors: Ji Hoon Kim, Sang Hyun Park, Sun Ju Moon, Jun Tae Jung, Young Moo Lee
   country: KR
