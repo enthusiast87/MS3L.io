@@ -555,8 +555,8 @@ join_us:
         summary_ko: 대전 한국화학연구원에서 석사, 박사 또는 석박사통합 과정을 밟는 UST 학생 또는 학연생입니다.
       - title: Postdoctoral researchers
         title_ko: 박사후연구원
-        summary: Fixed-term researchers working on the group's funded projects for the duration of each project.
-        summary_ko: 연구과제(연구과제 기간 동안) 기반으로 연구에 참여하는 기간제 연구원입니다.
+        summary: Fixed-term researchers within seven years of their doctorate, working on the group's funded projects.
+        summary_ko: 박사 학위 취득 후 7년 이내에 연구과제 기반으로 연구에 참여하는 기간제 연구원입니다.
       - title: Internship researchers
         title_ko: 인턴연구원
         summary: Fixed-term researchers with a bachelor's degree (up to six months) or a master's degree (up to two years).
