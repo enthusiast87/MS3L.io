@@ -18,7 +18,10 @@
       </div>
       <div class="profile-body">
         <div class="profile-label">{{ ui.roles[member_pi.role_group] | default: member_pi.role_group }}</div>
-        <h2>{{ pi_name }}</h2>
+        <div class="pi-name-row">
+          <h2>{{ pi_name }}</h2>
+          {% include profile-links.html person=member_pi class="pi-links" %}
+        </div>
 
         <div class="pi-current">
           <div class="pi-current-head">
@@ -36,7 +39,6 @@
         </div>
 
         <p class="pi-research-focus"><strong>{{ ui.research_focus }}</strong> {{ member_pi[k_research] | default: member_pi.research }}</p>
-        {% include profile-links.html person=member_pi class="pi-links" %}
 
         <h3 class="pi-career-heading">{{ ui.career_history }}</h3>
         <ul class="pi-career">

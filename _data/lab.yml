@@ -551,16 +551,16 @@ join_us:
     items:
       - title: Graduate students
         title_ko: 대학원생
-        summary: M.S. and Ph.D. through the UST programme at KRICT, Daejeon.
-        summary_ko: 대전 한국화학연구원에서 UST 과정으로 석사 및 박사 학위를 취득합니다.
+        summary: UST students or university-institute cooperative programme students in the M.S., Ph.D. or integrated M.S.-Ph.D. programme at KRICT, Daejeon.
+        summary_ko: 대전 한국화학연구원에서 석사, 박사 또는 석박사통합 과정을 밟는 UST 학생 또는 학연생입니다.
       - title: Postdoctoral researchers
         title_ko: 박사후연구원
-        summary: Fixed-term research posts on the group's funded projects.
-        summary_ko: 연구실의 연구 과제에 참여하는 기간제 연구직입니다.
+        summary: Fixed-term researchers within seven years of their doctorate, working on the group's funded projects.
+        summary_ko: 박사 학위 취득 후 7년 이내에 연구과제 기반으로 연구에 참여하는 기간제 연구원입니다.
       - title: Internship researchers
         title_ko: 인턴연구원
-        summary: Internship master researchers and visiting students.
-        summary_ko: 석사 인턴연구원 및 방문 학생입니다.
+        summary: Fixed-term researchers with a bachelor's degree (up to six months) or a master's degree (up to two years).
+        summary_ko: 학사 학위(최대 6개월) 또는 석사 학위(최대 2년)를 가진 기간제 연구원입니다.
 
 contact:
   title: Contact
