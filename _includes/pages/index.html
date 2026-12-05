@@ -13,12 +13,7 @@
           <p class="hero-mission">{{ lab.hero[k_mission] | default: lab.hero.mission }}</p>
         </div>
 
-        <div class="hero-process hero-process-has-video" aria-hidden="true">
-          <video class="hero-process-video" autoplay muted loop playsinline preload="metadata"
-                 poster="{{ '/assets/video/hero-membrane-poster.webp' | relative_url }}">
-            <source src="{{ '/assets/video/hero-membrane.webm' | relative_url }}" type="video/webm">
-            <source src="{{ '/assets/video/hero-membrane.mp4' | relative_url }}" type="video/mp4">
-          </video>
+        <div class="hero-process" aria-hidden="true">
           <div class="hero-process-copy">
             <span>{{ ui.hero_process_label }}</span>
             <strong>{{ ui.hero_process_claim }}</strong>
