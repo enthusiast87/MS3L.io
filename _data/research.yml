@@ -1,61 +1,61 @@
 - title: Biorefinery
   title_ko: 바이오리파이너리
-  summary: Integrated conversion and membrane-enabled separations for sustainable biorefinery operations.
-  summary_ko: 지속가능한 바이오리파이너리 운전을 위한 통합 전환 및 분리막 기반 분리.
-  one_liner: Carbon-efficient routes from biomass to purified platform chemicals.
-  one_liner_ko: 바이오매스에서 정제된 플랫폼 화학물질까지, 탄소 효율적인 경로.
+  summary: Biomass fractionation, conversion and recovery of platform chemicals.
+  summary_ko: 바이오매스 분획과 전환, 플랫폼 화학물질 회수.
+  one_liner: How can we recover more of the carbon in biomass as useful chemicals?
+  one_liner_ko: 바이오매스의 탄소를 어떻게 더 많이 화학 원료로 회수할 수 있을까요?
   why_it_matters: >-
-    Conversion chemistry and low-energy separation designed as one process, replacing
-    neutralization-heavy purification steps.
+    We study how to separate biomass into fractions, convert sugars into chemicals and
+    recover products such as lactic acid and FDCA while reusing acids and bases.
   why_it_matters_ko: >-
-    전환 화학과 저에너지 분리를 하나의 공정으로 설계하여, 중화에 의존하는 정제 단계를
-    대체합니다.
+    바이오매스를 성분별로 나누고 당을 전환해 젖산과 퓨란디카복실산(FDCA) 등을 얻습니다.
+    생성물을 정제하면서 산과 염기를 회수해 다시 쓰는 방법을 연구합니다.
   image: /assets/images/research/biorefinery.webp
-  image_alt: Biorefinery separation workflow and recovery concept for biomass-derived products.
-  image_alt_ko: 바이오매스 유래 생산물의 바이오리파이너리 분리 공정 흐름과 회수 개념.
-  visual_caption: Membrane-assisted recovery routes for biomass-derived acids, bases, and purified product streams.
-  visual_caption_ko: 바이오매스 유래 산, 염기, 정제 생산물 흐름의 분리막 기반 회수 경로.
+  image_alt: Conventional fermentation, recovery and distillation compared with continuous membrane extraction.
+  image_alt_ko: 발효·회수·증류로 이어지는 기존 공정과 분리막 추출을 이용한 연속 생산 공정의 비교.
+  visual_caption: Recovering biobutanol from fermentation broth · Energy & Environmental Science (2020)
+  visual_caption_ko: 발효액에서 바이오부탄올을 회수하는 공정 · Energy & Environmental Science (2020)
   application_examples:
-    - Biomass valorization
-    - Biomass platform chemicals
-    - Sustainable downstream processing
-    - Organic acid purification
+    - Biomass fractionation
+    - FDCA and lactic acid
+    - Biofuel recovery
     - Acid and base regeneration
   application_examples_ko:
-    - 바이오매스 고부가가치화
-    - 바이오매스 플랫폼 화학물질
-    - 지속가능 후처리 공정
-    - 유기산 정제
+    - 바이오매스 분획
+    - FDCA와 젖산
+    - 바이오연료 회수
     - 산·염기 재생
   visual_points:
-    - Focuses on replacing neutralization-heavy purification steps with membrane-enabled recovery.
-    - Highlights how acidification, product recovery, and reagent recycle can be integrated in one train.
-    - Treats conversion and separation as one process, evaluated on overall yield and carbon footprint.
+    - The membrane separates the extraction solvent from the microorganisms in the broth.
+    - The study compares the energy needed to recover fuel-grade butanol by different routes.
   visual_points_ko:
-    - 중화에 의존하는 정제 단계를 분리막 기반 회수로 대체하는 데 초점을 둡니다.
-    - 산성화, 생산물 회수, 시약 재순환을 하나의 공정열로 통합하는 방법을 보여 줍니다.
-    - 전환과 분리를 하나의 공정으로 보고 전체 수율과 탄소 발자국으로 평가합니다.
+    - 분리막이 발효액 속 미생물과 추출 용매의 직접 접촉을 막습니다.
+    - 연료용 부탄올을 얻는 데 필요한 에너지를 회수 방식별로 비교했습니다.
   topics:
-    - Platform chemical production
-    - Product recovery
-    - Base catalyst recycling
-    - Product acidification
+    - Fractionation and conversion of non-food biomass
+    - Organic acids and sugar alcohols from sugars
+    - Product recovery coupled with reagent recycling
+    - Carbon and energy balances across the process
   topics_ko:
-    - 플랫폼 화학물질 생산
-    - 생산물 회수
-    - 염기 촉매 재순환
-    - 생산물 산성화
+    - 비식용 바이오매스 분획과 전환
+    - 당으로부터 유기산과 당알코올 생산
+    - 생성물 회수와 시약 재순환의 연계
+    - 전체 공정의 탄소 및 에너지 수지
   key_methods:
     - Diffusion dialysis and membrane-assisted ion exchange
     - Bipolar membrane electrodialysis for acid/base generation
     - Integrated purification train design and system-level optimization
-    - Scale-up demonstration and life cycle assessment of full conversion routes
+    - Process simulation and life cycle assessment
   key_methods_ko:
     - 확산투석 및 분리막 보조 이온교환
     - 산·염기 생성을 위한 바이폴라막 전기투석
     - 통합 정제 공정열 설계 및 시스템 수준 최적화
-    - 전체 전환 경로의 스케일업 실증 및 전과정평가(LCA)
+    - 공정 모사 및 전과정평가(LCA)
   selected_papers:
+    - title: Integrated furoate carboxylation with bipolar membrane electrodialysis toward closed-loop synthesis of 2,5-furandicarboxylic acid
+      year: 2026
+      venue: Chemical Engineering Journal
+      url: https://doi.org/10.1016/j.cej.2026.184600
     - title: A new integrated process from non-edible biomass to 2,5-furandicarboxylic acid via 5-bromomethylfurfural and 5-acetoxymethylfurfural intermediates
       year: 2026
       venue: Chemical Engineering Journal
@@ -64,113 +64,140 @@
       year: 2025
       venue: Chemical Engineering Journal
       url: https://doi.org/10.1016/j.cej.2025.165207
+    - title: Low energy-intensive production of fuel-grade bio-butanol enabled by membrane-based extraction
+      year: 2020
+      venue: Energy & Environmental Science
+      url: https://doi.org/10.1039/D0EE02927K
 
 - title: Plastic recycling
   title_ko: 플라스틱 재활용
   summary: Selective purification and solvent/catalyst recovery for circular plastics.
   summary_ko: 순환형 플라스틱을 위한 선택적 정제와 용매·촉매 회수.
-  one_liner: Membrane-enabled depolymerization and monomer purification for circular plastics.
-  one_liner_ko: 순환형 플라스틱을 위한 분리막 기반 해중합 및 단량체 정제.
+  one_liner: How can we recover both raw materials and solvents when recycling plastics?
+  one_liner_ko: 폐플라스틱에서 원료를 되찾고 공정에 쓴 용매도 다시 쓸 수 있을까요?
   why_it_matters: >-
-    Selective separation routes that cut process heat duty and solvent loss in chemical
-    recycling of mixed polymer streams.
+    PET and polystyrene break down into different mixtures. We study how the choice of
+    reaction and separation steps affects product purity, solvent loss and energy use.
   why_it_matters_ko: >-
-    혼합 고분자 흐름의 화학적 재활용에서 공정 열 소요량과 용매 손실을 줄이는 선택적 분리
-    경로.
+    PET와 폴리스티렌은 분해 후 생기는 혼합물의 조성이 다릅니다. 반응과 분리 방법에 따라
+    제품 순도, 용매 손실, 에너지 사용량이 어떻게 달라지는지 연구합니다.
   image: /assets/images/research/plastic-recycling.webp
-  image_alt: Circular plastics workflow with membrane-enabled solvent and monomer recovery.
-  image_alt_ko: 분리막 기반 용매 및 단량체 회수를 포함한 순환형 플라스틱 공정 흐름.
-  visual_caption: Circular separation schemes for depolymerization products, solvent recycle, and catalyst recovery.
-  visual_caption_ko: 해중합 생산물, 용매 재순환, 촉매 회수를 위한 순환형 분리 체계.
+  image_alt: Icons for precise separation, process intensification, membrane manufacturing and recycling.
+  image_alt_ko: 정밀 분리, 공정 집약화, 분리막 제조와 재활용을 나타낸 아이콘.
+  visual_caption: Sustainability goals for membranes in organic liquids · Nature Sustainability (2025)
+  visual_caption_ko: 유기 액체 분리에 쓰이는 분리막 기술의 지속가능성 목표 · Nature Sustainability (2025)
   application_examples:
-    - PET and polystyrene upcycling
-    - Solvent recovery loops
+    - PET glycolysis
+    - Styrene recovery
+    - Solvent and catalyst reuse
     - Monomer purification
   application_examples_ko:
-    - PET 및 폴리스티렌 업사이클링
-    - 용매 회수 루프
+    - PET 글리콜리시스
+    - 스티렌 회수
+    - 용매·촉매 재사용
     - 단량체 정제
   visual_points:
-    - Emphasizes closed-loop separation around depolymerization rather than one-pass purification.
-    - Connects selective membrane recovery with lower solvent loss and lower thermal load.
+    - This review considers how membrane manufacturing and process operation affect sustainability.
+    - For plastics recycling, one question is how much solvent can be reused while maintaining product purity.
   visual_points_ko:
-    - 단일 통과 정제가 아닌 해중합 주변의 폐루프 분리를 강조합니다.
-    - 선택적 분리막 회수를 낮은 용매 손실과 낮은 열부하로 연결합니다.
+    - 이 종설은 분리막 제조와 공정 운전이 환경에 미치는 영향을 함께 살펴봅니다.
+    - 플라스틱 재활용에 적용하면 제품 순도를 유지하면서 용매를 얼마나 재사용할 수 있는지가 중요한 질문입니다.
   topics:
-    - Monomer purification
-    - Solvent recycling
-    - Base catalyst recycling
+    - PET recycling by glycolysis and conversion to lactic acid
+    - Styrene recovery from waste polystyrene
+    - Monomer purification and solvent and catalyst recycling
   topics_ko:
-    - 단량체 정제
-    - 용매 재순환
-    - 염기 촉매 재순환
+    - PET의 글리콜리시스 및 젖산으로의 전환
+    - 폐폴리스티렌에서 스티렌 회수
+    - 단량체 정제와 용매·촉매 재순환
   key_methods:
-    - Membrane-coupled glycolysis and depolymerization workflows
-    - Solvent-resistant membrane purification
-    - Circular process integration for catalyst and solvent reuse
+    - Membrane-assisted water-free glycolysis
+    - Organic solvent nanofiltration and bipolar membrane electrodialysis
+    - Process modelling of catalytic and thermal pyrolysis
   key_methods_ko:
-    - 분리막 연계 글리콜리시스 및 해중합 공정
-    - 내용매성 분리막 정제
-    - 촉매 및 용매 재사용을 위한 순환 공정 통합
+    - 분리막을 활용한 무수 글리콜리시스
+    - 유기용매 나노여과와 바이폴라막 전기투석
+    - 촉매 열분해와 비촉매 열분해 공정 모사
   selected_papers:
+    - title: Energy-Efficient Chemical Recycling of Polyethylene Terephthalate via Water-Free Glycolysis Process Using Membrane Technology
+      year: 2026
+      venue: ChemSusChem
+      url: https://doi.org/10.1002/cssc.202502180
+    - title: Advancing membrane technology in organic liquids towards a sustainable future
+      year: 2025
+      venue: Nature Sustainability
+      url: https://doi.org/10.1038/s41893-025-01570-4
     - title: "Process modeling and assessment of waste polystyrene pyrolysis: Comparing catalytic and thermal methods"
       year: 2025
       venue: Chemical Engineering Journal
       url: https://doi.org/10.1016/j.cej.2025.159261
     - title: Ir(triNHC)-Catalyzed Upcycling of Waste PET for Lactic Acid Production with Sustainable Isolation via Bipolar Membrane Electrodialysis
       year: 2024
-      venue: Angewandte Chemie
-      url: https://doi.org/10.1002/ange.202410003
+      venue: Angewandte Chemie International Edition
+      url: https://doi.org/10.1002/anie.202410003
 
 - title: Resource recovery
   title_ko: 자원 회수
   summary: Recovery and purification of valuable species from complex liquid streams.
   summary_ko: 복합 액상 흐름으로부터 유용 물질의 회수 및 정제.
-  one_liner: Recovering value from dilute and contaminated streams with membrane process intensification.
-  one_liner_ko: 분리막 공정 집약화로 희석·오염 흐름에서 가치를 회수.
+  one_liner: Can we recover clean water and valuable salts from the same brine?
+  one_liner_ko: 하나의 염수에서 깨끗한 물과 유용한 염을 함께 회수할 수 있을까요?
   why_it_matters: >-
-    Membrane-first pathways for feed streams where conventional purification is too
-    expensive to justify.
+    We study which ions to separate, how far to concentrate a solution and when to form
+    crystals. We also explore how to purify used organic solvents for reuse.
   why_it_matters_ko: >-
-    기존 정제 방식으로는 경제성이 없는 공급 흐름을 위한 분리막 우선 경로.
+    어떤 이온을 먼저 분리하고 용액을 어디까지 농축해야 원하는 염이 결정으로 나오는지 연구합니다.
+    사용한 유기용매에서 불순물을 분리해 다시 쓰는 방법도 살펴봅니다.
   image: /assets/images/research/resource-recovery.webp
-  image_alt: Resource recovery concept showing concentration, crystallization, and selective purification.
-  image_alt_ko: 농축, 결정화, 선택적 정제를 보여 주는 자원 회수 개념.
-  visual_caption: Intensified recovery routes for dilute, mixed, or contamination-prone liquid streams.
-  visual_caption_ko: 희석, 혼합, 오염되기 쉬운 액상 흐름을 위한 집약적 회수 경로.
+  image_alt: A nanofibrous membrane, water flux and salt rejection over time, and crystals of sodium chloride and sodium sulfate.
+  image_alt_ko: 나노섬유 분리막 구조, 시간에 따른 물 투과 유속과 염 제거율, 염화나트륨과 황산나트륨 결정.
+  visual_caption: Membrane distillation and crystallization of brine · Energy & Environmental Science (2016)
+  visual_caption_ko: 막증류와 막결정화를 이용한 염수 처리 · Energy & Environmental Science (2016)
   application_examples:
-    - Valuable salt recovery
+    - Lithium recovery from model brines
     - Water reuse
-    - Concentration and crystallization
+    - Salt crystallization
+    - Solvent purification
   application_examples_ko:
-    - 유용 염 회수
+    - 모사 염수에서 리튬 회수
     - 물 재이용
-    - 농축 및 결정화
+    - 염 결정화
+    - 용매 정제
   visual_points:
-    - Shows how value can be recovered from streams that are traditionally treated as waste.
-    - Pairs concentration and selective purification steps to improve product quality and water reuse.
+    - Water flux and salt rejection show how separation performance changes over time.
+    - The study links membrane surface structure to the formation of crystal nuclei.
   visual_points_ko:
-    - 전통적으로 폐기물로 처리되던 흐름에서 가치를 회수하는 방법을 보여 줍니다.
-    - 농축과 선택적 정제 단계를 결합하여 제품 품질과 물 재이용을 개선합니다.
+    - 물 투과 유속과 염 제거율로 운전 시간에 따른 분리 성능의 변화를 확인했습니다.
+    - 분리막의 표면 구조가 결정핵 형성에 미치는 영향을 살펴봤습니다.
   topics:
-    - Membrane distillation and crystallization
-    - Solvent recycling
+    - Selective ion recovery from mixed salts
+    - Water recovery and control of salt crystallization
+    - Organic solvent purification and reuse
   topics_ko:
-    - 막증류 및 결정화
-    - 용매 재순환
+    - 혼합염 용액에서 특정 이온의 선택적 회수
+    - 물 회수와 염의 결정화 제어
+    - 유기용매 정제와 재사용
   key_methods:
-    - Membrane distillation for concentration and water recovery
-    - Coupled crystallization and selective separation
-    - Separation train synthesis for high-purity product isolation
+    - Membrane distillation and nanofiltration
+    - Membrane and electrochemical crystallization
+    - Solvent-resistant membrane design and process simulation
   key_methods_ko:
-    - 농축 및 물 회수를 위한 막증류
-    - 결정화와 선택적 분리의 결합
-    - 고순도 제품 분리를 위한 분리 공정열 합성
+    - 막증류와 나노여과
+    - 막결정화와 전기화학적 결정화
+    - 내용매성 분리막 설계와 공정 모사
   selected_papers:
     - title: Advancing membrane technology in organic liquids towards a sustainable future
       year: 2025
       venue: Nature Sustainability
       url: https://doi.org/10.1038/s41893-025-01570-4
+    - title: Lithium recovery from artificial brine using energy-efficient membrane distillation and nanofiltration
+      year: 2020
+      venue: Journal of Membrane Science
+      url: https://doi.org/10.1016/j.memsci.2019.117683
+    - title: A robust thin film composite membrane incorporating thermally rearranged polymer support for organic solvent nanofiltration and pressure retarded osmosis
+      year: 2018
+      venue: Journal of Membrane Science
+      url: https://doi.org/10.1016/j.memsci.2018.01.008
     - title: Thermally rearranged polymer membranes for desalination
       year: 2016
       venue: Energy & Environmental Science
@@ -180,44 +207,43 @@
   title_ko: 에너지 응용
   summary: Membrane separations and materials across fuel production, power generation, and energy storage.
   summary_ko: 연료 생산, 발전, 에너지 저장에 걸친 분리막 분리 및 소재.
-  one_liner: Membranes for fuel separation, osmotic power, and energy storage materials.
-  one_liner_ko: 연료 분리, 삼투 발전, 에너지 저장 소재를 위한 분리막.
+  one_liner: What should a membrane let through in a refinery, an osmotic power plant or a battery?
+  one_liner_ko: 정유 공정과 삼투 발전, 배터리에서 분리막은 각각 무엇을 통과시켜야 할까요?
   why_it_matters: >-
-    Selectivity that has to survive from material to module, across fuel recovery,
-    salinity-gradient power, and storage.
+    We study how hydrocarbons, water and ions move through membranes. Each application
+    calls for a different balance between transport rate, selectivity and stability.
   why_it_matters_ko: >-
-    연료 회수, 염도차 발전, 에너지 저장에 걸쳐 소재에서 모듈까지 유지되어야 하는 선택성.
+    탄화수소와 물, 이온이 분리막을 통과하는 원리를 연구합니다. 용도에 따라 투과 속도와
+    선택성, 안정성을 함께 확보하려면 어떤 소재와 구조가 필요한지 살펴봅니다.
   image: /assets/images/research/energy.webp
-  image_alt: Energy-related membrane applications spanning biofuels, osmosis modules, and battery materials.
-  image_alt_ko: 바이오연료, 삼투 모듈, 전지 소재에 걸친 에너지 관련 분리막 응용.
-  visual_caption: Membrane materials and modules tailored for fuel, osmotic, and electrochemical systems.
-  visual_caption_ko: 연료, 삼투, 전기화학 시스템에 맞춘 분리막 소재와 모듈.
+  image_alt: Oligomer amine synthesis, self-assembly into vesicles and microscopy images of a polyamide nanofilm.
+  image_alt_ko: 올리고머 아민의 합성과 구형 구조로의 자기조립 과정, 폴리아미드 나노필름의 현미경 사진.
+  visual_caption: Hydrophobic polyamide nanofilms for crude oil fractionation · Science (2022)
+  visual_caption_ko: 원유 분획을 위한 소수성 폴리아미드 나노필름 · Science (2022)
   application_examples:
-    - Biofuel recovery
     - Crude oil fractionation
     - Osmotic power generation
-    - Battery separator materials
+    - Biofuel recovery
+    - Battery separators and fuel cells
   application_examples_ko:
-    - 바이오연료 회수
     - 원유 분획
     - 삼투 발전
-    - 전지 분리막 소재
+    - 바이오연료 회수
+    - 전지 분리막과 연료전지
   visual_points:
-    - Frames membrane design as part of larger energy conversion and storage systems.
-    - Links material-level selectivity to module reliability and process-scale performance.
+    - The amines assemble into vesicles as water is added to the solution.
+    - Interfacial polymerization turns these building blocks into a thin film for separating hydrocarbons.
   visual_points_ko:
-    - 분리막 설계를 더 큰 에너지 전환 및 저장 시스템의 일부로 다룹니다.
-    - 소재 수준의 선택성을 모듈 신뢰성과 공정 규모 성능으로 연결합니다.
+    - 용액에 물을 넣으면 올리고머 아민이 스스로 모여 속이 빈 구형 구조를 만듭니다.
+    - 이 구조를 이용해 계면중합으로 탄화수소 분리용 박막을 제조했습니다.
   topics:
-    - Biofuel production
-    - Crude oil and hydrocarbon separation
-    - Pressure retarded osmosis
-    - Lithium-ion battery separator
+    - Biofuel recovery and crude oil fractionation
+    - Power generation from salinity gradients
+    - Ion transport in battery separators and fuel cell membranes
   topics_ko:
-    - 바이오연료 생산
-    - 원유 및 탄화수소 분리
-    - 압력지연삼투
-    - 리튬이온전지 분리막
+    - 바이오연료 회수와 원유 분획
+    - 염도 차이를 이용한 발전
+    - 리튬이온전지 분리막과 연료전지 전해질막의 이온 이동
   key_methods:
     - Thin-film composite and polyamide nanofilm design
     - Solvent- and hydrocarbon-stable selective layers
@@ -233,6 +259,10 @@
       year: 2022
       venue: Science
       url: https://doi.org/10.1126/science.abq0598
+    - title: N-Aryl Linked Spirocyclic Polymers for Membrane Separations of Complex Hydrocarbon Mixtures
+      year: 2020
+      venue: Science
+      url: https://doi.org/10.1126/science.aba9806
     - title: Low energy-intensive production of fuel-grade bio-butanol enabled by membrane-based extraction
       year: 2020
       venue: Energy & Environmental Science
@@ -245,3 +275,7 @@
       year: 2015
       venue: Chemical Communications
       url: https://doi.org/10.1039/C4CC09411E
+    - title: Dually cross-linked polymer electrolyte membranes for direct methanol fuel cells
+      year: 2015
+      venue: Journal of Power Sources
+      url: https://doi.org/10.1016/j.jpowsour.2015.01.191

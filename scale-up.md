@@ -1,6 +1,6 @@
 ---
 layout: default
 title: Scale-up
-description: "How MS3L moves membrane separations from lab coupons to modules, pilot lines and plant design."
+description: "Examples of pilot operation, membrane module fabrication and process design involving MS3L members and collaborators."
 ---
 {% include pages/scale-up.html %}

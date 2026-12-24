@@ -14,8 +14,8 @@ hero:
 research:
   title: Research Themes
   title_ko: 연구 분야
-  lead: The lab's core research areas.
-  lead_ko: 연구실의 핵심 연구 영역입니다.
+  lead: What passes through a membrane, what stays behind, and how can we use both streams?
+  lead_ko: 분리막을 통과한 물질과 남은 물질을 각각 어떻게 활용할 수 있을까요?
 
 approach:
   title: From membrane science to process impact
@@ -335,25 +335,27 @@ projects:
       sponsor: Hyundai Motors
       sponsor_ko: 현대자동차
 technology_transfer:
-  lead: Research outcomes moved into industrial practice through licensing and know-how consultancy.
-  lead_ko: 라이선싱과 기술 자문을 통해 산업 현장에 적용된 연구 성과입니다.
+  lead: MS<sup>3</sup>L members have contributed to the following technology transfer and consulting projects.
+  lead_ko: MS<sup>3</sup>L 구성원이 참여한 기술이전 및 기술 자문 사례입니다.
   items:
     - title: Technology transfer to Lotte Chemical
       title_ko: 롯데케미칼 기술이전
       summary: Continuous waste polystyrene catalytic depolymerization and separation.
       summary_ko: 폐폴리스티렌 연속 촉매 해중합 및 분리 기술.
-      detail: 2022-07-11 | 396,000 USD | 10% contribution
-      detail_ko: 2022-07-11 | 396,000 USD | 기여도 10%
+      detail: "2022-07-11"
+      detail_ko: "2022-07-11"
+      contribution_percent: 10
     - title: Know-how consultancy to Evonik Industries
       title_ko: Evonik Industries 기술 자문
       summary: Roll-to-roll robust membrane fabrication and module preparation.
       summary_ko: 롤투롤 고내구성 분리막 제조 및 모듈 제작.
-      detail: 2020-07 to 2020-12 | 8,000 GBP | 100% contribution
-      detail_ko: 2020-07 - 2020-12 | 8,000 GBP | 기여도 100%
+      detail: 2020-07 to 2020-12
+      detail_ko: 2020-07 - 2020-12
+      contribution_percent: 100
 
 scale_up:
-  lead: Membrane separations only matter if they survive outside the lab. We work on the step between a coating on a coupon and a unit a plant can run.
-  lead_ko: 분리막 분리 기술은 실험실 밖에서 살아남아야 비로소 의미가 있습니다. 우리는 쿠폰 위의 코팅과 플랜트가 운전할 수 있는 장치 사이의 단계를 연구합니다.
+  lead: How do membrane performance and energy use change as throughput increases? The examples below cover pilot operation, module fabrication and process design.
+  lead_ko: 처리량을 늘리면 분리막의 성능과 에너지 사용량은 어떻게 달라질까요? 파일럿 운전, 모듈 제작, 공정 설계에 참여한 사례를 소개합니다.
   focus:
     - Lab-to-pilot progression, from single cells and coupons to multi-stack modules and pilot skids
     - Module and roll-to-roll fabrication that holds performance beyond bench coupons
@@ -514,8 +516,8 @@ news_page:
 technology_impact:
   title: Technology and Impact
   title_ko: 기술 및 성과 확산
-  lead: MS<sup>3</sup>L translates membrane research into practical solutions through patents, technology transfer, and industry-relevant process innovation.
-  lead_ko: MS<sup>3</sup>L은 특허, 기술이전, 산업 연계 공정 혁신을 통해 분리막 연구를 실질적인 솔루션으로 전환합니다.
+  lead: Explore patents, industry collaborations and awards from the work of MS<sup>3</sup>L members.
+  lead_ko: MS<sup>3</sup>L 구성원의 특허와 산업 협력 사례, 수상 이력을 소개합니다.
   pages:
     - title: Patents
       title_ko: 특허
@@ -525,13 +527,13 @@ technology_impact:
     - title: Technology Transfer
       title_ko: 기술이전
       slug: technology-transfer
-      summary: Research outcomes licensed and consulted into industrial practice.
-      summary_ko: 라이선싱과 기술 자문을 통해 산업 현장에 적용된 연구 성과.
+      summary: Polystyrene recycling and membrane manufacturing.
+      summary_ko: 폐폴리스티렌 재활용 기술이전과 분리막 제조 기술 자문.
     - title: Scale-up
       title_ko: 스케일업
       slug: scale-up
-      summary: Moving membrane separations from lab coupons to modules, pilot lines, and plant design.
-      summary_ko: 분리막 분리 기술을 실험실 쿠폰에서 모듈, 파일럿 라인, 플랜트 설계로 확장.
+      summary: Examples of pilot operation, module fabrication and process design.
+      summary_ko: 파일럿 운전, 모듈 제작, 공정 설계 참여 사례.
     - title: Recognitions
       title_ko: 수상 및 선정
       slug: recognitions
@@ -541,8 +543,8 @@ technology_impact:
 join_us:
   title: Join Us
   title_ko: 연구원 모집
-  body: MS<sup>3</sup>L welcomes students and researchers interested in membrane science and sustainable separation processes.
-  body_ko: MS<sup>3</sup>L은 분리막 과학과 지속가능 분리 공정에 관심 있는 학생과 연구자를 환영합니다.
+  body: MS<sup>3</sup>L recruits graduate students twice a year. Please check the relevant UST or university admission notice and contact us during the recruitment period.
+  body_ko: 대학원생은 연 2회 모집합니다. UST 또는 학연과정 대학의 모집 공고를 확인한 뒤 모집 기간에 맞춰 문의해 주세요.
   cta_label: Contact MS<sup>3</sup>L
   cta_url: /contact
   positions:
@@ -565,12 +567,12 @@ join_us:
 contact:
   title: Contact
   title_ko: 연락처
-  note: Please reach out regarding research collaboration, student opportunities, or general inquiries about MS<sup>3</sup>L.
-  note_ko: 연구 협력, 학생 참여, 또는 MS<sup>3</sup>L에 관한 일반 문의는 아래로 연락해 주시기 바랍니다.
+  note: For industry and research collaborations, a brief description of what you want to separate and why is enough for a first email. We can discuss the details together.
+  note_ko: 기업·공동연구 문의는 분리하려는 물질과 연구 목적만 간단히 이메일로 알려 주세요. 구체적인 조건은 이후에 함께 논의합니다.
   address: W6, 141 Gajeong-ro, Yuseong-gu, Daejeon, South Korea
   address_ko: 대전광역시 유성구 가정로 141 한국화학연구원 W6
-  position_inquiry_note: "No formal application needed - just send:"
-  position_inquiry_note_ko: "정식 지원 절차는 없습니다. 다음을 보내 주시면 됩니다:"
+  position_inquiry_note: For an initial inquiry, please include the two items below. Follow the relevant announcement for formal applications.
+  position_inquiry_note_ko: 사전 문의에는 아래 두 가지만 보내 주세요. 정식 지원은 해당 모집 공고의 절차를 따릅니다.
   position_inquiry_items:
     - A short resume
     - A few lines on what you would like to work on

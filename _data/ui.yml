@@ -62,13 +62,13 @@ en:
   card_projects: Current Projects
   card_projects_text: National R&amp;D and CCU related ongoing projects.
   card_join: Join Us
-  card_join_text: Open to students and researchers in membrane science and sustainable separations.
-  themes_cta: View detailed theme summaries and figures
+  card_join_text: Graduate recruitment takes place twice a year. See also postdoctoral and internship opportunities.
+  themes_cta: Explore research questions and related papers
   featured_publications: Featured Publications
   featured_publications_lead: Representative work from the lab, spanning membrane materials, separations, and process design.
   all_publications_cta: View full publication list
-  research_contact: Research Contact
-  research_contact_text: We welcome inquiries about research collaboration, student opportunities, and membrane-enabled separation topics connected to the themes above.
+  research_contact: Research Collaboration
+  research_contact_text: For a first conversation, tell us what you want to separate and why.
   get_in_touch: Get in touch
 
   # introduction
@@ -76,25 +76,25 @@ en:
 
   # research themes
   research_themes: Research Themes
-  research_intro: MS<sup>3</sup>L develops membrane-enabled separations for sustainable chemical processing, circular resource systems, and energy-related applications. Select a theme to see its figure, core topics, methods, and selected papers.
+  research_intro: We study how membrane materials and process design work together. Choose a question to explore the research directions, methods and papers behind it.
   open_details_aria: Open %s details
   examples_aria: "%s application examples"
   details: Details
   close: Close
-  figure_shows: What the figure shows
-  core_topics: Core topics
+  figure_shows: A closer look at the study
+  core_topics: Research directions
   methods: Methods and approach
-  selected_papers: Selected papers
+  selected_papers: Related papers
 
   # projects
   ongoing_projects: Ongoing projects
   previous_projects: Previous projects
 
   # join us
-  how_to_reach_out: How to reach out
-  start_with_email: Start with a short email
+  how_to_reach_out: Before you apply
+  start_with_email: What to include
   where_to_send: Where to send it
-  email_the_pi: Email the PI
+  email_the_pi: Email about a position
 
   # principal investigator
   current_positions: Current positions
@@ -122,9 +122,9 @@ en:
   address_label: "Address:"
   email_label: "Email:"
   phone_label: "Phone:"
-  contact_join_before: "Interested in joining the lab? See "
+  contact_join_before: "Graduate recruitment takes place twice a year. See "
   contact_join_link: Join Us
-  contact_join_after: " for positions and how to reach out."
+  contact_join_after: " for timing and other positions."
 
   # impact pages
   technology_transfer: Technology Transfer
@@ -219,13 +219,13 @@ ko:
   card_projects: 수행 과제
   card_projects_text: 국가 R&amp;D 과제와 CCU 관련 수행 중인 과제.
   card_join: 연구원 모집
-  card_join_text: 분리막 과학과 지속가능 분리 공정에 관심 있는 학생과 연구자를 환영합니다.
-  themes_cta: 연구 분야별 상세 설명과 그림 보기
+  card_join_text: 대학원생은 연 2회 모집합니다. 박사후연구원과 인턴연구원 안내도 확인할 수 있습니다.
+  themes_cta: 분야별 연구 질문과 관련 논문 보기
   featured_publications: 대표 논문
   featured_publications_lead: 분리막 소재, 분리 공정, 공정 설계를 아우르는 연구실의 대표 연구입니다.
   all_publications_cta: 전체 논문 목록 보기
   research_contact: 연구 협력 문의
-  research_contact_text: 연구 협력, 학생 참여, 그리고 위 연구 분야와 관련된 분리막 기반 분리 기술에 관한 문의를 환영합니다.
+  research_contact_text: 기업·공동연구 문의는 분리하려는 물질과 연구 목적만 간단히 알려 주세요.
   get_in_touch: 문의하기
 
   # introduction
@@ -233,25 +233,25 @@ ko:
 
   # research themes
   research_themes: 연구 분야
-  research_intro: MS<sup>3</sup>L은 지속가능한 화학 공정, 자원 순환 시스템, 에너지 관련 응용을 위한 분리막 기반 분리 기술을 개발합니다. 분야를 선택하면 대표 그림, 핵심 주제, 연구 방법, 주요 논문을 볼 수 있습니다.
+  research_intro: 분리막 소재와 공정 설계를 함께 연구합니다. 관심 있는 질문을 선택하면 연구 방향과 방법, 관련 논문을 살펴볼 수 있습니다.
   open_details_aria: "%s 상세 보기"
   examples_aria: "%s 응용 사례"
   details: 상세 보기
   close: 닫기
-  figure_shows: 그림 설명
-  core_topics: 핵심 주제
+  figure_shows: 이 연구에서 주목할 점
+  core_topics: 연구 방향
   methods: 연구 방법
-  selected_papers: 주요 논문
+  selected_papers: 분야별 관련 논문
 
   # projects
   ongoing_projects: 수행 중인 과제
   previous_projects: 완료 과제
 
   # join us
-  how_to_reach_out: 지원 방법
-  start_with_email: 간단한 이메일로 시작하세요
+  how_to_reach_out: 지원 전 문의
+  start_with_email: 문의할 때 보내실 내용
   where_to_send: 보낼 곳
-  email_the_pi: 연구책임자에게 이메일 보내기
+  email_the_pi: 모집 관련 문의하기
 
   # principal investigator
   current_positions: 현재 직위
@@ -279,7 +279,7 @@ ko:
   address_label: "주소:"
   email_label: "이메일:"
   phone_label: "전화:"
-  contact_join_before: "연구실 지원에 관심이 있으신가요? 모집 분야와 지원 방법은 "
+  contact_join_before: "대학원생은 연 2회 모집합니다. 모집 분야와 문의 방법은 "
   contact_join_link: 연구원 모집
   contact_join_after: " 페이지에서 확인하실 수 있습니다."
 

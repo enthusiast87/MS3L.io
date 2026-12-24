@@ -1,6 +1,6 @@
 ---
 layout: default
 title: Research
-description: "MS3L's research themes, biorefinery, plastic recycling, resource recovery and energy applications, each with its figure, methods and selected papers."
+description: "Explore MS3L’s research questions, methods and related papers in biorefining, plastic recycling, resource recovery and energy applications."
 ---
 {% include pages/research.html %}
