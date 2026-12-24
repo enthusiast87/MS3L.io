@@ -181,8 +181,8 @@
             </div>
           </details>
 
-          <details class="nav-group" {% if impact_active %}open{% endif %}>
-            <summary>{{ ui.nav.impact }}</summary>
+          <details class="nav-group">
+            <summary{% if impact_active %} class="is-active"{% endif %}>{{ ui.nav.impact }}</summary>
             <div class="nav-dropdown">
               <a class="{% if current_url == '/patents/' %}is-active{% endif %}" href="{{ '/patents' | prepend: lang_prefix | relative_url }}">{{ ui.nav.patents }}</a>
               <a class="{% if current_url == '/technology-transfer/' %}is-active{% endif %}" href="{{ '/technology-transfer' | prepend: lang_prefix | relative_url }}">{{ ui.nav.technology_transfer }}</a>
@@ -290,69 +290,88 @@
           mobileQuery.addListener(syncNavVisibility);
         }
 
-        const modalOpeners = Array.from(document.querySelectorAll('[data-modal-open]'));
-        const modalClosers = Array.from(document.querySelectorAll('[data-modal-close]'));
-        let lastFocusedElement = null;
-
-        function openModal(id) {
-          const modal = document.getElementById(id);
-          if (!modal) return;
-          lastFocusedElement = document.activeElement;
-          modal.hidden = false;
-          document.body.classList.add('modal-open');
-          const closeButton = modal.querySelector('[data-modal-close]');
-          if (closeButton) closeButton.focus();
-        }
-
-        function closeModal(modal) {
-          if (!modal) return;
-          modal.hidden = true;
-          const openModalCount = document.querySelectorAll('.content-modal:not([hidden])').length;
-          if (openModalCount === 0) {
-            document.body.classList.remove('modal-open');
-          }
-          if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-            lastFocusedElement.focus();
-          }
-        }
-
-        modalOpeners.forEach((opener) => {
-          opener.addEventListener('click', () => {
-            openModal(opener.getAttribute('data-modal-open'));
-          });
-
-          // The research cards announce themselves with role="button" and take
-          // focus with tabindex, but they are <article>s, so Enter and Space do
-          // nothing unless wired up. Real buttons already fire a click from the
-          // keyboard - listening as well would open the dialog twice and lose
-          // the element to return focus to.
-          if (opener.tagName === 'BUTTON') return;
-          opener.addEventListener('keydown', (event) => {
-            if (event.key !== 'Enter' && event.key !== ' ' && event.key !== 'Spacebar') return;
-            event.preventDefault();
-            openModal(opener.getAttribute('data-modal-open'));
-          });
+        // A restored page should not reopen a dropdown left open before navigation.
+        window.addEventListener('pageshow', () => {
+          navGroups.forEach(group => { group.open = false; });
+          closeMobileNav();
         });
 
-        modalClosers.forEach((closer) => {
-          closer.addEventListener('click', () => {
-            closeModal(closer.closest('.content-modal'));
-          });
-        });
-
-        document.addEventListener('click', (event) => {
-          if (event.target.classList && event.target.classList.contains('content-modal')) {
-            closeModal(event.target);
+        document.addEventListener('keydown', event => {
+          if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+          const group = navGroups.find(item => item.open);
+          if (group) {
+            group.open = false;
+            group.querySelector('summary').focus();
+          } else if (navToggle && navToggle.getAttribute('aria-expanded') === 'true') {
+            closeMobileNav();
+            navToggle.focus();
           }
-        });
-
-        document.addEventListener('keydown', (event) => {
-          if (event.key !== 'Escape') return;
-          const openModal = document.querySelector('.content-modal:not([hidden])');
-          closeModal(openModal);
         });
 
         syncNavVisibility();
+      })();
+
+      // The fragment targets the dialog, so the browser won't focus a card
+      // behind it when following a link from the home page.
+      (function () {
+        const cards = Array.from(document.querySelectorAll('.research-card[aria-controls]'));
+        if (!cards.length) return;
+
+        let activeCard = null;
+        const themeId = card => card.getAttribute('aria-controls');
+        const dialogFor = card => document.getElementById(themeId(card));
+
+        function syncTheme() {
+          const card = cards.find(item => themeId(item) === location.hash.slice(1));
+          if (activeCard === card) return;
+          if (activeCard) {
+            dialogFor(activeCard).close();
+            if (!card) activeCard.focus();
+          }
+          activeCard = card;
+          document.body.classList.toggle('modal-open', Boolean(card));
+          if (card) {
+            const dialog = dialogFor(card);
+            dialog.querySelector('.content-modal-panel').scrollTop = 0;
+            dialog.showModal();
+          }
+        }
+
+        function dismiss() {
+          // Only unwind a history entry created on this page. Closing a shared
+          // link must leave the visitor on the research list, even in a new tab.
+          if (history.state?.fromResearchList) {
+            history.back();
+          } else {
+            history.replaceState(null, '', location.href.split('#')[0]);
+            syncTheme();
+          }
+        }
+
+        cards.forEach(card => {
+          const dialog = dialogFor(card);
+          card.addEventListener('click', () => {
+            history.pushState({ fromResearchList: true }, '', '#' + themeId(card));
+            syncTheme();
+          });
+          card.addEventListener('keydown', event => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            if (!event.repeat) card.click();
+          });
+          dialog.querySelector('.modal-close').addEventListener('click', dismiss);
+          dialog.addEventListener('click', event => {
+            if (event.target === dialog) dismiss();
+          });
+          dialog.addEventListener('cancel', event => {
+            event.preventDefault();
+            dismiss();
+          });
+        });
+
+        window.addEventListener('hashchange', syncTheme);
+        window.addEventListener('pageshow', syncTheme);
+        syncTheme();
       })();
 
       // Featured carousel on /publications: one paper at a time. Every slide

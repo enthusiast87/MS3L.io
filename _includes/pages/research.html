@@ -18,7 +18,7 @@
       {% assign item_title = item[k_title] | default: item.title %}
       {% assign item_examples = item[k_examples] | default: item.application_examples %}
       <article class="research-card research-card-clickable" role="button" tabindex="0"
-               data-modal-open="research-details-{{ forloop.index }}"
+               aria-haspopup="dialog" aria-controls="{{ item.slug }}"
                aria-label="{{ ui.open_details_aria | replace: '%s', item_title }}">
         <div class="research-card-figure">
           <img src="{{ item.image | relative_url }}" alt="{{ item[k_image_alt] | default: item.image_alt | default: item_title }}" loading="lazy">
@@ -60,12 +60,12 @@
 {% assign item_points = item[k_visual_points] | default: item.visual_points %}
 {% assign item_topics = item[k_topics] | default: item.topics %}
 {% assign item_methods = item[k_key_methods] | default: item.key_methods %}
-<div class="content-modal" id="research-details-{{ forloop.index }}" hidden>
+<dialog class="content-modal" id="{{ item.slug }}" aria-labelledby="research-title-{{ item.slug }}">
   <div class="content-modal-panel research-details-panel">
-    <button class="modal-close" type="button" data-modal-close>{{ ui.close }}</button>
+    <button class="modal-close" type="button" autofocus>{{ ui.close }}</button>
 
     <div class="research-details-head">
-      <div class="research-card-label">{{ item_title }}</div>
+      <div class="research-card-label" id="research-title-{{ item.slug }}">{{ item_title }}</div>
       <h2>{{ item[k_one_liner] | default: item.one_liner }}</h2>
       <p>{{ item[k_why_it_matters] | default: item.why_it_matters }}</p>
     </div>
@@ -127,5 +127,5 @@
     </section>
     {% endif %}
   </div>
-</div>
+</dialog>
 {% endfor %}

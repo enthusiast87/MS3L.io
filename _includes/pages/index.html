@@ -92,7 +92,7 @@
       {% for theme in site.data.research limit: 4 %}
       {% assign theme_title = theme[k_title] | default: theme.title %}
       {% assign theme_examples = theme[k_examples] | default: theme.application_examples %}
-      <a class="card card-link research-theme-card" href="{{ '/research' | prepend: lang_prefix | relative_url }}">
+      <a class="card card-link research-theme-card" href="{{ '/research' | prepend: lang_prefix | relative_url }}#{{ theme.slug }}">
         <div class="research-theme-thumb">
           {% if theme.image %}
           <img src="{{ theme.image | relative_url }}" alt="{{ theme[k_image_alt] | default: theme.image_alt | default: theme_title }}" loading="lazy">

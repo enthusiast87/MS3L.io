@@ -1,5 +1,6 @@
 - title: Biorefinery
   title_ko: 바이오리파이너리
+  slug: biorefinery
   summary: Biomass fractionation, conversion and recovery of platform chemicals.
   summary_ko: 바이오매스 분획과 전환, 플랫폼 화학물질 회수.
   one_liner: How can we recover more of the carbon in biomass as useful chemicals?
@@ -71,6 +72,7 @@
 
 - title: Plastic recycling
   title_ko: 플라스틱 재활용
+  slug: plastic-recycling
   summary: Selective purification and solvent/catalyst recovery for circular plastics.
   summary_ko: 순환형 플라스틱을 위한 선택적 정제와 용매·촉매 회수.
   one_liner: How can we recover both raw materials and solvents when recycling plastics?
@@ -138,6 +140,7 @@
 
 - title: Resource recovery
   title_ko: 자원 회수
+  slug: resource-recovery
   summary: Recovery and purification of valuable species from complex liquid streams.
   summary_ko: 복합 액상 흐름으로부터 유용 물질의 회수 및 정제.
   one_liner: Can we recover clean water and valuable salts from the same brine?
@@ -205,6 +208,7 @@
 
 - title: Energy-related applications
   title_ko: 에너지 응용
+  slug: energy
   summary: Membrane separations and materials across fuel production, power generation, and energy storage.
   summary_ko: 연료 생산, 발전, 에너지 저장에 걸친 분리막 분리 및 소재.
   one_liner: What should a membrane let through in a refinery, an osmotic power plant or a battery?
