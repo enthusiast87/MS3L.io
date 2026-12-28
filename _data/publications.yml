@@ -111,14 +111,14 @@
   image: /assets/images/publications/n-aryl-linked-spirocyclic-polymers.webp
   thumbnail: /assets/images/publications/thumbs/n-aryl-linked-spirocyclic-polymers.webp
   image_alt: "Reaction scheme for N-aryl linked spirocyclic polymers and simulated pore structures of SBAD-1 to SBAD-4 and PIM-1"
-  authors: Kirstie A. Thompson†, Ronita Mathias†, Daeok Kim, Ji Hoon Kim, Neel Rangekar, J. R. Johnson, Scott J. Hoy, Irene Bechis, Andrew Tarzia, Kim E. Jelfs, Benjamin A. McCool, Andrew G. Livingston, Ryan P. Lively*, M. G. Finn*
+  authors: Kirstie A. Thompson†, Ronita Mathias†, Daeok Kim, Ji Hoon Kim, Neel Rangnekar, J. R. Johnson, Scott J. Hoy, Irene Bechis, Andrew Tarzia, Kim E. Jelfs, Benjamin A. McCool, Andrew G. Livingston, Ryan P. Lively*, M. G. Finn*
   venue: Science
   year: 2020
   volume: 369
   pages: 310-315
   doi: 10.1126/science.aba9806
   url: https://doi.org/10.1126/science.aba9806
-- title: Low energy-intensive production of fuel-grade bio-butanol enabled by membrane-based extraction
+- title: Low energy intensity production of fuel-grade bio-butanol enabled by membrane-based extraction
   featured: true
   summary: "A membrane-based extraction (perstraction) system recovers fuel-grade n-butanol above 99.5% purity from fermentation broth, using a spray-coated thin-film composite membrane and 2-ethyl-1-hexanol as the extractant. The membrane keeps the extractant away from the micro-organisms and the pairing avoids the water-butanol azeotrope, so recovery takes 3.9 MJ per kg, under a quarter of current options."
   image: /assets/images/publications/membrane-based-extraction-bio-butanol.webp
@@ -136,7 +136,7 @@
   venue: Membrane Distillation Materials and Processes (Book Chapter)
   year: 2020
   url: https://novapublishers.com/shop/membrane-distillation-materials-and-processes/
-- title: Thin Film Composite on Fluorinated Thermally Rearranged Polymer Nanofibrous Membrane Achieves Power Density of 87 W·m-2 in Pressure Retarded Osmosis
+- title: Thin film composite on fluorinated thermally rearranged polymer nanofibrous membrane achieves power density of 87 W m⁻² in pressure retarded osmosis, improving economics of osmotic heat engine
   authors: Sun Ju Moon, Ji Hoon Kim, Jong Geun Seong, Won Hee Lee, Sang Hyun Park, Seong Hee Noh, Jae Hoon Kim, Young Moo Lee*
   venue: Journal of Membrane Science
   year: 2020
