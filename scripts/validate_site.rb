@@ -61,6 +61,13 @@ Array(loaded[:members]).each_with_index do |m, i|
 end
 
 Array(loaded[:research]).each_with_index do |r, i|
+  card = r['card_image'].to_s
+  unless !card.empty? && valid_asset_path?(card) && File.file?(File.join(ROOT, card))
+    errors << "research[#{i}].card_image must point to an existing file in /assets/images/"
+  end
+  if r['card_image_alt'].to_s.strip.empty?
+    errors << "research[#{i}].card_image_alt is required"
+  end
   if r['image'] && !valid_url_or_asset?(r['image'])
     errors << "research[#{i}].image must be an http(s) URL or /assets/images/ path"
   end

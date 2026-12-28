@@ -69,7 +69,7 @@ REQUIRED = {
         "contact.position_inquiry_note", "contact.position_inquiry_items",
     ],
     "research.yml": [
-        "[].title", "[].summary", "[].one_liner", "[].why_it_matters", "[].image_alt",
+        "[].title", "[].summary", "[].one_liner", "[].why_it_matters", "[].card_image_alt", "[].image_alt",
         "[].visual_caption", "[].application_examples", "[].visual_points", "[].topics", "[].key_methods",
     ],
     "news.yml": ["[].title", "[].summary", "[].note", "[].image_alt", "[].links[].label"],

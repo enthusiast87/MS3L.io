@@ -64,6 +64,7 @@ en:
   card_join: Join Us
   card_join_text: Graduate recruitment takes place twice a year. See also postdoctoral and internship opportunities.
   themes_cta: Explore research questions and related papers
+  research_art_credit: The four illustrations introducing our research themes were generated with AI.
   featured_publications: Featured Publications
   featured_publications_lead: Representative work from the lab, spanning membrane materials, separations, and process design.
   all_publications_cta: View full publication list
@@ -221,6 +222,7 @@ ko:
   card_join: 연구원 모집
   card_join_text: 대학원생은 연 2회 모집합니다. 박사후연구원과 인턴연구원 안내도 확인할 수 있습니다.
   themes_cta: 분야별 연구 질문과 관련 논문 보기
+  research_art_credit: 연구 분야를 소개하는 개념도 4장은 생성형 AI로 제작했습니다.
   featured_publications: 대표 논문
   featured_publications_lead: 분리막 소재, 분리 공정, 공정 설계를 아우르는 연구실의 대표 연구입니다.
   all_publications_cta: 전체 논문 목록 보기

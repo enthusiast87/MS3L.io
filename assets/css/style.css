@@ -1012,38 +1012,44 @@ a.card {
   line-height: 1.2;
 }
 
-/* 25/18 matches the source figures, so nothing is cropped; capping the width
-   keeps the thumbnail at about two thirds of a full-bleed card image. */
-.research-theme-thumb {
-  width: min(100%, 320px);
-  margin: 0 auto 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  aspect-ratio: 25 / 18;
-  background:
-    linear-gradient(145deg, rgba(0, 79, 159, 0.12), rgba(255, 255, 255, 0.9)),
-    linear-gradient(135deg, #dce9f7, #f6faff);
+/* Keep every diagram label and return path visible at both card sizes. */
+.research-theme-thumb,
+.research-card-figure {
+  aspect-ratio: 3 / 2;
+  background: white;
 }
 
-.research-theme-thumb img {
+.research-theme-thumb {
+  width: min(100%, 444px);
+  margin: 0 auto 10px;
+}
+
+.research-theme-thumb img,
+.research-card-figure img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
 .research-theme-card h3 {
-  min-height: 2.9em;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
-.research-theme-summary {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  min-height: calc(1.65em * 2);
+.research-card-caption h2:lang(ko),
+.research-theme-summary:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.research-art-credit {
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: balance;
+  word-break: keep-all;
 }
 
 .impact-experience-card {
@@ -1283,35 +1289,8 @@ a.card {
   overflow: hidden;
 }
 
-/* The figures are process schematics on a white ground, so nothing is drawn
-   over them - the theme name sits in a caption bar underneath instead. The
-   margin is equal on all four sides so the figure reads as a plate rather than
-   as bleed. Width lands near 550px against sources of 667-1280px, so none is
-   upscaled. */
 .research-card-figure {
-  position: relative;
-  display: block;
-  margin: 16px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  background: #dce9f7;
-  aspect-ratio: 25 / 18;
-  cursor: zoom-in;
-  font: inherit;
-}
-
-.research-card-figure img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.research-card-figure:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+  margin: 14px 16px;
 }
 
 .research-card-caption {
@@ -1341,6 +1320,10 @@ a.card {
   letter-spacing: -0.01em;
   color: var(--strong);
   text-wrap: balance;
+}
+
+@media (min-width: 1000px) {
+  .research-card-caption h2 { min-height: 2.68em; }
 }
 
 .research-card-body {

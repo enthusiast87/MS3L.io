@@ -91,6 +91,11 @@ def fallback_validate():
             errors.append(f"members[{index}].image_url must be an http(s) URL or /assets/images/ path")
 
     for index, item in enumerate(entries(DATA_FILES["research"])):
+        card = item.get("card_image")
+        if not card or not valid_asset_path(card) or not (ROOT / card[1:]).is_file():
+            errors.append(f"research[{index}].card_image must point to an existing file in /assets/images/")
+        if not item.get("card_image_alt"):
+            errors.append(f"research[{index}].card_image_alt is required")
         if item.get("image") and not valid_url_or_asset(item["image"]):
             errors.append(f"research[{index}].image must be an http(s) URL or /assets/images/ path")
 

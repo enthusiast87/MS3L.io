@@ -322,6 +322,18 @@ featured entry in the file is the one a visitor sees on opening the section.
 The list has a text-and-year filter; it reads the rendered title, venue and
 author lines, so there is nothing to maintain for it.
 
+## Research illustrations (`_data/research.yml`)
+
+The home and research cards share `card_image`, a 1200 × 800 WebP, and
+`card_image_alt` / `card_image_alt_ko`. Keep the full 3:2 illustration in view
+so that the labels and return paths remain visible. The AI disclosure below
+each grid uses `research_art_credit` in both languages in `_data/ui.yml`.
+Review the disclosure if the number or origin of the illustrations changes.
+
+The detail dialog uses the paper's `image`, `image_alt`, `visual_caption` and
+`visual_points`. Keep these together with their Korean translations when
+changing the research example.
+
 ## Images
 
 Content images — news, research figures, member photos, publication figures

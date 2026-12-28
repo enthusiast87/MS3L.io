@@ -11,6 +11,9 @@
   why_it_matters_ko: >-
     바이오매스를 성분별로 나누고 당을 전환해 젖산과 퓨란디카복실산(FDCA) 등을 얻습니다.
     생성물을 정제하면서 산과 염기를 회수해 다시 쓰는 방법을 연구합니다.
+  card_image: /assets/images/research/biorefinery-card.webp
+  card_image_alt: An electrodialysis stack recovers lactic acid after biomass conversion and returns base to the reactor.
+  card_image_alt_ko: 바이오매스 전환 후 전기투석으로 젖산을 회수하고 염기를 반응기로 되돌리는 공정.
   image: /assets/images/research/biorefinery.webp
   image_alt: Conventional fermentation, recovery and distillation compared with continuous membrane extraction.
   image_alt_ko: 발효·회수·증류로 이어지는 기존 공정과 분리막 추출을 이용한 연속 생산 공정의 비교.
@@ -83,6 +86,9 @@
   why_it_matters_ko: >-
     PET와 폴리스티렌은 분해 후 생기는 혼합물의 조성이 다릅니다. 반응과 분리 방법에 따라
     제품 순도, 용매 손실, 에너지 사용량이 어떻게 달라지는지 연구합니다.
+  card_image: /assets/images/research/plastic-recycling-card.webp
+  card_image_alt: A pressure-driven spiral-wound membrane helps purify monomers after plastic depolymerization and recover solvent for reuse. A vial and crystals illustrate different possible products.
+  card_image_alt_ko: 폐플라스틱 해중합 후 압력 구동 나권형 분리막으로 단량체를 정제하고 용매를 회수해 다시 씁니다. 액상과 결정 형태의 단량체를 예로 보여 줍니다.
   image: /assets/images/research/plastic-recycling.webp
   image_alt: Icons for precise separation, process intensification, membrane manufacturing and recycling.
   image_alt_ko: 정밀 분리, 공정 집약화, 분리막 제조와 재활용을 나타낸 아이콘.
@@ -151,6 +157,9 @@
   why_it_matters_ko: >-
     어떤 이온을 먼저 분리하고 용액을 어디까지 농축해야 원하는 염이 결정으로 나오는지 연구합니다.
     사용한 유기용매에서 불순물을 분리해 다시 쓰는 방법도 살펴봅니다.
+  card_image: /assets/images/research/resource-recovery-card.webp
+  card_image_alt: A pressure-driven spiral-wound membrane module recovers water from brine. Salts are then crystallized from the concentrate.
+  card_image_alt_ko: 압력 구동 나권형 분리막으로 염수에서 물을 회수한 뒤 농축액에서 염을 결정화하는 과정.
   image: /assets/images/research/resource-recovery.webp
   image_alt: A nanofibrous membrane, water flux and salt rejection over time, and crystals of sodium chloride and sodium sulfate.
   image_alt_ko: 나노섬유 분리막 구조, 시간에 따른 물 투과 유속과 염 제거율, 염화나트륨과 황산나트륨 결정.
@@ -219,6 +228,9 @@
   why_it_matters_ko: >-
     탄화수소와 물, 이온이 분리막을 통과하는 원리를 연구합니다. 용도에 따라 투과 속도와
     선택성, 안정성을 함께 확보하려면 어떤 소재와 구조가 필요한지 살펴봅니다.
+  card_image: /assets/images/research/energy-card.webp
+  card_image_alt: Membranes transport hydrocarbons in oil refining, water in osmotic power generation and ions in batteries.
+  card_image_alt_ko: 정유 공정의 탄화수소, 삼투 발전의 물, 배터리의 이온이 각각 분리막을 통과하는 모습.
   image: /assets/images/research/energy.webp
   image_alt: Oligomer amine synthesis, self-assembly into vesicles and microscopy images of a polyamide nanofilm.
   image_alt_ko: 올리고머 아민의 합성과 구형 구조로의 자기조립 과정, 폴리아미드 나노필름의 현미경 사진.

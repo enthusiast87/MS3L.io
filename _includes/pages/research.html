@@ -19,9 +19,10 @@
       {% assign item_examples = item[k_examples] | default: item.application_examples %}
       <article class="research-card research-card-clickable" role="button" tabindex="0"
                aria-haspopup="dialog" aria-controls="{{ item.slug }}"
+               aria-describedby="card-art-{{ item.slug }}"
                aria-label="{{ ui.open_details_aria | replace: '%s', item_title }}">
         <div class="research-card-figure">
-          <img src="{{ item.image | relative_url }}" alt="{{ item[k_image_alt] | default: item.image_alt | default: item_title }}" loading="lazy">
+          <img id="card-art-{{ item.slug }}" src="{{ item.card_image | relative_url }}" alt="{{ item[k_card_image_alt] | escape }}" width="1200" height="800" loading="lazy">
         </div>
 
         <div class="research-card-caption">
@@ -48,6 +49,7 @@
       </article>
       {% endfor %}
     </div>
+    <p class="research-art-credit">{{ ui.research_art_credit }}</p>
   </div>
 </div>
 
